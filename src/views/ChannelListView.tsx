@@ -26,7 +26,6 @@ import {
   buildMovieSlug,
   buildSeriesSlug,
 } from '../seo/catalogSeo';
-import { withBasePath } from '../utils/siteBase';
 
 interface ChannelListViewProps {
   onOpenTrialModal: () => void;
@@ -53,7 +52,7 @@ export const ChannelListView: React.FC<ChannelListViewProps> = ({
   onOpenTrialModal,
   onNavigatePath,
 }) => {
-  const { t, g, ec } = useLanguage();
+  const { t, g, ec, langPath } = useLanguage();
   const translateCategory = (name: string) => ec.catalog.categories[name] || name;
   const translateRegion = (name: string) => ec.catalog.regions[name] || name;
 
@@ -616,7 +615,7 @@ export const ChannelListView: React.FC<ChannelListViewProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-2 px-1">
         <div className="flex flex-wrap items-center gap-2">
           <a
-            href={withBasePath('/movies')}
+            href={langPath('/movies')}
             onClick={(e) => navigateDirectory(e, '/movies')}
             className="px-3.5 py-1.5 rounded-lg bg-[#1a1a1a] hover:bg-[#2a2a2a] border border-white/12 text-xs font-bold text-white inline-flex items-center gap-1.5 transition-colors"
           >
@@ -624,7 +623,7 @@ export const ChannelListView: React.FC<ChannelListViewProps> = ({
             <span>{ec.catalog.moviesCatalogBtn}</span>
           </a>
           <a
-            href={withBasePath('/series')}
+            href={langPath('/series')}
             onClick={(e) => navigateDirectory(e, '/series')}
             className="px-3.5 py-1.5 rounded-lg bg-[#1a1a1a] hover:bg-[#2a2a2a] border border-white/12 text-xs font-bold text-white inline-flex items-center gap-1.5 transition-colors"
           >
@@ -633,7 +632,7 @@ export const ChannelListView: React.FC<ChannelListViewProps> = ({
           </a>
           {activeCountryMeta && (
             <a
-              href={withBasePath(
+              href={langPath(
                 `/channel-list/country/${buildCountrySlug(activeCountryMeta, manifest.countries)}`
               )}
               onClick={(e) =>
@@ -720,7 +719,7 @@ export const ChannelListView: React.FC<ChannelListViewProps> = ({
               const mvPath = `/movies/title/${buildMovieSlug(mv, movies)}`;
               return (
                 <a
-                  href={withBasePath(mvPath)}
+                  href={langPath(mvPath)}
                   onClick={(e) => navigateDirectory(e, mvPath)}
                   className="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs whitespace-nowrap transition-colors"
                 >
@@ -734,7 +733,7 @@ export const ChannelListView: React.FC<ChannelListViewProps> = ({
               const srPath = `/series/title/${buildSeriesSlug(sr, series)}`;
               return (
                 <a
-                  href={withBasePath(srPath)}
+                  href={langPath(srPath)}
                   onClick={(e) => navigateDirectory(e, srPath)}
                   className="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs whitespace-nowrap transition-colors"
                 >
@@ -871,11 +870,11 @@ export const ChannelListView: React.FC<ChannelListViewProps> = ({
               return (
                 <a
                   key={country.code}
-                  href={withBasePath(path)}
+                  href={langPath(path)}
                   onClick={(e) => navigateDirectory(e, path)}
                   className="px-3 py-1.5 rounded-lg bg-[#242424] hover:bg-white/10 border border-white/10 text-xs text-[#e0e0e0] hover:text-white transition-colors"
                 >
-                  {country.flag} {country.name} ({country.counts.live})
+                  {country.flag} {country.name} IPTV ({country.counts.live})
                 </a>
               );
             })}
@@ -892,7 +891,7 @@ export const ChannelListView: React.FC<ChannelListViewProps> = ({
               return (
                 <a
                   key={cat.name}
-                  href={withBasePath(path)}
+                  href={langPath(path)}
                   onClick={(e) => navigateDirectory(e, path)}
                   className="px-3 py-1.5 rounded-lg bg-[#242424] hover:bg-white/10 border border-white/10 text-xs text-[#e0e0e0] hover:text-white transition-colors"
                 >

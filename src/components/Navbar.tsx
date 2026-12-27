@@ -71,7 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { language, setLanguage, t, g } = useLanguage();
+  const { language, setLanguage, langPath, t, g } = useLanguage();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -80,6 +80,15 @@ export const Navbar: React.FC<NavbarProps> = ({
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const arDesktopLabels: Partial<Record<NavView, string>> = {
+    pricing: 'الأسعار',
+    channels: 'القنوات',
+    reviews: 'التقييمات',
+    devices: 'الأجهزة',
+    guide: 'الدليل',
+    faq: 'الأسئلة',
+  };
+
   const navLinks: {
     id: NavView;
     label: string;
@@ -87,43 +96,59 @@ export const Navbar: React.FC<NavbarProps> = ({
     href: string;
     icon: React.ComponentType<{ className?: string }>;
   }[] = [
-    { id: 'home', label: t.nav.home, desktopLabel: t.nav.home, href: withBasePath('/'), icon: Home },
+    { id: 'home', label: t.nav.home, desktopLabel: t.nav.home, href: langPath('/'), icon: Home },
     {
       id: 'pricing',
       label: t.nav.pricing,
-      desktopLabel: language === 'en' ? 'Pricing' : t.nav.pricing,
-      href: withBasePath('/pricing'),
+      desktopLabel:
+        language === 'en' ? 'Pricing' : language === 'ar' ? arDesktopLabels.pricing! : t.nav.pricing,
+      href: langPath('/pricing'),
       icon: CreditCard,
     },
     {
       id: 'channels',
       label: t.nav.channels,
-      desktopLabel: language === 'en' ? 'Channels' : t.nav.channels,
-      href: withBasePath('/channel-list'),
+      desktopLabel:
+        language === 'en' ? 'Channels' : language === 'ar' ? arDesktopLabels.channels! : t.nav.channels,
+      href: langPath('/channel-list'),
       icon: Tv,
     },
-    { id: 'reviews', label: g.nav.reviews, desktopLabel: g.nav.reviews, href: withBasePath('/reviews'), icon: Star },
+    {
+      id: 'reviews',
+      label: g.nav.reviews,
+      desktopLabel: language === 'ar' ? arDesktopLabels.reviews! : g.nav.reviews,
+      href: langPath('/reviews'),
+      icon: Star,
+    },
     {
       id: 'devices',
       label: t.nav.devices,
-      desktopLabel: language === 'en' ? 'Devices' : t.nav.devices,
-      href: withBasePath('/devices'),
+      desktopLabel:
+        language === 'en' ? 'Devices' : language === 'ar' ? arDesktopLabels.devices! : t.nav.devices,
+      href: langPath('/devices'),
       icon: MonitorSmartphone,
     },
     {
       id: 'guide',
       label: t.nav.guide,
-      desktopLabel: language === 'en' ? 'Guide' : t.nav.guide,
-      href: withBasePath('/iptv-guide'),
+      desktopLabel:
+        language === 'en' ? 'Guide' : language === 'ar' ? arDesktopLabels.guide! : t.nav.guide,
+      href: langPath('/iptv-guide'),
       icon: BookOpen,
     },
-    { id: 'blog', label: t.nav.blog, desktopLabel: t.nav.blog, href: withBasePath('/blog'), icon: Newspaper },
-    { id: 'faq', label: t.nav.faq, desktopLabel: t.nav.faq, href: withBasePath('/faq'), icon: HelpCircle },
+    { id: 'blog', label: t.nav.blog, desktopLabel: t.nav.blog, href: langPath('/blog'), icon: Newspaper },
+    {
+      id: 'faq',
+      label: t.nav.faq,
+      desktopLabel: language === 'ar' ? arDesktopLabels.faq! : t.nav.faq,
+      href: langPath('/faq'),
+      icon: HelpCircle,
+    },
     {
       id: 'contact',
       label: t.nav.contact,
       desktopLabel: t.nav.contact,
-      href: withBasePath('/contact'),
+      href: langPath('/contact'),
       icon: Headphones,
     },
   ];
@@ -147,7 +172,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex items-center justify-between h-16 lg:h-20 gap-3">
           {/* Official Royal British IPTV Logo */}
           <a
-            href={withBasePath('/')}
+            href={langPath('/')}
             onClick={(e) => handleLinkClick(e, 'home')}
             className="flex items-center gap-2.5 group focus:outline-none shrink-0"
             aria-label="Royal British IPTV UK Home"
@@ -162,7 +187,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Desktop Navigation with Crisp Icons */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden xl:flex items-center gap-0.5 2xl:gap-1 min-w-0"
+            className="hidden xl:flex items-center gap-0.5 2xl:gap-1 min-w-0 overflow-hidden"
           >
             {navLinks.map((link) => {
               const Icon = link.icon;
@@ -173,7 +198,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   href={link.href}
                   aria-current={isActive ? 'page' : undefined}
                   onClick={(e) => handleLinkClick(e, link.id)}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 whitespace-nowrap shrink-0 ${
+                  className={`inline-flex items-center gap-1 2xl:gap-1.5 px-2 2xl:px-2.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 whitespace-nowrap shrink-0 ${
                     isActive
                       ? 'bg-[#d30707] text-white shadow-md shadow-[#d30707]/35'
                       : 'text-[#d4d4d4] hover:text-white hover:bg-white/8'

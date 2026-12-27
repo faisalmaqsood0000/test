@@ -247,18 +247,20 @@ test('Free IPTV Trial UK and Contact SEO are WhatsApp-only with zero email or Te
   assert.ok(html.includes('<div id="root"><main><h1>Free Trial</h1></main></div>'));
 });
 
-test('INITIAL_BLOG_POSTS includes all 10 new sports-related low-KD UK articles with unique slugs and zero emails', () => {
-  assert.ok(INITIAL_BLOG_POSTS.length >= 23, `Expected at least 23 seeded blogs, got ${INITIAL_BLOG_POSTS.length}`);
+test('INITIAL_BLOG_POSTS includes all 10 low-KD UK articles and 6 Google Trends UK sports articles with unique slugs and zero emails', () => {
+  assert.ok(INITIAL_BLOG_POSTS.length >= 29, `Expected at least 29 seeded blogs, got ${INITIAL_BLOG_POSTS.length}`);
   const lowKdPosts = INITIAL_BLOG_POSTS.filter((p) => p.id.startsWith('blog-lowkd-'));
   assert.equal(lowKdPosts.length, 10, 'Expected exactly 10 low-KD UK sports articles');
+  const trendPosts = INITIAL_BLOG_POSTS.filter((p) => p.id.startsWith('blog-google-trends-sports-'));
+  assert.equal(trendPosts.length, 6, 'Expected exactly 6 Google Trends UK sports articles');
   const slugs = new Set(INITIAL_BLOG_POSTS.map((p) => p.slug));
   assert.equal(slugs.size, INITIAL_BLOG_POSTS.length, 'Every blog post must have a unique slug');
 
-  for (const post of lowKdPosts) {
-    assert.ok(post.targetKeyword.trim().length >= 15, `Low-KD targetKeyword too short on ${post.id}`);
+  for (const post of [...lowKdPosts, ...trendPosts]) {
+    assert.ok(post.targetKeyword.trim().length >= 15, `Target keyword too short on ${post.id}`);
     assert.ok(post.sections.length >= 2, `Expected >=2 sections on ${post.id}`);
     assert.ok(post.faqs.length >= 2, `Expected >=2 FAQs on ${post.id}`);
-    assert.ok(!/mailto:|info@royalbritishiptv/i.test(JSON.stringify(post)), `Email leaked in ${post.id}`);
+    assert.ok(!/mailto:|info@royalbritishiptv|telegram/i.test(JSON.stringify(post)), `Email/Telegram leaked in ${post.id}`);
   }
 });
 
@@ -273,11 +275,80 @@ test('Reviews RSS feed and legacy sitemap expose approved customer reviews under
   assert.ok(rss.includes('Oliver Bennett from Manchester, UK'));
 });
 
-test('robots.txt blocks root and all other directories while allowing only /iptv-uk-1/', () => {
+test('robots.txt blocks root and all other directories while welcoming search & AI/LLM crawlers strictly inside /iptv-uk-1/', () => {
   const robots = generateRobotsTxt('https://royalbritishiptv.com');
   assert.match(robots, /^Disallow:\s*\/$/m);
   assert.doesNotMatch(robots, /^Allow:\s*\/$/m);
   assert.match(robots, /^Allow:\s*\/iptv-uk-1\/$/m);
+  assert.match(robots, /^Allow:\s*\/iptv-uk-1\/llms\.txt$/m);
+  assert.match(robots, /^Allow:\s*\/iptv-uk-1\/llms-full\.txt$/m);
+  assert.match(robots, /^Allow:\s*\/iptv-uk-1\/ai-index\.json$/m);
   assert.match(robots, /^Disallow:\s*\/iptv-uk-1\/admin$/m);
   assert.match(robots, /^Sitemap:\s*https:\/\/royalbritishiptv\.com\/iptv-uk-1\/sitemap\.xml$/m);
+
+  for (const bot of ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']) {
+    assert.ok(robots.includes(`User-agent: ${bot}`), `Expected robots.txt to include ${bot}`);
+  }
+});
+
+test('Multilingual directory SEO emits reciprocal hreflang, localized titles, RTL html dir, and AI discovery links', async () => {
+  const frHome = resolveSeoMetadata({
+    origin: 'https://royalbritishiptv.com',
+    pathname: '/iptv-uk-1/fr/',
+    reviews: SAMPLE_REVIEWS,
+  });
+  assert.equal(frHome.languageCode, 'fr');
+  assert.equal(frHome.htmlLang, 'fr-FR');
+  assert.equal(frHome.htmlDir, 'ltr');
+  assert.equal(frHome.canonicalUrl, 'https://royalbritishiptv.com/iptv-uk-1/fr/');
+  assert.equal(frHome.alternates.length, 10, '9 language locales + x-default');
+  assert.ok(frHome.alternates.some((a) => a.hreflang === 'x-default' && a.href === 'https://royalbritishiptv.com/iptv-uk-1/'));
+  assert.ok(frHome.alternates.some((a) => a.hreflang === 'ar' && a.href === 'https://royalbritishiptv.com/iptv-uk-1/ar/'));
+
+  const arPricing = resolveSeoMetadata({
+    origin: 'https://royalbritishiptv.com',
+    pathname: '/iptv-uk-1/ar/pricing',
+    reviews: SAMPLE_REVIEWS,
+  });
+  assert.equal(arPricing.languageCode, 'ar');
+  assert.equal(arPricing.htmlLang, 'ar');
+  assert.equal(arPricing.htmlDir, 'rtl');
+  assert.equal(arPricing.canonicalUrl, 'https://royalbritishiptv.com/iptv-uk-1/ar/pricing');
+
+  const rendered = injectSeoIntoHtml(
+    '<!doctype html><html lang="en-GB"><head><!-- SEO:START --><!-- SEO:END --></head><body><div id="root"></div></body></html>',
+    arPricing
+  );
+  assert.ok(rendered.includes('<html lang="ar" dir="rtl">'));
+  assert.ok(rendered.includes('hreflang="fr-FR" href="https://royalbritishiptv.com/iptv-uk-1/fr/pricing"'));
+  assert.ok(rendered.includes('href="https://royalbritishiptv.com/iptv-uk-1/llms.txt"'));
+  assert.ok(rendered.includes('href="https://royalbritishiptv.com/iptv-uk-1/ai-index.json"'));
+
+  const { generateAiIndexJson, generateLlmsFullTxt, generateLlmsTxt } = await import('./aiOptimization');
+  const llms = generateLlmsTxt({
+    origin: 'https://royalbritishiptv.com',
+    posts: INITIAL_BLOG_POSTS,
+    reviews: SAMPLE_REVIEWS,
+  });
+  assert.ok(llms.includes('# Royal British IPTV UK'));
+  assert.ok(llms.includes('https://royalbritishiptv.com/iptv-uk-1/fr/'));
+  assert.ok(llms.includes('https://royalbritishiptv.com/iptv-uk-1/ar/'));
+  assert.equal(/mailto:|info@royalbritishiptv|telegram/i.test(llms), false);
+
+  const llmsFull = generateLlmsFullTxt({
+    origin: 'https://royalbritishiptv.com',
+    posts: INITIAL_BLOG_POSTS,
+    reviews: SAMPLE_REVIEWS,
+  });
+  assert.ok(llmsFull.length > llms.length);
+  assert.ok(llmsFull.includes('Detailed Subscription Plans'));
+
+  const aiIndex = generateAiIndexJson({
+    origin: 'https://royalbritishiptv.com',
+    posts: INITIAL_BLOG_POSTS,
+    reviews: SAMPLE_REVIEWS,
+  }) as { languages: Array<{ code: string }>; endpoints: Record<string, string> };
+  assert.equal(aiIndex.languages.length, 9);
+  assert.equal(aiIndex.endpoints.llmsTxt, 'https://royalbritishiptv.com/iptv-uk-1/llms.txt');
+  assert.equal(aiIndex.endpoints.sitemapLanguages, 'https://royalbritishiptv.com/iptv-uk-1/sitemap-languages.xml');
 });

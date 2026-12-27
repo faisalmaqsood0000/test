@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useGlobalCatalog } from '../hooks/useGlobalCatalog';
 import { useLanguage } from '../i18n/LanguageContext';
+import { buildLocalizedCountryIptvCopy } from '../i18n/countryIptvSeo';
 import {
   buildCategorySlug,
   buildCountrySlug,
@@ -20,10 +21,10 @@ import {
   buildSeriesSlug,
   CatalogSeoContext,
   parseCatalogPath,
+  stripCountryIptvSuffix,
 } from '../seo/catalogSeo';
 import { CATALOG_STATS } from '../data/catalogStats';
 import { buildWhatsAppLink } from '../utils/whatsapp';
-import { withBasePath } from '../utils/siteBase';
 
 interface CatalogDirectoryViewProps {
   pathname: string;
@@ -40,7 +41,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
   onOpenTrialModal,
   onCatalogContextResolved,
 }) => {
-  const { ec, g } = useLanguage();
+  const { language, ec, g, langPath } = useLanguage();
   const c = ec.catalog;
   const parsed = useMemo(() => parseCatalogPath(pathname), [pathname]);
   const [filterText, setFilterText] = useState('');
@@ -56,12 +57,17 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
 
   const matchedCountry = useMemo(() => {
     if (parsed?.kind !== 'country') return null;
+    const rawLower = parsed.slug.toLowerCase();
+    const bareLower = stripCountryIptvSuffix(rawLower);
     return (
-      baseCatalog.manifest.countries.find(
-        (item) =>
-          buildCountrySlug(item, baseCatalog.manifest.countries) === parsed.slug ||
-          item.code.toLowerCase() === parsed.slug.toLowerCase()
-      ) || null
+      baseCatalog.manifest.countries.find((item) => {
+        const canonicalSlug = buildCountrySlug(item, baseCatalog.manifest.countries);
+        return (
+          canonicalSlug === rawLower ||
+          stripCountryIptvSuffix(canonicalSlug) === bareLower ||
+          item.code.toLowerCase() === bareLower
+        );
+      }) || null
     );
   }, [parsed, baseCatalog.manifest.countries]);
 
@@ -184,7 +190,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
           <h1 className="text-2xl font-black text-white">{c.notFoundTitle}</h1>
           <p className="text-sm text-[#b0b0b0]">{c.notFoundSub}</p>
           <a
-            href={withBasePath('/channel-list')}
+            href={langPath('/channel-list')}
             onClick={(e) => handleLinkClick(e, '/channel-list')}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full rb-pill-cta text-white text-xs font-bold"
           >
@@ -211,8 +217,16 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
       .filter((item) => item.code !== matchedCountry.code)
       .slice(0, 18);
 
+    const countryCopy = buildLocalizedCountryIptvCopy({
+      lang: language,
+      countryName: matchedCountry.name,
+      regionName: translateRegion(matchedCountry.region),
+      liveCount: matchedCountry.counts.live,
+      sampleChannelNames: countryChannels.slice(0, 4).map((ch) => ch.name),
+    });
+
     const waUrl = buildWhatsAppLink({
-      source: `Country Channel Page (${matchedCountry.name})`,
+      source: `Country IPTV Page (${matchedCountry.name} IPTV)`,
       message: `Hello Royal British IPTV UK! I want to watch ${matchedCountry.name} IPTV channels (${matchedCountry.counts.live} live feeds). Please send me a free 6-hour trial or subscription details.`,
     });
 
@@ -221,7 +235,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
         {/* Breadcrumb */}
         <nav className="flex flex-wrap items-center gap-2 text-xs text-[#b0b0b0]" aria-label="Breadcrumb">
           <a
-            href={withBasePath('/channel-list')}
+            href={langPath('/channel-list')}
             onClick={(e) => handleLinkClick(e, '/channel-list')}
             className="hover:text-white inline-flex items-center gap-1"
           >
@@ -230,24 +244,34 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
           </a>
           <ChevronRight className="w-3.5 h-3.5 opacity-50" />
           <span className="text-white font-semibold">
-            {matchedCountry.flag} {matchedCountry.name}
+            {matchedCountry.flag} {countryCopy.breadcrumbCountry}
           </span>
         </nav>
 
         {/* Hero Header */}
         <header className="rounded-2xl bg-[#1a1a1a] border border-white/10 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-2xl">
+          <div className="space-y-2.5 max-w-3xl">
             <span className="text-xs font-bold uppercase tracking-wider text-[#ff5a5a] inline-flex items-center gap-1.5">
               <Globe className="w-3.5 h-3.5" />
-              <span>{translateRegion(matchedCountry.region)}</span>
+              <span>{countryCopy.badge}</span>
             </span>
-            <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
-              {matchedCountry.flag} {matchedCountry.name} — {c.liveChannelsHeading}
+            <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+              {matchedCountry.flag} {countryCopy.h1}
             </h1>
-            <p className="text-xs sm:text-sm text-[#c4c4c4]">
-              {matchedCountry.counts.live.toLocaleString()} {c.liveChannelsHeading} ·{' '}
-              {CATALOG_STATS.formatted.moviesAndSeries} {g.home.moviesSeriesWord}
+            <p className="text-xs sm:text-sm text-[#c4c4c4] leading-relaxed">
+              {countryCopy.subtitle}
             </p>
+            {/* Understated Keyword Tag Strip */}
+            <div className="flex flex-wrap gap-1.5 pt-1" aria-label={countryCopy.tagsHeading}>
+              {countryCopy.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-semibold text-[#d4d4d4]"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -291,7 +315,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
             <h2 className="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
               <Tv className="w-5 h-5 text-[#d30707]" />
               <span>
-                {matchedCountry.name} {c.liveChannelsHeading} ({filteredChannels.length.toLocaleString()})
+                {countryCopy.liveChannelsHeading} ({filteredChannels.length.toLocaleString()})
               </span>
             </h2>
           </div>
@@ -299,7 +323,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
           {countryCatalog.isLoadingCountry ? (
             <div className="p-8 rounded-2xl bg-[#1a1a1a] border border-white/10 flex items-center justify-center gap-2 text-sm text-[#c4c4c4]">
               <Loader2 className="w-4 h-4 text-[#d30707] animate-spin" />
-              <span>{matchedCountry.name}...</span>
+              <span>{matchedCountry.name} IPTV...</span>
             </div>
           ) : (
             <>
@@ -336,12 +360,43 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
                     onClick={() => setVisibleCount((prev) => prev + PAGE_LIMIT)}
                     className="px-6 py-2.5 rounded-full rb-pill-cta text-white text-xs font-bold"
                   >
-                    + {(filteredChannels.length - visibleCount).toLocaleString()} {c.liveChannelsHeading}
+                    + {(filteredChannels.length - visibleCount).toLocaleString()} {countryCopy.liveChannelsHeading}
                   </button>
                 </div>
               )}
             </>
           )}
+        </section>
+
+        {/* Country IPTV Editorial Overview & FAQs (Natural Keyword Density across all 9 languages) */}
+        <section className="rounded-2xl bg-[#1a1a1a] border border-white/10 p-6 sm:p-8 space-y-6">
+          <div className="space-y-3">
+            <h2 className="text-lg sm:text-xl font-extrabold text-white">
+              {countryCopy.overviewHeading}
+            </h2>
+            {countryCopy.overviewParagraphs.map((para, idx) => (
+              <p key={idx} className="text-sm text-[#c4c4c4] leading-relaxed">
+                {para}
+              </p>
+            ))}
+          </div>
+
+          <div className="pt-4 border-t border-white/10 space-y-3">
+            <h3 className="text-base font-bold text-white">{countryCopy.faqHeading}</h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {countryCopy.faqs.map((faq, idx) => (
+                <div
+                  key={idx}
+                  className="p-4 rounded-xl bg-[#222222] border border-white/8 space-y-1.5"
+                >
+                  <h4 className="text-xs sm:text-sm font-bold text-white leading-snug">
+                    {faq.question}
+                  </h4>
+                  <p className="text-xs text-[#b8b8b8] leading-relaxed">{faq.answer}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </section>
 
         {/* Country Featured Movies & Series */}
@@ -350,7 +405,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
             <h2 className="text-lg font-extrabold text-white flex items-center gap-2">
               <Film className="w-5 h-5 text-[#d30707]" />
               <span>
-                {matchedCountry.name} {c.moviesHeading} ({countryMovies.length})
+                {countryCopy.moviesHeading} ({countryMovies.length})
               </span>
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -359,7 +414,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
                 return (
                   <a
                     key={mv.id}
-                    href={withBasePath(path)}
+                    href={langPath(path)}
                     onClick={(e) => handleLinkClick(e, path)}
                     className="p-4 rounded-xl bg-[#1a1a1a] border border-white/10 hover:border-[#d30707]/60 transition-colors flex flex-col justify-between gap-2"
                   >
@@ -383,7 +438,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
             <h2 className="text-lg font-extrabold text-white flex items-center gap-2">
               <Layers className="w-5 h-5 text-[#d30707]" />
               <span>
-                {matchedCountry.name} {c.seriesHeading} ({countrySeries.length})
+                {countryCopy.seriesHeading} ({countrySeries.length})
               </span>
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -392,7 +447,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
                 return (
                   <a
                     key={sr.id}
-                    href={withBasePath(path)}
+                    href={langPath(path)}
                     onClick={(e) => handleLinkClick(e, path)}
                     className="p-4 rounded-xl bg-[#1a1a1a] border border-white/10 hover:border-[#d30707]/60 transition-colors flex flex-col justify-between gap-2"
                   >
@@ -413,7 +468,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
         {/* Internal Links to More Countries */}
         <section className="space-y-3 pt-4 border-t border-white/10">
           <h2 className="text-sm font-bold uppercase tracking-wider text-[#b0b0b0]">
-            {c.moreCountries}
+            {countryCopy.moreCountriesHeading}
           </h2>
           <div className="flex flex-wrap gap-2">
             {otherCountries.map((other) => {
@@ -421,11 +476,11 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
               return (
                 <a
                   key={other.code}
-                  href={withBasePath(path)}
+                  href={langPath(path)}
                   onClick={(e) => handleLinkClick(e, path)}
                   className="px-3 py-1.5 rounded-lg bg-[#1a1a1a] hover:bg-[#2a2a2a] border border-white/10 text-xs text-[#e0e0e0] hover:text-white transition-colors"
                 >
-                  {other.flag} {other.name} ({other.counts.live})
+                  {other.flag} {other.name} IPTV ({other.counts.live})
                 </a>
               );
             })}
@@ -458,7 +513,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
         <nav className="flex flex-wrap items-center gap-2 text-xs text-[#b0b0b0]" aria-label="Breadcrumb">
           <a
-            href={withBasePath('/channel-list')}
+            href={langPath('/channel-list')}
             onClick={(e) => handleLinkClick(e, '/channel-list')}
             className="hover:text-white inline-flex items-center gap-1"
           >
@@ -506,7 +561,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
             return (
               <a
                 key={cat.name}
-                href={withBasePath(path)}
+                href={langPath(path)}
                 onClick={(e) => handleLinkClick(e, path)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                   active
@@ -597,7 +652,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <a
-            href={withBasePath('/channel-list')}
+            href={langPath('/channel-list')}
             onClick={(e) => handleLinkClick(e, '/channel-list')}
             className="text-xs text-[#b0b0b0] hover:text-white inline-flex items-center gap-1"
           >
@@ -605,7 +660,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
             <span>{c.backToChannels}</span>
           </a>
           <a
-            href={withBasePath('/series')}
+            href={langPath('/series')}
             onClick={(e) => handleLinkClick(e, '/series')}
             className="text-xs font-bold text-[#ff5a5a] hover:text-white inline-flex items-center gap-1"
           >
@@ -626,7 +681,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
         {/* Genre Links */}
         <div className="flex flex-wrap gap-2">
           <a
-            href={withBasePath('/movies')}
+            href={langPath('/movies')}
             onClick={(e) => handleLinkClick(e, '/movies')}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
               !matchedMovieGenre
@@ -642,7 +697,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
             return (
               <a
                 key={genre}
-                href={withBasePath(path)}
+                href={langPath(path)}
                 onClick={(e) => handleLinkClick(e, path)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                   isActive
@@ -673,7 +728,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
             return (
               <a
                 key={mv.id}
-                href={withBasePath(path)}
+                href={langPath(path)}
                 onClick={(e) => handleLinkClick(e, path)}
                 className="p-4 rounded-xl bg-[#1a1a1a] border border-white/10 hover:border-[#d30707]/60 transition-colors flex flex-col justify-between gap-3"
               >
@@ -710,7 +765,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
           <h1 className="text-2xl font-black text-white">{c.notFoundTitle}</h1>
           <p className="text-sm text-[#b0b0b0]">{c.notFoundSub}</p>
           <a
-            href={withBasePath('/movies')}
+            href={langPath('/movies')}
             onClick={(e) => handleLinkClick(e, '/movies')}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full rb-pill-cta text-white text-xs font-bold"
           >
@@ -736,7 +791,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
         <nav className="flex flex-wrap items-center gap-2 text-xs text-[#b0b0b0]" aria-label="Breadcrumb">
           <a
-            href={withBasePath('/movies')}
+            href={langPath('/movies')}
             onClick={(e) => handleLinkClick(e, '/movies')}
             className="hover:text-white inline-flex items-center gap-1"
           >
@@ -745,7 +800,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
           </a>
           <ChevronRight className="w-3.5 h-3.5 opacity-50" />
           <a
-            href={withBasePath(`/movies/${buildCategorySlug(matchedMovie.category)}`)}
+            href={langPath(`/movies/${buildCategorySlug(matchedMovie.category)}`)}
             onClick={(e) =>
               handleLinkClick(e, `/movies/${buildCategorySlug(matchedMovie.category)}`)
             }
@@ -784,7 +839,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
               <div className="text-[11px] text-[#999]">{c.countryOrigin}</div>
               {countryObj ? (
                 <a
-                  href={withBasePath(
+                  href={langPath(
                     `/channel-list/country/${buildCountrySlug(countryObj, baseCatalog.manifest.countries)}`
                   )}
                   onClick={(e) =>
@@ -832,7 +887,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
                 return (
                   <a
                     key={item.id}
-                    href={withBasePath(path)}
+                    href={langPath(path)}
                     onClick={(e) => handleLinkClick(e, path)}
                     className="p-4 rounded-xl bg-[#1a1a1a] border border-white/10 hover:border-[#d30707]/60 transition-colors"
                   >
@@ -872,7 +927,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <a
-            href={withBasePath('/channel-list')}
+            href={langPath('/channel-list')}
             onClick={(e) => handleLinkClick(e, '/channel-list')}
             className="text-xs text-[#b0b0b0] hover:text-white inline-flex items-center gap-1"
           >
@@ -880,7 +935,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
             <span>{c.backToChannels}</span>
           </a>
           <a
-            href={withBasePath('/movies')}
+            href={langPath('/movies')}
             onClick={(e) => handleLinkClick(e, '/movies')}
             className="text-xs font-bold text-[#ff5a5a] hover:text-white inline-flex items-center gap-1"
           >
@@ -900,7 +955,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
 
         <div className="flex flex-wrap gap-2">
           <a
-            href={withBasePath('/series')}
+            href={langPath('/series')}
             onClick={(e) => handleLinkClick(e, '/series')}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
               !matchedSeriesGenre
@@ -916,7 +971,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
             return (
               <a
                 key={genre}
-                href={withBasePath(path)}
+                href={langPath(path)}
                 onClick={(e) => handleLinkClick(e, path)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                   isActive
@@ -947,7 +1002,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
             return (
               <a
                 key={sr.id}
-                href={withBasePath(path)}
+                href={langPath(path)}
                 onClick={(e) => handleLinkClick(e, path)}
                 className="p-4 rounded-xl bg-[#1a1a1a] border border-white/10 hover:border-[#d30707]/60 transition-colors flex flex-col justify-between gap-3"
               >
@@ -980,7 +1035,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
         <h1 className="text-2xl font-black text-white">{c.notFoundTitle}</h1>
         <p className="text-sm text-[#b0b0b0]">{c.notFoundSub}</p>
         <a
-          href={withBasePath('/series')}
+          href={langPath('/series')}
           onClick={(e) => handleLinkClick(e, '/series')}
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full rb-pill-cta text-white text-xs font-bold"
         >
@@ -1006,7 +1061,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
       <nav className="flex flex-wrap items-center gap-2 text-xs text-[#b0b0b0]" aria-label="Breadcrumb">
         <a
-          href={withBasePath('/series')}
+          href={langPath('/series')}
           onClick={(e) => handleLinkClick(e, '/series')}
           className="hover:text-white inline-flex items-center gap-1"
         >
@@ -1015,7 +1070,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
         </a>
         <ChevronRight className="w-3.5 h-3.5 opacity-50" />
         <a
-          href={withBasePath(`/series/${buildCategorySlug(matchedSeries.category)}`)}
+          href={langPath(`/series/${buildCategorySlug(matchedSeries.category)}`)}
           onClick={(e) =>
             handleLinkClick(e, `/series/${buildCategorySlug(matchedSeries.category)}`)
           }
@@ -1052,7 +1107,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
             <div className="text-[11px] text-[#999]">{c.countryOrigin}</div>
             {seriesCountryObj ? (
               <a
-                href={withBasePath(
+                href={langPath(
                   `/channel-list/country/${buildCountrySlug(seriesCountryObj, baseCatalog.manifest.countries)}`
                 )}
                 onClick={(e) =>
@@ -1100,7 +1155,7 @@ export const CatalogDirectoryView: React.FC<CatalogDirectoryViewProps> = ({
               return (
                 <a
                   key={item.id}
-                  href={withBasePath(path)}
+                  href={langPath(path)}
                   onClick={(e) => handleLinkClick(e, path)}
                   className="p-4 rounded-xl bg-[#1a1a1a] border border-white/10 hover:border-[#d30707]/60 transition-colors"
                 >

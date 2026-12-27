@@ -66,7 +66,7 @@ export const BlogView: React.FC<BlogViewProps> = ({
   onSelectSlug,
   onPostsLoaded,
 }) => {
-  const { g, sp, ec } = useLanguage();
+  const { g, sp, ec, langPath } = useLanguage();
   const [posts, setPosts] = useState<BlogPost[]>(INITIAL_BLOG_POSTS);
   const [isLoading, setIsLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
@@ -365,7 +365,7 @@ export const BlogView: React.FC<BlogViewProps> = ({
                     {relatedPosts.map((rel) => (
                       <a
                         key={rel.id}
-                        href={withBasePath(`/blog/${encodeURIComponent(rel.slug)}`)}
+                        href={langPath(`/blog/${encodeURIComponent(rel.slug)}`)}
                         onClick={(e) => {
                           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                           e.preventDefault();
@@ -487,7 +487,7 @@ export const BlogView: React.FC<BlogViewProps> = ({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
               {leadStory && (
                 <a
-                  href={withBasePath(`/blog/${encodeURIComponent(leadStory.slug)}`)}
+                  href={langPath(`/blog/${encodeURIComponent(leadStory.slug)}`)}
                   onClick={(e) => {
                     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                     e.preventDefault();
@@ -552,7 +552,7 @@ export const BlogView: React.FC<BlogViewProps> = ({
                       dispatchRail.map((post, idx) => (
                         <a
                           key={post.id}
-                          href={withBasePath(`/blog/${encodeURIComponent(post.slug)}`)}
+                          href={langPath(`/blog/${encodeURIComponent(post.slug)}`)}
                           onClick={(e) => {
                             if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                             e.preventDefault();
@@ -621,7 +621,7 @@ export const BlogView: React.FC<BlogViewProps> = ({
                       className="group rounded-2xl bg-[#161616] border border-white/10 hover:border-[#d30707]/50 overflow-hidden transition-all"
                     >
                       <a
-                        href={withBasePath(`/blog/${encodeURIComponent(post.slug)}`)}
+                        href={langPath(`/blog/${encodeURIComponent(post.slug)}`)}
                         onClick={(e) => {
                           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                           e.preventDefault();

@@ -39,14 +39,27 @@ import {
 } from './src/seo/seoEngine';
 import {
   buildSsrSemanticHtml,
+  generateBlogsLanguagesSitemapXml,
   generateBlogsSitemapXml,
   generateChannelsSitemapXml,
+  generateLanguagesSitemapXml,
+  generateMoviesLanguagesSitemapXml,
   generateMoviesSitemapXml,
   generatePagesSitemapXml,
+  generateSeriesLanguagesSitemapXml,
   generateSeriesSitemapXml,
   generateSitemapIndexXml,
 } from './src/seo/catalogSeo';
-import { getCatalogIndex, resolveServerCatalogContext } from './server/catalogStore';
+import {
+  generateAiIndexJson,
+  generateLlmsFullTxt,
+  generateLlmsTxt,
+} from './src/seo/aiOptimization';
+import {
+  getCatalogIndex,
+  resolveCanonicalCountryRedirect,
+  resolveServerCatalogContext,
+} from './server/catalogStore';
 import {
   checkReviewSubmitRateLimit,
   deleteReviewById,
@@ -73,9 +86,12 @@ import {
 import { verifyDiscussionWebhookSignature } from './server/discussionSecurity';
 import { resolveHealthyFrontendDir } from './server/distResolver';
 import {
+  extractLangFromPath,
+  NON_DEFAULT_LANG_DIRS,
   resolveRootRedirectTarget,
   SITE_BASE_PATH,
   SITE_BASE_PREFIX,
+  SiteLangCode,
   stripBasePath,
 } from './src/utils/siteBase';
 
@@ -83,11 +99,17 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 function resolveRequestOrigin(req: Request): string {
+  const host = (req.get('x-forwarded-host') || req.get('host') || '').split(',')[0].trim();
+  const isLocalHost = /^(localhost|127\.0\.0\.1|0\.0\.0\.0)(:\d+)?$/i.test(host);
+  if (host && !isLocalHost) {
+    const protoHeader = (req.get('x-forwarded-proto') || req.protocol || 'https').split(',')[0].trim();
+    const proto = protoHeader === 'http' || protoHeader === 'https' ? protoHeader : 'https';
+    return normalizeOrigin(`${proto}://${host}`);
+  }
   const configured = (process.env.APP_URL || '').trim();
   if (/^https?:\/\/[^/\s]+$/i.test(configured.replace(/\/+$/, ''))) {
     return normalizeOrigin(configured);
   }
-  const host = req.get('host');
   if (host) {
     const protoHeader = (req.get('x-forwarded-proto') || req.protocol || 'https').split(',')[0].trim();
     const proto = protoHeader === 'http' || protoHeader === 'https' ? protoHeader : 'https';
@@ -122,7 +144,9 @@ async function startServer() {
     }
     const qIndex = req.originalUrl.indexOf('?');
     const rawSearch = qIndex >= 0 ? req.originalUrl.slice(qIndex) : '';
-    const redirectTarget = resolveRootRedirectTarget(req.path, rawSearch);
+    const redirectTarget =
+      resolveRootRedirectTarget(req.path, rawSearch) ||
+      resolveCanonicalCountryRedirect(req.path, rawSearch);
     if (redirectTarget) {
       res.setHeader('X-Robots-Tag', 'noindex, noarchive, follow');
       res.setHeader('Cache-Control', 'public, max-age=3600');
@@ -143,16 +167,25 @@ async function startServer() {
       .send(generateRobotsTxt(origin));
   });
 
-  // Modular Google Search Central Sitemap Index + 5 Child Sitemaps (served strictly under /iptv-uk-1/)
+  // Modular Google Search Central Master Sitemap Index + 17 Child Sitemaps (served strictly under /iptv-uk-1/)
+  app.get(`${SITE_BASE_PATH}/sitemap_index.xml`, (_req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+    res.redirect(301, `${SITE_BASE_PATH}/sitemap.xml`);
+  });
+
   app.get(`${SITE_BASE_PATH}/sitemap.xml`, (req: Request, res: Response) => {
     const origin = resolveRequestOrigin(req);
     const { posts } = getBlogDashboard();
-    const lastmod = posts[0]?.publishedAt
-      ? new Date(posts[0].publishedAt).toISOString().slice(0, 10)
-      : new Date().toISOString().slice(0, 10);
+    const { reviews } = getSeoReviewsPayload();
+    const candidateDates = [
+      new Date().toISOString().slice(0, 10),
+      posts[0]?.publishedAt ? new Date(posts[0].publishedAt).toISOString().slice(0, 10) : '',
+      reviews[0]?.createdAt ? new Date(reviews[0].createdAt).toISOString().slice(0, 10) : '',
+    ].filter(Boolean);
+    const lastmod = candidateDates.sort().reverse()[0] || new Date().toISOString().slice(0, 10);
     res
       .status(200)
-      .setHeader('Cache-Control', 'public, max-age=600')
+      .setHeader('Cache-Control', 'no-cache, must-revalidate')
       .type('application/xml; charset=utf-8')
       .send(generateSitemapIndexXml(origin, lastmod));
   });
@@ -163,9 +196,75 @@ async function startServer() {
     const { reviews } = getSeoReviewsPayload();
     res
       .status(200)
-      .setHeader('Cache-Control', 'public, max-age=600')
+      .setHeader('Cache-Control', 'no-cache, must-revalidate')
       .type('application/xml; charset=utf-8')
       .send(generatePagesSitemapXml(origin, posts, reviews));
+  });
+
+  app.get(`${SITE_BASE_PATH}/sitemap-languages.xml`, (req: Request, res: Response) => {
+    const origin = resolveRequestOrigin(req);
+    const { posts } = getBlogDashboard();
+    const { reviews } = getSeoReviewsPayload();
+    res
+      .status(200)
+      .setHeader('Cache-Control', 'no-cache, must-revalidate')
+      .type('application/xml; charset=utf-8')
+      .send(generateLanguagesSitemapXml(origin, posts, reviews));
+  });
+
+  // AI & LLM Knowledge Discovery Endpoints (llms.txt, llms-full.txt, ai-index.json)
+  app.get(`${SITE_BASE_PATH}/llms.txt`, (req: Request, res: Response) => {
+    const origin = resolveRequestOrigin(req);
+    const { posts } = getBlogDashboard();
+    const { reviews, summary } = getSeoReviewsPayload();
+    res
+      .status(200)
+      .setHeader('Access-Control-Allow-Origin', '*')
+      .setHeader('Cache-Control', 'public, max-age=600')
+      .type('text/markdown; charset=utf-8')
+      .send(generateLlmsTxt({ origin, posts, reviews, summary }));
+  });
+
+  app.get(`${SITE_BASE_PATH}/llms-full.txt`, (req: Request, res: Response) => {
+    const origin = resolveRequestOrigin(req);
+    const { posts } = getBlogDashboard();
+    const { reviews, summary } = getSeoReviewsPayload();
+    const catalog = getCatalogIndex();
+    res
+      .status(200)
+      .setHeader('Access-Control-Allow-Origin', '*')
+      .setHeader('Cache-Control', 'public, max-age=600')
+      .type('text/markdown; charset=utf-8')
+      .send(
+        generateLlmsFullTxt({
+          origin,
+          posts,
+          reviews,
+          summary,
+          manifest: catalog.manifest,
+        })
+      );
+  });
+
+  app.get(`${SITE_BASE_PATH}/ai-index.json`, (req: Request, res: Response) => {
+    const origin = resolveRequestOrigin(req);
+    const { posts } = getBlogDashboard();
+    const { reviews, summary } = getSeoReviewsPayload();
+    const catalog = getCatalogIndex();
+    res
+      .status(200)
+      .setHeader('Access-Control-Allow-Origin', '*')
+      .setHeader('Cache-Control', 'public, max-age=600')
+      .type('application/json; charset=utf-8')
+      .json(
+        generateAiIndexJson({
+          origin,
+          posts,
+          reviews,
+          summary,
+          manifest: catalog.manifest,
+        })
+      );
   });
 
   app.get(`${SITE_BASE_PATH}/sitemap-blogs.xml`, (req: Request, res: Response) => {
@@ -173,9 +272,19 @@ async function startServer() {
     const { posts } = getBlogDashboard();
     res
       .status(200)
-      .setHeader('Cache-Control', 'public, max-age=600')
+      .setHeader('Cache-Control', 'no-cache, must-revalidate')
       .type('application/xml; charset=utf-8')
       .send(generateBlogsSitemapXml(origin, posts));
+  });
+
+  app.get(`${SITE_BASE_PATH}/sitemap-blogs-languages.xml`, (req: Request, res: Response) => {
+    const origin = resolveRequestOrigin(req);
+    const { posts } = getBlogDashboard();
+    res
+      .status(200)
+      .setHeader('Cache-Control', 'no-cache, must-revalidate')
+      .type('application/xml; charset=utf-8')
+      .send(generateBlogsLanguagesSitemapXml(origin, posts));
   });
 
   app.get(`${SITE_BASE_PATH}/sitemap-channels.xml`, (req: Request, res: Response) => {
@@ -183,9 +292,25 @@ async function startServer() {
     const catalog = getCatalogIndex();
     res
       .status(200)
-      .setHeader('Cache-Control', 'public, max-age=1800')
+      .setHeader('Cache-Control', 'no-cache, must-revalidate')
       .type('application/xml; charset=utf-8')
-      .send(generateChannelsSitemapXml(origin, catalog.manifest));
+      .send(generateChannelsSitemapXml(origin, catalog.manifest, 'en'));
+  });
+
+  app.get(`${SITE_BASE_PATH}/sitemap-channels-:lang.xml`, (req: Request, res: Response) => {
+    const rawLang = String(req.params.lang || '').toLowerCase();
+    if (!(NON_DEFAULT_LANG_DIRS as readonly string[]).includes(rawLang)) {
+      res.status(404).type('text/plain; charset=utf-8').send('Not Found');
+      return;
+    }
+    const langParam = rawLang as SiteLangCode;
+    const origin = resolveRequestOrigin(req);
+    const catalog = getCatalogIndex();
+    res
+      .status(200)
+      .setHeader('Cache-Control', 'no-cache, must-revalidate')
+      .type('application/xml; charset=utf-8')
+      .send(generateChannelsSitemapXml(origin, catalog.manifest, langParam));
   });
 
   app.get(`${SITE_BASE_PATH}/sitemap-movies.xml`, (req: Request, res: Response) => {
@@ -193,9 +318,19 @@ async function startServer() {
     const catalog = getCatalogIndex();
     res
       .status(200)
-      .setHeader('Cache-Control', 'public, max-age=1800')
+      .setHeader('Cache-Control', 'no-cache, must-revalidate')
       .type('application/xml; charset=utf-8')
       .send(generateMoviesSitemapXml(origin, catalog.movies));
+  });
+
+  app.get(`${SITE_BASE_PATH}/sitemap-movies-languages.xml`, (req: Request, res: Response) => {
+    const origin = resolveRequestOrigin(req);
+    const catalog = getCatalogIndex();
+    res
+      .status(200)
+      .setHeader('Cache-Control', 'no-cache, must-revalidate')
+      .type('application/xml; charset=utf-8')
+      .send(generateMoviesLanguagesSitemapXml(origin, catalog.movies));
   });
 
   app.get(`${SITE_BASE_PATH}/sitemap-series.xml`, (req: Request, res: Response) => {
@@ -203,9 +338,19 @@ async function startServer() {
     const catalog = getCatalogIndex();
     res
       .status(200)
-      .setHeader('Cache-Control', 'public, max-age=1800')
+      .setHeader('Cache-Control', 'no-cache, must-revalidate')
       .type('application/xml; charset=utf-8')
       .send(generateSeriesSitemapXml(origin, catalog.series));
+  });
+
+  app.get(`${SITE_BASE_PATH}/sitemap-series-languages.xml`, (req: Request, res: Response) => {
+    const origin = resolveRequestOrigin(req);
+    const catalog = getCatalogIndex();
+    res
+      .status(200)
+      .setHeader('Cache-Control', 'no-cache, must-revalidate')
+      .type('application/xml; charset=utf-8')
+      .send(generateSeriesLanguagesSitemapXml(origin, catalog.series));
   });
 
   app.get(`${SITE_BASE_PATH}/rss.xml`, (req: Request, res: Response) => {
@@ -753,19 +898,28 @@ async function startServer() {
       : getPublicReviewsPayload();
     const catalogContext = resolveServerCatalogContext(reqPath);
     const hasSearchQuery = Object.keys(req.query || {}).length > 0;
+    const pageLang = extractLangFromPath(reqPath);
     const seo = resolveSeoMetadata({
       origin,
       pathname: reqPath,
       posts,
       reviews,
       reviewsSummary: summary,
+      languageCode: pageLang,
       catalogContext,
       hasSearchQuery,
     });
+    res.setHeader('Content-Language', seo.htmlLang);
     if (seo.pageKey === 'admin') {
       res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
-    } else if (hasSearchQuery) {
-      res.setHeader('X-Robots-Tag', 'noindex, follow');
+    } else {
+      res.setHeader(
+        'Link',
+        `<${seo.aiDiscovery.llmsTxt}>; rel="alternate"; type="text/markdown", <${seo.aiDiscovery.aiIndexJson}>; rel="alternate"; type="application/json"`
+      );
+      if (hasSearchQuery) {
+        res.setHeader('X-Robots-Tag', 'noindex, follow');
+      }
     }
     const activePost =
       seo.pageKey === 'blog-post'

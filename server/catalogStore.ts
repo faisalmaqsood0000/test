@@ -13,7 +13,9 @@ import {
   CatalogSeoContext,
   CatalogSeriesItem,
   parseCatalogPath,
+  stripCountryIptvSuffix,
 } from '../src/seo/catalogSeo';
+import { extractLangFromPath, withLangBasePath } from '../src/utils/siteBase';
 
 type SearchIndexTuple = [string, string, string, string, string, string];
 
@@ -76,6 +78,10 @@ export function getCatalogIndex(): LoadedCatalogIndex {
   for (const country of manifest.countries) {
     const slug = buildCountrySlug(country, manifest.countries);
     countryBySlug.set(slug, country);
+    const bareSlug = stripCountryIptvSuffix(slug);
+    if (bareSlug && !countryBySlug.has(bareSlug)) {
+      countryBySlug.set(bareSlug, country);
+    }
     countryByCode.set(country.code.toUpperCase(), country);
   }
 
@@ -167,9 +173,11 @@ export function resolveServerCatalogContext(pathname: string): CatalogSeoContext
 
   switch (parsed.kind) {
     case 'country': {
+      const normalizedSlug = parsed.slug.toLowerCase();
       const country =
-        index.countryBySlug.get(parsed.slug) ||
-        index.countryByCode.get(parsed.slug.toUpperCase()) ||
+        index.countryBySlug.get(normalizedSlug) ||
+        index.countryBySlug.get(stripCountryIptvSuffix(normalizedSlug)) ||
+        index.countryByCode.get(stripCountryIptvSuffix(normalizedSlug).toUpperCase()) ||
         null;
       if (!country) return { manifest: index.manifest };
       return {
@@ -237,4 +245,31 @@ export function resolveServerCatalogContext(pathname: string): CatalogSeoContext
     default:
       return { manifest: index.manifest };
   }
+}
+
+/**
+ * Returns the permanent 301 redirect target when a visitor or crawler requests a legacy
+ * country URL without the `-iptv` suffix (e.g. `/iptv-uk-1/channel-list/country/ireland` ->
+ * `/iptv-uk-1/channel-list/country/ireland-iptv`, preserving any language directory prefix).
+ */
+export function resolveCanonicalCountryRedirect(pathname: string, rawSearch = ''): string | null {
+  const parsed = parseCatalogPath(pathname);
+  if (parsed?.kind !== 'country') return null;
+
+  const index = getCatalogIndex();
+  const normalized = parsed.slug.toLowerCase();
+  const country =
+    index.countryBySlug.get(normalized) ||
+    index.countryBySlug.get(stripCountryIptvSuffix(normalized)) ||
+    index.countryByCode.get(stripCountryIptvSuffix(normalized).toUpperCase()) ||
+    null;
+
+  if (!country) return null;
+
+  const canonicalSlug = buildCountrySlug(country, index.manifest.countries);
+  if (parsed.slug === canonicalSlug) return null;
+
+  const lang = extractLangFromPath(pathname);
+  const targetPath = withLangBasePath(`/channel-list/country/${canonicalSlug}`, lang);
+  return `${targetPath}${rawSearch}`;
 }

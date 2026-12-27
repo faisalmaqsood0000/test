@@ -5,7 +5,18 @@ import { FREE_TRIAL_UK_FAQS } from '../data/trialFaqs';
 import { EPL_12M_FAQS, EPL_SUB_FAQS } from '../data/eplFaqs';
 import { BlogPost } from '../types/blog';
 import { CustomerReview, ReviewsSummary } from '../types/review';
-import { SITE_BASE_PATH, stripBasePath, withBasePath } from '../utils/siteBase';
+import {
+  ALL_SITE_LANGUAGES,
+  extractLangFromPath,
+  SITE_BASE_PATH,
+  SiteLangCode,
+  stripBasePath,
+  withBasePath,
+  withLangBasePath,
+} from '../utils/siteBase';
+import { getLocalizedPagesAndSeo } from '../i18n/localizedPagesAndSeo';
+import { buildLocalizedCountryIptvCopy } from '../i18n/countryIptvSeo';
+import { AI_CRAWLER_USER_AGENTS } from './aiOptimization';
 
 import {
   buildCategorySlug,
@@ -14,6 +25,7 @@ import {
   buildSeriesSlug,
   CatalogSeoContext,
   parseCatalogPath,
+  stripCountryIptvSuffix,
 } from './catalogSeo';
 
 export type SeoPageKey =
@@ -43,19 +55,29 @@ export type SeoPageKey =
 
 export interface ResolvedSeoMetadata {
   pageKey: SeoPageKey;
+  languageCode: SiteLangCode;
+  htmlLang: string;
+  htmlDir: 'ltr' | 'rtl';
   title: string;
   description: string;
   keywords: string;
   robots: string;
   canonicalUrl: string;
+  alternates: Array<{ hreflang: string; href: string }>;
   ogType: 'website' | 'article';
   ogLocale: string;
+  ogAlternateLocales: string[];
   ogLogo: string;
   ogImage: string;
   ogImageAlt: string;
   ogImageWidth?: number;
   ogImageHeight?: number;
   ogImageType?: string;
+  aiDiscovery: {
+    llmsTxt: string;
+    llmsFullTxt: string;
+    aiIndexJson: string;
+  };
   articleMeta?: {
     publishedTime: string;
     modifiedTime: string;
@@ -68,20 +90,49 @@ export interface ResolvedSeoMetadata {
 
 export const DEFAULT_SITE_ORIGIN = 'https://royalbritishiptv.com';
 
-const LANGUAGE_TO_LOCALE: Record<string, { htmlLang: string; ogLocale: string }> = {
-  en: { htmlLang: 'en-GB', ogLocale: 'en_GB' },
-  zh: { htmlLang: 'zh-CN', ogLocale: 'zh_CN' },
-  pt: { htmlLang: 'pt-PT', ogLocale: 'pt_PT' },
-  hu: { htmlLang: 'hu-HU', ogLocale: 'hu_HU' },
-  pl: { htmlLang: 'pl-PL', ogLocale: 'pl_PL' },
-  ar: { htmlLang: 'ar', ogLocale: 'ar_AR' },
-  fr: { htmlLang: 'fr-FR', ogLocale: 'fr_FR' },
-  es: { htmlLang: 'es-ES', ogLocale: 'es_ES' },
-  de: { htmlLang: 'de-DE', ogLocale: 'de_DE' },
+const LANGUAGE_TO_LOCALE: Record<
+  SiteLangCode,
+  { htmlLang: string; ogLocale: string; dir: 'ltr' | 'rtl' }
+> = {
+  en: { htmlLang: 'en-GB', ogLocale: 'en_GB', dir: 'ltr' },
+  zh: { htmlLang: 'zh-CN', ogLocale: 'zh_CN', dir: 'ltr' },
+  pt: { htmlLang: 'pt-PT', ogLocale: 'pt_PT', dir: 'ltr' },
+  hu: { htmlLang: 'hu-HU', ogLocale: 'hu_HU', dir: 'ltr' },
+  pl: { htmlLang: 'pl-PL', ogLocale: 'pl_PL', dir: 'ltr' },
+  ar: { htmlLang: 'ar', ogLocale: 'ar_AR', dir: 'rtl' },
+  fr: { htmlLang: 'fr-FR', ogLocale: 'fr_FR', dir: 'ltr' },
+  es: { htmlLang: 'es-ES', ogLocale: 'es_ES', dir: 'ltr' },
+  de: { htmlLang: 'de-DE', ogLocale: 'de_DE', dir: 'ltr' },
 };
 
-export function getLocaleInfo(langCode?: string): { htmlLang: string; ogLocale: string } {
-  return LANGUAGE_TO_LOCALE[langCode || 'en'] || LANGUAGE_TO_LOCALE.en;
+export function getLocaleInfo(langCode?: string): {
+  htmlLang: string;
+  ogLocale: string;
+  dir: 'ltr' | 'rtl';
+} {
+  const key = (langCode || 'en') as SiteLangCode;
+  return LANGUAGE_TO_LOCALE[key] || LANGUAGE_TO_LOCALE.en;
+}
+
+export function buildHreflangAlternates(
+  origin: string,
+  internalPath: string
+): Array<{ hreflang: string; href: string }> {
+  const list = ALL_SITE_LANGUAGES.map((code) => ({
+    hreflang: LANGUAGE_TO_LOCALE[code].htmlLang,
+    href: `${origin}${withLangBasePath(internalPath, code)}`,
+  }));
+  list.push({
+    hreflang: 'x-default',
+    href: `${origin}${withLangBasePath(internalPath, 'en')}`,
+  });
+  return list;
+}
+
+function getAlternateOgLocales(currentLang: SiteLangCode): string[] {
+  return ALL_SITE_LANGUAGES.filter((c) => c !== currentLang).map(
+    (c) => LANGUAGE_TO_LOCALE[c].ogLocale
+  );
 }
 
 export function normalizeOrigin(rawOrigin?: string | null): string {
@@ -218,6 +269,15 @@ function buildOrganizationNode(origin: string) {
     image: { '@id': `${siteRoot}/#logo` },
     telephone: CONTACT_INFO.whatsappNumber,
     sameAs: [CONTACT_INFO.whatsappUrl],
+    knowsAbout: [
+      'British IPTV Subscription',
+      'United Kingdom IPTV',
+      'UK IPTV Subscription',
+      '4K Ultra HD Sports Streaming',
+      'English Premier League Live Broadcasts',
+      'Xtream Codes and M3U IPTV Playlists',
+      'Amazon Firestick and Smart TV IPTV Setup',
+    ],
     contactPoint: [
       {
         '@type': 'ContactPoint',
@@ -331,7 +391,8 @@ function buildWebSiteNode(origin: string, htmlLang: string) {
 function buildBreadcrumbNode(
   origin: string,
   canonicalUrl: string,
-  items: Array<{ name: string; path: string }>
+  items: Array<{ name: string; path: string }>,
+  lang: SiteLangCode = 'en'
 ) {
   return {
     '@type': 'BreadcrumbList',
@@ -340,8 +401,15 @@ function buildBreadcrumbNode(
       '@type': 'ListItem',
       position: idx + 1,
       name: item.name,
-      item: toAbsoluteUrl(origin, item.path),
+      item: `${origin}${withLangBasePath(item.path, lang)}`,
     })),
+  };
+}
+
+function buildSpeakableSpec() {
+  return {
+    '@type': 'SpeakableSpecification',
+    cssSelector: ['h1', 'main p', '.ssr-seo-hero'],
   };
 }
 
@@ -558,7 +626,21 @@ export function resolveSeoMetadata(params: {
 }): ResolvedSeoMetadata {
   const origin = normalizeOrigin(params.origin);
   const siteRoot = getSiteRoot(origin);
-  const { htmlLang, ogLocale } = getLocaleInfo(params.languageCode);
+  const resolvedLang: SiteLangCode =
+    params.languageCode && params.languageCode in LANGUAGE_TO_LOCALE
+      ? (params.languageCode as SiteLangCode)
+      : extractLangFromPath(params.pathname);
+  const { htmlLang, ogLocale, dir: htmlDir } = getLocaleInfo(resolvedLang);
+  const ogAlternateLocales = getAlternateOgLocales(resolvedLang);
+  const aiDiscovery = {
+    llmsTxt: `${siteRoot}/llms.txt`,
+    llmsFullTxt: `${siteRoot}/llms-full.txt`,
+    aiIndexJson: `${siteRoot}/ai-index.json`,
+  };
+  const locPack = getLocalizedPagesAndSeo(resolvedLang);
+  const locSeo = locPack.seo;
+  const langCanonical = (internalPath: string) =>
+    `${origin}${withLangBasePath(internalPath, resolvedLang)}`;
   const { pageKey: rawKey, blogSlug } = resolvePathToSeoKey(params.pathname);
   const posts = Array.isArray(params.posts) ? params.posts : [];
   const approvedReviews = Array.isArray(params.reviews)
@@ -584,10 +666,26 @@ export function resolveSeoMetadata(params: {
   const localBusinessNode = buildLocalBusinessNode(origin);
   const websiteNode = buildWebSiteNode(origin, htmlLang);
 
+  const finalize = (
+    internalPath: string,
+    payload: Omit<
+      ResolvedSeoMetadata,
+      'languageCode' | 'htmlLang' | 'htmlDir' | 'alternates' | 'ogAlternateLocales' | 'aiDiscovery'
+    >
+  ): ResolvedSeoMetadata => ({
+    ...payload,
+    languageCode: resolvedLang,
+    htmlLang,
+    htmlDir,
+    alternates: payload.pageKey === 'admin' ? [] : buildHreflangAlternates(origin, internalPath),
+    ogAlternateLocales: payload.pageKey === 'admin' ? [] : ogAlternateLocales,
+    aiDiscovery,
+  });
+
   // Admin panel is strictly private and non-indexed
   if (pageKey === 'admin') {
     const canonicalUrl = `${siteRoot}/admin`;
-    return {
+    return finalize('/admin', {
       pageKey: 'admin',
       title: 'Admin Panel | Royal British IPTV UK',
       description: 'Protected Royal British IPTV UK customer review moderation and blog management console.',
@@ -603,17 +701,23 @@ export function resolveSeoMetadata(params: {
       ogImageHeight: 512,
       ogImageType: 'image/png',
       jsonLd: null,
-    };
+    });
   }
 
-  // Verified Customer Reviews (/iptv-uk/reviews) — search-engine indexable Review + LocalBusiness + AggregateRating schema
+  // Verified Customer Reviews (/iptv-uk-1/reviews & /{lang}/reviews)
   if (pageKey === 'reviews') {
-    const canonicalUrl = `${siteRoot}/reviews`;
+    const canonicalUrl = langCanonical('/reviews');
     const agg = computeAggregateRating(approvedReviews, params.reviewsSummary);
-    const title = 'Verified UK Customer Reviews & TV Photos | Royal British IPTV';
-    const description = agg
-      ? `Read ${agg.reviewCount} verified UK customer reviews (${agg.ratingValue}/5 stars) with real living-room TV setup photos for Royal British IPTV UK across Britain.`
-      : 'Read verified UK customer reviews with real living-room TV setup photos, names, and UK cities for Royal British IPTV UK 4K streaming.';
+    const title =
+      resolvedLang === 'en'
+        ? 'Verified UK Customer Reviews & TV Photos | Royal British IPTV'
+        : locSeo.reviewsTitle;
+    const description =
+      resolvedLang === 'en'
+        ? agg
+          ? `Read ${agg.reviewCount} verified UK customer reviews (${agg.ratingValue}/5 stars) with real living-room TV setup photos for Royal British IPTV UK across Britain.`
+          : 'Read verified UK customer reviews with real living-room TV setup photos, names, and UK cities for Royal British IPTV UK 4K streaming.'
+        : locSeo.reviewsDescription;
     const firstReviewPhoto = approvedReviews[0]?.tvPhotoUrl
       ? toAbsoluteUrl(origin, approvedReviews[0].tvPhotoUrl)
       : defaultHeroImage;
@@ -626,7 +730,7 @@ export function resolveSeoMetadata(params: {
       ...approvedReviews.slice(0, 8).map((r) => `IPTV review ${r.city}`),
     ]);
 
-    return {
+    return finalize('/reviews', {
       pageKey: 'reviews',
       title,
       description,
@@ -660,28 +764,38 @@ export function resolveSeoMetadata(params: {
               url: firstReviewPhoto,
             },
             breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+            speakable: buildSpeakableSpec(),
             inLanguage: htmlLang,
           },
-          buildBreadcrumbNode(origin, canonicalUrl, [
-            { name: 'Home', path: '/' },
-            { name: 'Customer Reviews', path: '/reviews' },
-          ]),
+          buildBreadcrumbNode(
+            origin,
+            canonicalUrl,
+            [
+              { name: 'Home', path: '/' },
+              { name: 'Customer Reviews', path: '/reviews' },
+            ],
+            resolvedLang
+          ),
           buildProductNode(origin, canonicalUrl, description, approvedReviews, params.reviewsSummary),
         ],
       },
-    };
+    });
   }
 
   // Dedicated SEO Community & Discussion Board Reviews Archive (/iptv-uk-1/community-reviews)
-  // Houses security-verified public forum reviews & discussion replies so Google indexes them
-  // cleanly under this site's Product entity without cluttering the landing page.
   if (pageKey === 'community-reviews') {
-    const canonicalUrl = `${siteRoot}/community-reviews`;
+    const canonicalUrl = langCanonical('/community-reviews');
     const agg = computeAggregateRating(approvedReviews, params.reviewsSummary);
-    const title = 'Verified Community & Forum Reviews Archive | Royal British IPTV UK';
-    const description = agg
-      ? `Browse ${agg.reviewCount} verified community and public forum customer reviews (${agg.ratingValue}/5 stars) and member discussions for Royal British IPTV UK.`
-      : 'Browse verified community and public forum customer reviews and member discussions for Royal British IPTV UK 4K streaming subscriptions.';
+    const title =
+      resolvedLang === 'en'
+        ? 'Verified Community & Forum Reviews Archive | Royal British IPTV UK'
+        : locSeo.communityReviewsTitle;
+    const description =
+      resolvedLang === 'en'
+        ? agg
+          ? `Browse ${agg.reviewCount} verified community and public forum customer reviews (${agg.ratingValue}/5 stars) and member discussions for Royal British IPTV UK.`
+          : 'Browse verified community and public forum customer reviews and member discussions for Royal British IPTV UK 4K streaming subscriptions.'
+        : locSeo.communityReviewsDescription;
     const firstReviewPhoto = approvedReviews[0]?.tvPhotoUrl
       ? toAbsoluteUrl(origin, approvedReviews[0].tvPhotoUrl)
       : defaultHeroImage;
@@ -694,7 +808,7 @@ export function resolveSeoMetadata(params: {
       ...approvedReviews.slice(0, 10).map((r) => `IPTV review ${r.city}`),
     ]);
 
-    return {
+    return finalize('/community-reviews', {
       pageKey: 'community-reviews',
       title,
       description,
@@ -728,21 +842,28 @@ export function resolveSeoMetadata(params: {
               url: firstReviewPhoto,
             },
             breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+            speakable: buildSpeakableSpec(),
             inLanguage: htmlLang,
           },
-          buildBreadcrumbNode(origin, canonicalUrl, [
-            { name: 'Home', path: '/' },
-            { name: 'Community Reviews Archive', path: '/community-reviews' },
-          ]),
+          buildBreadcrumbNode(
+            origin,
+            canonicalUrl,
+            [
+              { name: 'Home', path: '/' },
+              { name: 'Community Reviews Archive', path: '/community-reviews' },
+            ],
+            resolvedLang
+          ),
           buildProductNode(origin, canonicalUrl, description, approvedReviews, params.reviewsSummary),
         ],
       },
-    };
+    });
   }
 
-  // Individual Blog Article (/iptv-uk/blog/:slug)
+  // Individual Blog Article (/iptv-uk-1/blog/:slug)
   if (pageKey === 'blog-post' && matchedPost) {
-    const canonicalUrl = `${siteRoot}/blog/${encodeURIComponent(matchedPost.slug)}`;
+    const postInternalPath = `/blog/${encodeURIComponent(matchedPost.slug)}`;
+    const canonicalUrl = langCanonical(postInternalPath);
     const postImageUrl = matchedPost.imageUrl ? toAbsoluteUrl(origin, matchedPost.imageUrl) : defaultHeroImage;
     const title = formatBlogSeoTitle(matchedPost.title);
     const description = truncateText(matchedPost.metaDescription || matchedPost.excerpt, 158);
@@ -777,13 +898,19 @@ export function resolveSeoMetadata(params: {
         datePublished: matchedPost.publishedAt,
         dateModified: matchedPost.publishedAt,
         breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+        speakable: buildSpeakableSpec(),
         inLanguage: htmlLang,
       },
-      buildBreadcrumbNode(origin, canonicalUrl, [
-        { name: 'Home', path: '/' },
-        { name: 'Royal British IPTV Blog', path: '/blog' },
-        { name: matchedPost.title, path: `/blog/${encodeURIComponent(matchedPost.slug)}` },
-      ]),
+      buildBreadcrumbNode(
+        origin,
+        canonicalUrl,
+        [
+          { name: 'Home', path: '/' },
+          { name: 'Royal British IPTV Blog', path: '/blog' },
+          { name: matchedPost.title, path: postInternalPath },
+        ],
+        resolvedLang
+      ),
       buildBlogPostingNode(origin, matchedPost, true),
     ];
 
@@ -791,7 +918,7 @@ export function resolveSeoMetadata(params: {
       graph.push(buildFaqNode(canonicalUrl, matchedPost.faqs));
     }
 
-    return {
+    return finalize(postInternalPath, {
       pageKey: 'blog-post',
       title,
       description,
@@ -817,15 +944,20 @@ export function resolveSeoMetadata(params: {
         '@context': 'https://schema.org',
         '@graph': graph,
       },
-    };
+    });
   }
 
-  // Blog Index (/iptv-uk/blog)
+  // Blog Index (/iptv-uk-1/blog)
   if (pageKey === 'blog') {
-    const canonicalUrl = `${siteRoot}/blog`;
-    const title = 'Royal British IPTV Blog – 4K Matchday & UK Streaming Guides';
+    const canonicalUrl = langCanonical('/blog');
+    const title =
+      resolvedLang === 'en'
+        ? 'Royal British IPTV Blog – 4K Matchday & UK Streaming Guides'
+        : locSeo.blogTitle;
     const description =
-      'Read Royal British IPTV UK matchday guides for Premier League, Formula 1, Champions League, Boxing, Rugby, and Cricket with 4K 60fps UK streaming tips.';
+      resolvedLang === 'en'
+        ? 'Read Royal British IPTV UK matchday guides for Premier League, Formula 1, Champions League, Boxing, Rugby, and Cricket with 4K 60fps UK streaming tips.'
+        : locSeo.blogDescription;
     const dynamicKeywords = dedupeKeywords(
       [
         'Royal British IPTV Blog',
@@ -844,7 +976,7 @@ export function resolveSeoMetadata(params: {
       : defaultHeroImage;
     const latestPublishedAt = posts[0]?.publishedAt || new Date().toISOString();
 
-    return {
+    return finalize('/blog', {
       pageKey: 'blog',
       title,
       description,
@@ -878,12 +1010,18 @@ export function resolveSeoMetadata(params: {
             },
             dateModified: latestPublishedAt,
             breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+            speakable: buildSpeakableSpec(),
             inLanguage: htmlLang,
           },
-          buildBreadcrumbNode(origin, canonicalUrl, [
-            { name: 'Home', path: '/' },
-            { name: 'Royal British IPTV Blog', path: '/blog' },
-          ]),
+          buildBreadcrumbNode(
+            origin,
+            canonicalUrl,
+            [
+              { name: 'Home', path: '/' },
+              { name: 'Royal British IPTV Blog', path: '/blog' },
+            ],
+            resolvedLang
+          ),
           {
             '@type': 'Blog',
             '@id': `${siteRoot}/blog#blog`,
@@ -897,14 +1035,20 @@ export function resolveSeoMetadata(params: {
           },
         ],
       },
-    };
+    });
   }
 
-  // Pricing (/iptv-uk/pricing)
+  // Pricing (/iptv-uk-1/pricing)
   if (pageKey === 'pricing') {
-    const canonicalUrl = `${siteRoot}/pricing`;
-    const title = 'Royal British IPTV UK Pricing | 6, 12 & 24 Month Plans';
-    const description = `Compare Royal British IPTV UK plans: 6 Months (£40), 12 Months (£60), and 24 Months (£100). Includes ${CATALOG_STATS.formatted.liveChannels} live channels across ${CATALOG_STATS.formatted.countries} countries & VOD.`;
+    const canonicalUrl = langCanonical('/pricing');
+    const title =
+      resolvedLang === 'en'
+        ? 'Royal British IPTV UK Pricing | 6, 12 & 24 Month Plans'
+        : locSeo.pricingTitle;
+    const description =
+      resolvedLang === 'en'
+        ? `Compare Royal British IPTV UK plans: 6 Months (£40), 12 Months (£60), and 24 Months (£100). Includes ${CATALOG_STATS.formatted.liveChannels} live channels across ${CATALOG_STATS.formatted.countries} countries & VOD.`
+        : locSeo.pricingDescription;
     const keywords = dedupeKeywords([
       'Royal British IPTV UK pricing',
       'UK IPTV subscription plans',
@@ -916,7 +1060,7 @@ export function resolveSeoMetadata(params: {
       'IPTV free trial UK',
     ]);
 
-    return {
+    return finalize('/pricing', {
       pageKey: 'pricing',
       title,
       description,
@@ -951,23 +1095,35 @@ export function resolveSeoMetadata(params: {
               height: 512,
             },
             breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+            speakable: buildSpeakableSpec(),
             inLanguage: htmlLang,
           },
-          buildBreadcrumbNode(origin, canonicalUrl, [
-            { name: 'Home', path: '/' },
-            { name: 'Pricing Plans', path: '/pricing' },
-          ]),
+          buildBreadcrumbNode(
+            origin,
+            canonicalUrl,
+            [
+              { name: 'Home', path: '/' },
+              { name: 'Pricing Plans', path: '/pricing' },
+            ],
+            resolvedLang
+          ),
           buildProductNode(origin, canonicalUrl, description, approvedReviews, params.reviewsSummary),
         ],
       },
-    };
+    });
   }
 
-  // Channel List (/iptv-uk/channel-list)
+  // Channel List (/iptv-uk-1/channel-list)
   if (pageKey === 'channels') {
-    const canonicalUrl = `${siteRoot}/channel-list`;
-    const title = `${CATALOG_STATS.formatted.liveChannels} UK & Global IPTV Channels | Royal British IPTV`;
-    const description = `Browse ${CATALOG_STATS.formatted.liveChannels} live IPTV channels across ${CATALOG_STATS.formatted.countries} countries, including ${CATALOG_STATS.formatted.ukLiveChannels} UK feeds, ${CATALOG_STATS.formatted.sports} sports channels, and ${CATALOG_STATS.formatted.moviesAndSeries} movies & series.`;
+    const canonicalUrl = langCanonical('/channel-list');
+    const title =
+      resolvedLang === 'en'
+        ? `${CATALOG_STATS.formatted.liveChannels} UK & Global IPTV Channels | Royal British IPTV`
+        : locSeo.channelsTitle;
+    const description =
+      resolvedLang === 'en'
+        ? `Browse ${CATALOG_STATS.formatted.liveChannels} live IPTV channels across ${CATALOG_STATS.formatted.countries} countries, including ${CATALOG_STATS.formatted.ukLiveChannels} UK feeds, ${CATALOG_STATS.formatted.sports} sports channels, and ${CATALOG_STATS.formatted.moviesAndSeries} movies & series.`
+        : locSeo.channelsDescription;
     const keywords = dedupeKeywords([
       'UK IPTV channel list',
       '30235 IPTV channels directory',
@@ -988,7 +1144,7 @@ export function resolveSeoMetadata(params: {
       `On-Demand Catalog (${CATALOG_STATS.formatted.moviesAndSeries} Movies & Series)`,
     ];
 
-    return {
+    return finalize('/channel-list', {
       pageKey: 'channels',
       title,
       description,
@@ -1023,12 +1179,18 @@ export function resolveSeoMetadata(params: {
               height: 512,
             },
             breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+            speakable: buildSpeakableSpec(),
             inLanguage: htmlLang,
           },
-          buildBreadcrumbNode(origin, canonicalUrl, [
-            { name: 'Home', path: '/' },
-            { name: 'Channel List', path: '/channel-list' },
-          ]),
+          buildBreadcrumbNode(
+            origin,
+            canonicalUrl,
+            [
+              { name: 'Home', path: '/' },
+              { name: 'Channel List', path: '/channel-list' },
+            ],
+            resolvedLang
+          ),
           {
             '@type': 'ItemList',
             '@id': `${canonicalUrl}#channellist`,
@@ -1043,45 +1205,47 @@ export function resolveSeoMetadata(params: {
           },
         ],
       },
-    };
+    });
   }
 
-  // Country Live Channel Directory (/iptv-uk/channel-list/country/:slug)
+  // Country Live Channel Directory (/iptv-uk-1/[lang/]channel-list/country/:slug-iptv)
   if (pageKey === 'channel-country') {
     const parsed = parseCatalogPath(params.pathname);
     const country = params.catalogContext?.country;
+    const rawSlug =
+      parsed && 'slug' in parsed ? parsed.slug : 'united-kingdom-iptv';
     const countrySlug = country
       ? buildCountrySlug(country, params.catalogContext?.manifest?.countries)
-      : parsed && 'slug' in parsed
-      ? parsed.slug
-      : 'united-kingdom';
-    const countryName = country?.name || countrySlug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+      : rawSlug.endsWith('-iptv')
+      ? rawSlug
+      : `${rawSlug}-iptv`;
+    const countryName =
+      country?.name ||
+      stripCountryIptvSuffix(countrySlug)
+        .replace(/-/g, ' ')
+        .replace(/\b\w/g, (c) => c.toUpperCase());
+    const regionName = country?.region || 'Global';
     const liveCount = country?.counts.live ?? params.catalogContext?.countryChannels?.length ?? 0;
     const sampleChannels = (params.catalogContext?.countryChannels || []).slice(0, 60);
-    const canonicalUrl = `${siteRoot}/channel-list/country/${encodeURIComponent(countrySlug)}`;
-    const title = truncateText(
-      `${countryName} IPTV Channels (${liveCount > 0 ? `${liveCount.toLocaleString()} Live` : '4K & HD'}) | Royal British IPTV`,
-      64
-    );
-    const sampleNames = sampleChannels
-      .slice(0, 4)
-      .map((c) => c.name)
-      .join(', ');
-    const description = truncateText(
-      `Watch ${liveCount > 0 ? `${liveCount.toLocaleString()} ` : ''}${countryName} live IPTV channels${sampleNames ? ` including ${sampleNames}` : ''} in 4K & Full HD with instant WhatsApp activation on up to 4 devices.`,
-      158
-    );
+    const countryInternalPath = `/channel-list/country/${encodeURIComponent(countrySlug)}`;
+    const canonicalUrl = langCanonical(countryInternalPath);
+    const countryCopy = buildLocalizedCountryIptvCopy({
+      lang: resolvedLang,
+      countryName,
+      regionName,
+      liveCount,
+      sampleChannelNames: sampleChannels.slice(0, 4).map((c) => c.name),
+    });
 
-    return {
+    const title = truncateText(countryCopy.metaTitle, 72);
+    const description = truncateText(countryCopy.metaDescription, 160);
+
+    return finalize(countryInternalPath, {
       pageKey: 'channel-country',
       title,
       description,
       keywords: dedupeKeywords([
-        `${countryName} IPTV channels`,
-        `${countryName} live TV UK`,
-        `watch ${countryName} channels online`,
-        `${countryName} sports IPTV`,
-        'Royal British IPTV UK',
+        ...countryCopy.keywords,
         ...sampleChannels.slice(0, 6).map((c) => c.name),
       ]),
       robots: indexRobots,
@@ -1090,7 +1254,7 @@ export function resolveSeoMetadata(params: {
       ogLocale,
       ogLogo: logoUrl,
       ogImage: defaultHeroImage,
-      ogImageAlt: `${countryName} Live IPTV Channel List — Royal British IPTV UK`,
+      ogImageAlt: countryCopy.ogImageAlt,
       ogImageWidth: 512,
       ogImageHeight: 512,
       ogImageType: 'image/png',
@@ -1108,16 +1272,22 @@ export function resolveSeoMetadata(params: {
             isPartOf: { '@id': `${siteRoot}/#website` },
             breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
             inLanguage: htmlLang,
+            keywords: countryCopy.keywords.join(', '),
           },
-          buildBreadcrumbNode(origin, canonicalUrl, [
-            { name: 'Home', path: '/' },
-            { name: 'Channel List', path: '/channel-list' },
-            { name: `${countryName} Channels`, path: `/channel-list/country/${encodeURIComponent(countrySlug)}` },
-          ]),
+          buildBreadcrumbNode(
+            origin,
+            canonicalUrl,
+            [
+              { name: countryCopy.breadcrumbHome, path: '/' },
+              { name: countryCopy.breadcrumbChannels, path: '/channel-list' },
+              { name: countryCopy.breadcrumbCountry, path: countryInternalPath },
+            ],
+            resolvedLang
+          ),
           {
             '@type': 'ItemList',
             '@id': `${canonicalUrl}#channels`,
-            name: `${countryName} Live IPTV Channels`,
+            name: countryCopy.itemListName,
             numberOfItems: liveCount || sampleChannels.length,
             itemListElement: sampleChannels.map((ch, idx) => ({
               '@type': 'ListItem',
@@ -1126,13 +1296,26 @@ export function resolveSeoMetadata(params: {
                 '@type': 'BroadcastChannel',
                 name: ch.name,
                 genre: ch.category,
-                inBroadcastLineup: `${countryName} Live TV`,
+                inBroadcastLineup: countryCopy.broadcastLineupName,
+              },
+            })),
+          },
+          {
+            '@type': 'FAQPage',
+            '@id': `${canonicalUrl}#faq`,
+            inLanguage: htmlLang,
+            mainEntity: countryCopy.faqs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: faq.answer,
               },
             })),
           },
         ],
       },
-    };
+    });
   }
 
   // Category Channel Directory (/iptv-uk/channel-list/category/:slug)
@@ -1147,7 +1330,8 @@ export function resolveSeoMetadata(params: {
     const totalCount =
       params.catalogContext?.categoryTotalCount ?? params.catalogContext?.categoryChannels?.length ?? 0;
     const sampleChannels = (params.catalogContext?.categoryChannels || []).slice(0, 60);
-    const canonicalUrl = `${siteRoot}/channel-list/category/${encodeURIComponent(catSlug)}`;
+    const catInternalPath = `/channel-list/category/${encodeURIComponent(catSlug)}`;
+    const canonicalUrl = langCanonical(catInternalPath);
     const title = truncateText(
       `${catName} IPTV Channels (${totalCount > 0 ? `${totalCount.toLocaleString()} Feeds` : '4K & HD'}) | Royal British IPTV`,
       64
@@ -1157,7 +1341,7 @@ export function resolveSeoMetadata(params: {
       158
     );
 
-    return {
+    return finalize(catInternalPath, {
       pageKey: 'channel-category',
       title,
       description,
@@ -1193,11 +1377,16 @@ export function resolveSeoMetadata(params: {
             breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
             inLanguage: htmlLang,
           },
-          buildBreadcrumbNode(origin, canonicalUrl, [
-            { name: 'Home', path: '/' },
-            { name: 'Channel List', path: '/channel-list' },
-            { name: `${catName} Channels`, path: `/channel-list/category/${encodeURIComponent(catSlug)}` },
-          ]),
+          buildBreadcrumbNode(
+            origin,
+            canonicalUrl,
+            [
+              { name: 'Home', path: '/' },
+              { name: 'Channel List', path: '/channel-list' },
+              { name: `${catName} Channels`, path: catInternalPath },
+            ],
+            resolvedLang
+          ),
           {
             '@type': 'ItemList',
             '@id': `${canonicalUrl}#channels`,
@@ -1215,7 +1404,7 @@ export function resolveSeoMetadata(params: {
           },
         ],
       },
-    };
+    });
   }
 
   // Movies Hub & Genre Directory (/iptv-uk/movies and /iptv-uk/movies/:genreSlug)
@@ -1231,9 +1420,8 @@ export function resolveSeoMetadata(params: {
         : null;
     const genreSlug = genreName ? buildCategorySlug(genreName) : null;
     const filtered = genreName ? movies.filter((m) => m.category === genreName) : movies;
-    const canonicalUrl = genreSlug
-      ? `${siteRoot}/movies/${encodeURIComponent(genreSlug)}`
-      : `${siteRoot}/movies`;
+    const moviesInternalPath = genreSlug ? `/movies/${encodeURIComponent(genreSlug)}` : '/movies';
+    const canonicalUrl = langCanonical(moviesInternalPath);
     const title = genreName
       ? truncateText(`${genreName} 4K Movies On-Demand | Royal British IPTV UK`, 64)
       : '4K & Full HD Movies On-Demand Catalog | Royal British IPTV UK';
@@ -1247,7 +1435,7 @@ export function resolveSeoMetadata(params: {
           158
         );
 
-    return {
+    return finalize(moviesInternalPath, {
       pageKey,
       title,
       description,
@@ -1295,7 +1483,8 @@ export function resolveSeoMetadata(params: {
               : [
                   { name: 'Home', path: '/' },
                   { name: 'Movies', path: '/movies' },
-                ]
+                ],
+            resolvedLang
           ),
           {
             '@type': 'ItemList',
@@ -1316,7 +1505,7 @@ export function resolveSeoMetadata(params: {
           },
         ],
       },
-    };
+    });
   }
 
   // Individual Movie Detail (/iptv-uk/movies/title/:movieSlug)
@@ -1330,7 +1519,8 @@ export function resolveSeoMetadata(params: {
       : 'movie';
     const movieTitle =
       movie?.title || movieSlug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-    const canonicalUrl = `${siteRoot}/movies/title/${encodeURIComponent(movieSlug)}`;
+    const movieInternalPath = `/movies/title/${encodeURIComponent(movieSlug)}`;
+    const canonicalUrl = langCanonical(movieInternalPath);
     const title = truncateText(
       `Watch ${movieTitle}${movie?.year ? ` (${movie.year})` : ''} in ${movie?.format || '4K UHD'} | Royal British IPTV`,
       64
@@ -1340,7 +1530,7 @@ export function resolveSeoMetadata(params: {
       158
     );
 
-    return {
+    return finalize(movieInternalPath, {
       pageKey: 'movie-detail',
       title,
       description,
@@ -1375,14 +1565,19 @@ export function resolveSeoMetadata(params: {
             breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
             inLanguage: htmlLang,
           },
-          buildBreadcrumbNode(origin, canonicalUrl, [
-            { name: 'Home', path: '/' },
-            { name: 'Movies', path: '/movies' },
-            ...(movie?.category
-              ? [{ name: movie.category, path: `/movies/${encodeURIComponent(buildCategorySlug(movie.category))}` }]
-              : []),
-            { name: movieTitle, path: `/movies/title/${encodeURIComponent(movieSlug)}` },
-          ]),
+          buildBreadcrumbNode(
+            origin,
+            canonicalUrl,
+            [
+              { name: 'Home', path: '/' },
+              { name: 'Movies', path: '/movies' },
+              ...(movie?.category
+                ? [{ name: movie.category, path: `/movies/${encodeURIComponent(buildCategorySlug(movie.category))}` }]
+                : []),
+              { name: movieTitle, path: movieInternalPath },
+            ],
+            resolvedLang
+          ),
           {
             '@type': 'Movie',
             '@id': `${canonicalUrl}#movie`,
@@ -1395,7 +1590,7 @@ export function resolveSeoMetadata(params: {
           },
         ],
       },
-    };
+    });
   }
 
   // Series Hub & Genre Directory (/iptv-uk/series and /iptv-uk/series/:genreSlug)
@@ -1411,9 +1606,8 @@ export function resolveSeoMetadata(params: {
         : null;
     const genreSlug = genreName ? buildCategorySlug(genreName) : null;
     const filtered = genreName ? seriesList.filter((s) => s.category === genreName) : seriesList;
-    const canonicalUrl = genreSlug
-      ? `${siteRoot}/series/${encodeURIComponent(genreSlug)}`
-      : `${siteRoot}/series`;
+    const seriesInternalPath = genreSlug ? `/series/${encodeURIComponent(genreSlug)}` : '/series';
+    const canonicalUrl = langCanonical(seriesInternalPath);
     const title = genreName
       ? truncateText(`${genreName} TV Series Boxsets | Royal British IPTV UK`, 64)
       : '4K & Full HD TV Series Boxsets Catalog | Royal British IPTV UK';
@@ -1427,7 +1621,7 @@ export function resolveSeoMetadata(params: {
           158
         );
 
-    return {
+    return finalize(seriesInternalPath, {
       pageKey,
       title,
       description,
@@ -1475,7 +1669,8 @@ export function resolveSeoMetadata(params: {
               : [
                   { name: 'Home', path: '/' },
                   { name: 'TV Series', path: '/series' },
-                ]
+                ],
+            resolvedLang
           ),
           {
             '@type': 'ItemList',
@@ -1495,7 +1690,7 @@ export function resolveSeoMetadata(params: {
           },
         ],
       },
-    };
+    });
   }
 
   // Individual TV Series Detail (/iptv-uk/series/title/:seriesSlug)
@@ -1509,14 +1704,15 @@ export function resolveSeoMetadata(params: {
       : 'series';
     const seriesTitle =
       seriesItem?.title || seriesSlug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-    const canonicalUrl = `${siteRoot}/series/title/${encodeURIComponent(seriesSlug)}`;
+    const seriesDetailPath = `/series/title/${encodeURIComponent(seriesSlug)}`;
+    const canonicalUrl = langCanonical(seriesDetailPath);
     const title = truncateText(`Watch ${seriesTitle} Online 4K/HD | Royal British IPTV`, 64);
     const description = truncateText(
       `Stream ${seriesTitle}${seriesItem?.seasons ? ` (${seriesItem.seasons})` : ''}${seriesItem?.genre ? ` — ${seriesItem.genre}` : ''} on-demand in 4K & HD across Firestick, Smart TV & Apple TV with Royal British IPTV UK.`,
       158
     );
 
-    return {
+    return finalize(seriesDetailPath, {
       pageKey: 'series-detail',
       title,
       description,
@@ -1551,14 +1747,19 @@ export function resolveSeoMetadata(params: {
             breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
             inLanguage: htmlLang,
           },
-          buildBreadcrumbNode(origin, canonicalUrl, [
-            { name: 'Home', path: '/' },
-            { name: 'TV Series', path: '/series' },
-            ...(seriesItem?.category
-              ? [{ name: seriesItem.category, path: `/series/${encodeURIComponent(buildCategorySlug(seriesItem.category))}` }]
-              : []),
-            { name: seriesTitle, path: `/series/title/${encodeURIComponent(seriesSlug)}` },
-          ]),
+          buildBreadcrumbNode(
+            origin,
+            canonicalUrl,
+            [
+              { name: 'Home', path: '/' },
+              { name: 'TV Series', path: '/series' },
+              ...(seriesItem?.category
+                ? [{ name: seriesItem.category, path: `/series/${encodeURIComponent(buildCategorySlug(seriesItem.category))}` }]
+                : []),
+              { name: seriesTitle, path: seriesDetailPath },
+            ],
+            resolvedLang
+          ),
           {
             '@type': 'TVSeries',
             '@id': `${canonicalUrl}#tvseries`,
@@ -1572,15 +1773,20 @@ export function resolveSeoMetadata(params: {
           },
         ],
       },
-    };
+    });
   }
 
-  // Devices (/iptv-uk/devices)
+  // Devices (/iptv-uk-1/devices)
   if (pageKey === 'devices') {
-    const canonicalUrl = `${siteRoot}/devices`;
-    const title = 'IPTV Setup Guides: Firestick, Smart TV & Apple TV | UK';
+    const canonicalUrl = langCanonical('/devices');
+    const title =
+      resolvedLang === 'en'
+        ? 'IPTV Setup Guides: Firestick, Smart TV & Apple TV | UK'
+        : locSeo.devicesTitle;
     const description =
-      'Step-by-step setup guides for Royal British IPTV UK on Amazon Firestick, Samsung & LG Smart TV, Android TV, Apple TV 4K, iOS, and PC in under 3 minutes.';
+      resolvedLang === 'en'
+        ? 'Step-by-step setup guides for Royal British IPTV UK on Amazon Firestick, Samsung & LG Smart TV, Android TV, Apple TV 4K, iOS, and PC in under 3 minutes.'
+        : locSeo.devicesDescription;
     const keywords = dedupeKeywords([
       'IPTV Firestick setup guide',
       'Samsung Smart TV IPTV',
@@ -1592,7 +1798,7 @@ export function resolveSeoMetadata(params: {
       'IBO Player setup',
     ]);
 
-    return {
+    return finalize('/devices', {
       pageKey: 'devices',
       title,
       description,
@@ -1627,12 +1833,18 @@ export function resolveSeoMetadata(params: {
               height: 512,
             },
             breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+            speakable: buildSpeakableSpec(),
             inLanguage: htmlLang,
           },
-          buildBreadcrumbNode(origin, canonicalUrl, [
-            { name: 'Home', path: '/' },
-            { name: 'Devices & Setup', path: '/devices' },
-          ]),
+          buildBreadcrumbNode(
+            origin,
+            canonicalUrl,
+            [
+              { name: 'Home', path: '/' },
+              { name: 'Devices & Setup', path: '/devices' },
+            ],
+            resolvedLang
+          ),
           {
             '@type': 'HowTo',
             '@id': `${canonicalUrl}#howto`,
@@ -1668,15 +1880,20 @@ export function resolveSeoMetadata(params: {
           },
         ],
       },
-    };
+    });
   }
 
-  // IPTV Guide (/iptv-uk/iptv-guide)
+  // IPTV Guide (/iptv-uk-1/iptv-guide)
   if (pageKey === 'guide') {
-    const canonicalUrl = `${siteRoot}/iptv-guide`;
-    const title = 'UK IPTV Guide: Buffer-Free 4K, EPG & Xtream Codes Setup';
+    const canonicalUrl = langCanonical('/iptv-guide');
+    const title =
+      resolvedLang === 'en'
+        ? 'UK IPTV Guide: Buffer-Free 4K, EPG & Xtream Codes Setup'
+        : locSeo.guideTitle;
     const description =
-      'Master buffer-free 4K IPTV streaming in the UK: Xtream Codes vs M3U playlists, 7-day EPG setup, 60fps player settings, and bypassing peak ISP throttling.';
+      resolvedLang === 'en'
+        ? 'Master buffer-free 4K IPTV streaming in the UK: Xtream Codes vs M3U playlists, 7-day EPG setup, 60fps player settings, and bypassing peak ISP throttling.'
+        : locSeo.guideDescription;
     const keywords = dedupeKeywords([
       'UK IPTV guide 2026',
       'Xtream Codes vs M3U',
@@ -1688,7 +1905,7 @@ export function resolveSeoMetadata(params: {
       'anti-freeze IPTV UK',
     ]);
 
-    return {
+    return finalize('/iptv-guide', {
       pageKey: 'guide',
       title,
       description,
@@ -1723,12 +1940,18 @@ export function resolveSeoMetadata(params: {
               height: 512,
             },
             breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+            speakable: buildSpeakableSpec(),
             inLanguage: htmlLang,
           },
-          buildBreadcrumbNode(origin, canonicalUrl, [
-            { name: 'Home', path: '/' },
-            { name: 'IPTV Guide', path: '/iptv-guide' },
-          ]),
+          buildBreadcrumbNode(
+            origin,
+            canonicalUrl,
+            [
+              { name: 'Home', path: '/' },
+              { name: 'IPTV Guide', path: '/iptv-guide' },
+            ],
+            resolvedLang
+          ),
           {
             '@type': 'TechArticle',
             '@id': `${canonicalUrl}#article`,
@@ -1748,14 +1971,20 @@ export function resolveSeoMetadata(params: {
           },
         ],
       },
-    };
+    });
   }
 
-  // Free IPTV Trial UK (/iptv-uk/free-iptv-trial-uk) — Corrected Professional SEO
+  // Free IPTV Trial UK (/iptv-uk-1/free-iptv-trial-uk)
   if (pageKey === 'free-trial') {
-    const canonicalUrl = `${siteRoot}/free-iptv-trial-uk`;
-    const title = 'Free IPTV Trial UK – 6-Hour 4K Test | Royal British IPTV';
-    const description = `Start a free 6-hour UK IPTV trial with no credit card. Test ${CATALOG_STATS.formatted.liveChannels} live channels across ${CATALOG_STATS.formatted.countries} countries, 4K sports & ${CATALOG_STATS.formatted.moviesAndSeries} movies & series.`;
+    const canonicalUrl = langCanonical('/free-iptv-trial-uk');
+    const title =
+      resolvedLang === 'en'
+        ? 'Free IPTV Trial UK – 6-Hour 4K Test | Royal British IPTV'
+        : locSeo.freeTrialTitle;
+    const description =
+      resolvedLang === 'en'
+        ? `Start a free 6-hour UK IPTV trial with no credit card. Test ${CATALOG_STATS.formatted.liveChannels} live channels across ${CATALOG_STATS.formatted.countries} countries, 4K sports & ${CATALOG_STATS.formatted.moviesAndSeries} movies & series.`
+        : locSeo.freeTrialDescription;
     const keywords = dedupeKeywords([
       'free IPTV trial UK',
       'IPTV free trial UK 2026',
@@ -1771,7 +2000,7 @@ export function resolveSeoMetadata(params: {
       'Royal British IPTV UK free trial',
     ]);
 
-    return {
+    return finalize('/free-iptv-trial-uk', {
       pageKey: 'free-trial',
       title,
       description,
@@ -1806,12 +2035,18 @@ export function resolveSeoMetadata(params: {
               height: 512,
             },
             breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+            speakable: buildSpeakableSpec(),
             inLanguage: htmlLang,
           },
-          buildBreadcrumbNode(origin, canonicalUrl, [
-            { name: 'Home', path: '/' },
-            { name: 'Free IPTV Trial UK', path: '/free-iptv-trial-uk' },
-          ]),
+          buildBreadcrumbNode(
+            origin,
+            canonicalUrl,
+            [
+              { name: 'Home', path: '/' },
+              { name: 'Free IPTV Trial UK', path: '/free-iptv-trial-uk' },
+            ],
+            resolvedLang
+          ),
           {
             '@type': 'Service',
             '@id': `${canonicalUrl}#service`,
@@ -1871,15 +2106,20 @@ export function resolveSeoMetadata(params: {
           buildFaqNode(canonicalUrl, FREE_TRIAL_UK_FAQS),
         ],
       },
-    };
+    });
   }
 
-  // FAQ (/iptv-uk/faq)
+  // FAQ (/iptv-uk-1/faq)
   if (pageKey === 'faq') {
-    const canonicalUrl = `${siteRoot}/faq`;
-    const title = 'Royal British IPTV UK FAQ – Trials, 3pm Games & Support';
+    const canonicalUrl = langCanonical('/faq');
+    const title =
+      resolvedLang === 'en'
+        ? 'Royal British IPTV UK FAQ – Trials, 3pm Games & Support'
+        : locSeo.faqTitle;
     const description =
-      'Find answers on Royal British IPTV UK free 6-hour trials, Saturday 3pm Premier League matches, compatible devices, PayPal, Bank Transfer & Crypto payments.';
+      resolvedLang === 'en'
+        ? 'Find answers on Royal British IPTV UK free 6-hour trials, Saturday 3pm Premier League matches, compatible devices, PayPal, Bank Transfer & Crypto payments.'
+        : locSeo.faqDescription;
     const keywords = dedupeKeywords([
       'Royal British IPTV UK FAQ',
       'UK IPTV questions',
@@ -1891,7 +2131,7 @@ export function resolveSeoMetadata(params: {
       'Royal British IPTV reviews',
     ]);
 
-    return {
+    return finalize('/faq', {
       pageKey: 'faq',
       title,
       description,
@@ -1926,23 +2166,35 @@ export function resolveSeoMetadata(params: {
               height: 512,
             },
             breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+            speakable: buildSpeakableSpec(),
             inLanguage: htmlLang,
           },
-          buildBreadcrumbNode(origin, canonicalUrl, [
-            { name: 'Home', path: '/' },
-            { name: 'FAQ', path: '/faq' },
-          ]),
+          buildBreadcrumbNode(
+            origin,
+            canonicalUrl,
+            [
+              { name: 'Home', path: '/' },
+              { name: 'FAQ', path: '/faq' },
+            ],
+            resolvedLang
+          ),
           buildFaqNode(canonicalUrl, FAQS),
         ],
       },
-    };
+    });
   }
 
-  // Contact (/iptv-uk/contact) — WhatsApp-Only 24/7 UK Support
+  // Contact (/iptv-uk-1/contact) — WhatsApp-Only 24/7 UK Support
   if (pageKey === 'contact') {
-    const canonicalUrl = `${siteRoot}/contact`;
-    const title = '24/7 UK WhatsApp Support Desk | Royal British IPTV';
-    const description = `Contact Royal British IPTV UK 24/7 directly via WhatsApp (${CONTACT_INFO.whatsappDisplay}) for instant 6-hour trials, subscriptions, and Firestick/Smart TV setup help.`;
+    const canonicalUrl = langCanonical('/contact');
+    const title =
+      resolvedLang === 'en'
+        ? '24/7 UK WhatsApp Support Desk | Royal British IPTV'
+        : locSeo.contactTitle;
+    const description =
+      resolvedLang === 'en'
+        ? `Contact Royal British IPTV UK 24/7 directly via WhatsApp (${CONTACT_INFO.whatsappDisplay}) for instant 6-hour trials, subscriptions, and Firestick/Smart TV setup help.`
+        : locSeo.contactDescription;
     const keywords = dedupeKeywords([
       'Royal British IPTV UK contact',
       'UK IPTV WhatsApp support',
@@ -1952,7 +2204,7 @@ export function resolveSeoMetadata(params: {
       'free 6 hour IPTV trial UK',
     ]);
 
-    return {
+    return finalize('/contact', {
       pageKey: 'contact',
       title,
       description,
@@ -1988,23 +2240,34 @@ export function resolveSeoMetadata(params: {
             },
             mainEntity: { '@id': `${siteRoot}/#localbusiness` },
             breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+            speakable: buildSpeakableSpec(),
             inLanguage: htmlLang,
           },
-          buildBreadcrumbNode(origin, canonicalUrl, [
-            { name: 'Home', path: '/' },
-            { name: 'Contact Support', path: '/contact' },
-          ]),
+          buildBreadcrumbNode(
+            origin,
+            canonicalUrl,
+            [
+              { name: 'Home', path: '/' },
+              { name: 'Contact Support', path: '/contact' },
+            ],
+            resolvedLang
+          ),
         ],
       },
-    };
+    });
   }
 
-  // SEO Landing Page: IPTV Subscription 12 Months English Premier League (/iptv-uk-1/iptv-subscription-12-months-english-premier-league)
+  // SEO Landing Page: IPTV Subscription 12 Months English Premier League
   if (pageKey === 'epl-12m') {
-    const canonicalUrl = `${siteRoot}/iptv-subscription-12-months-english-premier-league`;
-    const title = 'IPTV Subscription 12 Months English Premier League 4K | Royal British IPTV UK';
+    const canonicalUrl = langCanonical('/iptv-subscription-12-months-english-premier-league');
+    const title =
+      resolvedLang === 'en'
+        ? 'IPTV Subscription 12 Months English Premier League 4K | Royal British IPTV UK'
+        : locSeo.epl12mTitle;
     const description =
-      'Order your IPTV Subscription 12 Months English Premier League plan (£60/yr) with all 380 EPL fixtures in 4K 60fps, Saturday 3pm feeds, Sky Sports UHD, and TNT Sports via United Kingdom IPTV & British IPTV Subscription Plans.';
+      resolvedLang === 'en'
+        ? 'Order your IPTV Subscription 12 Months English Premier League plan (£60/yr) with all 380 EPL fixtures in 4K 60fps, Saturday 3pm feeds, Sky Sports UHD, and TNT Sports via United Kingdom IPTV & British IPTV Subscription Plans.'
+        : locSeo.epl12mDescription;
     const keywords = dedupeKeywords([
       'iptv subscription 12 months english premier league',
       'i p t v subscription 12 months english premier league',
@@ -2018,7 +2281,7 @@ export function resolveSeoMetadata(params: {
       'Royal British IPTV UK',
     ]);
 
-    return {
+    return finalize('/iptv-subscription-12-months-english-premier-league', {
       pageKey: 'epl-12m',
       title,
       description,
@@ -2054,29 +2317,43 @@ export function resolveSeoMetadata(params: {
               height: 512,
             },
             breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+            speakable: buildSpeakableSpec(),
             inLanguage: htmlLang,
           },
-          buildBreadcrumbNode(origin, canonicalUrl, [
-            { name: 'Home', path: '/' },
-            { name: 'Subscription EPL IPTV', path: '/subscription-epl-iptv' },
-            {
-              name: 'IPTV Subscription 12 Months English Premier League',
-              path: '/iptv-subscription-12-months-english-premier-league',
-            },
-          ]),
+          buildBreadcrumbNode(
+            origin,
+            canonicalUrl,
+            [
+              { name: 'Home', path: '/' },
+              { name: 'Subscription EPL IPTV', path: '/subscription-epl-iptv' },
+              {
+                name: 'IPTV Subscription 12 Months English Premier League',
+                path: '/iptv-subscription-12-months-english-premier-league',
+              },
+            ],
+            resolvedLang
+          ),
           buildProductNode(origin, canonicalUrl, description, [], undefined),
-          buildFaqNode(canonicalUrl, EPL_12M_FAQS),
+          buildFaqNode(
+            canonicalUrl,
+            resolvedLang === 'en' ? EPL_12M_FAQS : locPack.epl.faqs12m
+          ),
         ],
       },
-    };
+    });
   }
 
-  // SEO Landing Page: Subscription EPL IPTV (/iptv-uk-1/subscription-epl-iptv)
+  // SEO Landing Page: Subscription EPL IPTV
   if (pageKey === 'epl-sub') {
-    const canonicalUrl = `${siteRoot}/subscription-epl-iptv`;
-    const title = 'Subscription EPL IPTV UK — Live 4K Premier League Plans | Royal British IPTV';
+    const canonicalUrl = langCanonical('/subscription-epl-iptv');
+    const title =
+      resolvedLang === 'en'
+        ? 'Subscription EPL IPTV UK — Live 4K Premier League Plans | Royal British IPTV'
+        : locSeo.eplSubTitle;
     const description =
-      'Get the #1 Subscription EPL IPTV service in the UK with zero-buffer 4K 60fps English Premier League matches, Sky Sports UHD, TNT Sports, 30,235 live channels, and instant WhatsApp activation.';
+      resolvedLang === 'en'
+        ? 'Get the #1 Subscription EPL IPTV service in the UK with zero-buffer 4K 60fps English Premier League matches, Sky Sports UHD, TNT Sports, 30,235 live channels, and instant WhatsApp activation.'
+        : locSeo.eplSubDescription;
     const keywords = dedupeKeywords([
       'subscription epl iptv',
       'subription epl i p t v',
@@ -2088,7 +2365,7 @@ export function resolveSeoMetadata(params: {
       'Royal British IPTV UK',
     ]);
 
-    return {
+    return finalize('/subscription-epl-iptv', {
       pageKey: 'epl-sub',
       title,
       description,
@@ -2124,25 +2401,40 @@ export function resolveSeoMetadata(params: {
               height: 512,
             },
             breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+            speakable: buildSpeakableSpec(),
             inLanguage: htmlLang,
           },
-          buildBreadcrumbNode(origin, canonicalUrl, [
-            { name: 'Home', path: '/' },
-            { name: 'Subscription EPL IPTV', path: '/subscription-epl-iptv' },
-          ]),
+          buildBreadcrumbNode(
+            origin,
+            canonicalUrl,
+            [
+              { name: 'Home', path: '/' },
+              { name: 'Subscription EPL IPTV', path: '/subscription-epl-iptv' },
+            ],
+            resolvedLang
+          ),
           buildProductNode(origin, canonicalUrl, description, [], undefined),
-          buildFaqNode(canonicalUrl, EPL_SUB_FAQS),
+          buildFaqNode(
+            canonicalUrl,
+            resolvedLang === 'en' ? EPL_SUB_FAQS : locPack.epl.faqsSub
+          ),
         ],
       },
-    };
+    });
   }
 
-  // Home (/iptv-uk-1/) — Full LocalBusiness + Live Approved Customer Reviews + Product + FAQ + Blog Graph
-  const canonicalUrl = `${siteRoot}/`;
+  // Home (/iptv-uk-1/ & /iptv-uk-1/{lang}/) — Full LocalBusiness + Live Approved Customer Reviews + Product + FAQ + Blog Graph
+  const canonicalUrl = langCanonical('/');
   const title =
-    'British IPTV Subscription – Best IPTV Provider in the UK | UK IPTV Subscription & United Kingdom IPTV & British IPTV Subscription Plans';
-  const description = `Get a British IPTV Subscription from the Best IPTV Provider in the UK. Explore UK IPTV Subscription & United Kingdom IPTV & British IPTV Subscription Plans for British Viewers with ${CATALOG_STATS.formatted.liveChannels} live channels across ${CATALOG_STATS.formatted.countries} countries and ${CATALOG_STATS.formatted.moviesAndSeries} movies & series.`;
+    resolvedLang === 'en'
+      ? 'British IPTV Subscription – Best IPTV Provider in the UK | UK IPTV Subscription & United Kingdom IPTV & British IPTV Subscription Plans'
+      : locSeo.homeTitle;
+  const description =
+    resolvedLang === 'en'
+      ? `Get a British IPTV Subscription from the Best IPTV Provider in the UK. Explore UK IPTV Subscription & United Kingdom IPTV & British IPTV Subscription Plans for British Viewers with ${CATALOG_STATS.formatted.liveChannels} live channels across ${CATALOG_STATS.formatted.countries} countries and ${CATALOG_STATS.formatted.moviesAndSeries} movies & series.`
+      : locSeo.homeDescription;
   const keywords = dedupeKeywords([
+    ...(resolvedLang !== 'en' ? locSeo.homeKeywords : []),
     'British IPTV Subscription',
     'Best IPTV Provider in the UK',
     'UK IPTV Subscription',
@@ -2180,9 +2472,10 @@ export function resolveSeoMetadata(params: {
         height: 512,
       },
       breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+      speakable: buildSpeakableSpec(),
       inLanguage: htmlLang,
     },
-    buildBreadcrumbNode(origin, canonicalUrl, [{ name: 'Home', path: '/' }]),
+    buildBreadcrumbNode(origin, canonicalUrl, [{ name: 'Home', path: '/' }], resolvedLang),
     buildProductNode(origin, canonicalUrl, description, approvedReviews, params.reviewsSummary),
     buildFaqNode(canonicalUrl, FAQS),
   ];
@@ -2199,7 +2492,7 @@ export function resolveSeoMetadata(params: {
     });
   }
 
-  return {
+  return finalize('/', {
     pageKey: 'home',
     title,
     description,
@@ -2218,7 +2511,7 @@ export function resolveSeoMetadata(params: {
       '@context': 'https://schema.org',
       '@graph': homeGraph,
     },
-  };
+  });
 }
 
 function escapeXml(value: string): string {
@@ -2395,15 +2688,36 @@ ${urlsXml.join('\n')}
 export function generateRobotsTxt(originInput: string | null | undefined): string {
   const origin = normalizeOrigin(originInput);
   const siteRoot = getSiteRoot(origin);
+
+  const aiCrawlerBlocks = AI_CRAWLER_USER_AGENTS.map(
+    (bot) => `User-agent: ${bot}
+Disallow: /
+Allow: ${SITE_BASE_PATH}/
+Allow: ${SITE_BASE_PATH}/llms.txt
+Allow: ${SITE_BASE_PATH}/llms-full.txt
+Allow: ${SITE_BASE_PATH}/ai-index.json
+Disallow: ${SITE_BASE_PATH}/admin
+Disallow: ${SITE_BASE_PATH}/api/admin`
+  ).join('\n\n');
+
   return `User-agent: *
 Disallow: /
 Allow: ${SITE_BASE_PATH}/
+Allow: ${SITE_BASE_PATH}/llms.txt
+Allow: ${SITE_BASE_PATH}/llms-full.txt
+Allow: ${SITE_BASE_PATH}/ai-index.json
 Allow: ${SITE_BASE_PATH}/api/review-uploads/
 Disallow: ${SITE_BASE_PATH}/admin
 Disallow: ${SITE_BASE_PATH}/api/admin
 Disallow: ${SITE_BASE_PATH}/api/blogs/
 
+# AI & LLM Search / Answer Engine Crawlers (Allowed strictly inside ${SITE_BASE_PATH}/)
+${aiCrawlerBlocks}
+
 Sitemap: ${siteRoot}/sitemap.xml
+# LLMs.txt: ${siteRoot}/llms.txt
+# LLMs-Full: ${siteRoot}/llms-full.txt
+# AI-Index: ${siteRoot}/ai-index.json
 `;
 }
 
@@ -2559,6 +2873,34 @@ export function injectSeoIntoHtml(
       ].join('\n    ')
     : '';
 
+  const hreflangTagsHtml = (seo.alternates || [])
+    .map(
+      (alt) =>
+        `<link rel="alternate" hreflang="${escapeHtmlAttr(alt.hreflang)}" href="${escapeHtmlAttr(alt.href)}" />`
+    )
+    .join('\n    ');
+
+  const ogAlternateLocalesHtml = (seo.ogAlternateLocales || [])
+    .map(
+      (loc) => `<meta property="og:locale:alternate" content="${escapeHtmlAttr(loc)}" />`
+    )
+    .join('\n    ');
+
+  const sitemapUrl = seo.aiDiscovery?.llmsTxt
+    ? seo.aiDiscovery.llmsTxt.replace(/\/llms\.txt$/i, '/sitemap.xml')
+    : '';
+  const aiDiscoveryTagsHtml =
+    seo.pageKey !== 'admin' && seo.aiDiscovery
+      ? [
+          ...(sitemapUrl
+            ? [`<link rel="sitemap" type="application/xml" title="XML Sitemap Index" href="${escapeHtmlAttr(sitemapUrl)}" />`]
+            : []),
+          `<link rel="alternate" type="text/markdown" title="LLMs.txt AI Knowledge Index" href="${escapeHtmlAttr(seo.aiDiscovery.llmsTxt)}" />`,
+          `<link rel="alternate" type="text/markdown" title="LLMs Full Knowledge Corpus" href="${escapeHtmlAttr(seo.aiDiscovery.llmsFullTxt)}" />`,
+          `<link rel="alternate" type="application/json" title="Structured AI Knowledge Index" href="${escapeHtmlAttr(seo.aiDiscovery.aiIndexJson)}" />`,
+        ].join('\n    ')
+      : '';
+
   const schemaScriptHtml = seo.jsonLd
     ? `<script id="site-schema" type="application/ld+json">${escapeJsonLd(seo.jsonLd)}</script>`
     : '';
@@ -2578,8 +2920,12 @@ export function injectSeoIntoHtml(
     <meta name="description" content="${escapeHtmlAttr(seo.description)}" />
     <meta name="keywords" content="${escapeHtmlAttr(seo.keywords)}" />
     <meta name="robots" content="${escapeHtmlAttr(seo.robots)}" />
+    <meta http-equiv="content-language" content="${escapeHtmlAttr(seo.htmlLang)}" />
     <link rel="canonical" href="${escapeHtmlAttr(seo.canonicalUrl)}" />
+    ${hreflangTagsHtml}
+    ${aiDiscoveryTagsHtml}
     <meta property="og:locale" content="${escapeHtmlAttr(seo.ogLocale)}" />
+    ${ogAlternateLocalesHtml}
     <meta property="og:type" content="${escapeHtmlAttr(seo.ogType)}" />
     <meta property="og:site_name" content="Royal British IPTV UK" />
     <meta property="og:url" content="${escapeHtmlAttr(seo.canonicalUrl)}" />
@@ -2595,10 +2941,15 @@ export function injectSeoIntoHtml(
     ${schemaScriptHtml}
     <!-- SEO:END -->`;
 
-  let output =
-    html.includes('<!-- SEO:START -->') && html.includes('<!-- SEO:END -->')
-      ? html.replace(/<!-- SEO:START -->[\s\S]*?<!-- SEO:END -->/, seoBlock)
-      : html.replace('</head>', `    ${seoBlock}\n  </head>`);
+  let output = html.replace(
+    /<html\b[^>]*>/i,
+    `<html lang="${escapeHtmlAttr(seo.htmlLang)}" dir="${seo.htmlDir}">`
+  );
+
+  output =
+    output.includes('<!-- SEO:START -->') && output.includes('<!-- SEO:END -->')
+      ? output.replace(/<!-- SEO:START -->[\s\S]*?<!-- SEO:END -->/, seoBlock)
+      : output.replace('</head>', `    ${seoBlock}\n  </head>`);
 
   if (ssrBodyHtml) {
     output = output.replace(

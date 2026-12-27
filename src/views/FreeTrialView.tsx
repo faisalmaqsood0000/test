@@ -94,7 +94,7 @@ const UK_ISPS = [
 ];
 
 export const FreeTrialView: React.FC<FreeTrialViewProps> = ({ onNavigate }) => {
-  const { t, g, sp, ec } = useLanguage();
+  const { t, g, sp, ec, langPath } = useLanguage();
   const [device, setDevice] = useState('Amazon Fire TV Stick / 4K Max');
   const [playerApp, setPlayerApp] = useState('TiviMate IPTV Player');
   const [whatsappNumber, setWhatsappNumber] = useState('');
@@ -175,7 +175,7 @@ export const FreeTrialView: React.FC<FreeTrialViewProps> = ({ onNavigate }) => {
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-[#999999]">
             <a
-              href={withBasePath('/')}
+              href={langPath('/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('home');
@@ -216,7 +216,7 @@ export const FreeTrialView: React.FC<FreeTrialViewProps> = ({ onNavigate }) => {
                     <span>{g.freeTrialPage.waBtn}</span>
                   </a>
                   <a
-                    href={withBasePath('/channel-list')}
+                    href={langPath('/channel-list')}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate('channels');
@@ -555,7 +555,7 @@ export const FreeTrialView: React.FC<FreeTrialViewProps> = ({ onNavigate }) => {
             <p className="text-sm sm:text-base text-[#b0b0b0]">{sp.freeTrial.compatSub}</p>
           </div>
           <a
-            href={withBasePath('/devices')}
+            href={langPath('/devices')}
             onClick={(e) => {
               e.preventDefault();
               onNavigate('devices');
@@ -684,7 +684,7 @@ export const FreeTrialView: React.FC<FreeTrialViewProps> = ({ onNavigate }) => {
               <span>{sp.freeTrial.upgradeClaimBtn}</span>
             </a>
             <a
-              href={withBasePath('/pricing')}
+              href={langPath('/pricing')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('pricing');

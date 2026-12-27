@@ -8,7 +8,7 @@ import { WelcomeVoicePlayer } from './components/WelcomeVoicePlayer';
 import { HomeView } from './views/HomeView';
 import { CurrencyCode, Plan } from './data/pricing';
 import { usePageSeo } from './hooks/usePageSeo';
-import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
+import { LANG_URL_CHANGE_EVENT, LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import { buildWhatsAppLink } from './utils/whatsapp';
 import { BlogPost } from './types/blog';
 import { CatalogSeoContext, parseCatalogPath } from './seo/catalogSeo';
@@ -19,7 +19,12 @@ import {
   smoothScrollToId,
   smoothScrollToTop,
 } from './utils/smoothScroll';
-import { isInsideSiteBase, stripBasePath, withBasePath } from './utils/siteBase';
+import {
+  isInsideSiteBase,
+  stripBasePath,
+  withBasePath,
+  withLangBasePath,
+} from './utils/siteBase';
 
 // Route-level & modal code splitting: keeps the initial Home bundle lightweight so first load never breaks or stalls
 const ChannelListView = lazy(() =>
@@ -118,35 +123,35 @@ const pathToView = (pathname: string): NavView => {
   }
 };
 
-const viewToPath = (view: NavView): string => {
+const viewToPath = (view: NavView, lang: string): string => {
   switch (view) {
     case 'pricing':
-      return withBasePath('/pricing');
+      return withLangBasePath('/pricing', lang);
     case 'channels':
-      return withBasePath('/channel-list');
+      return withLangBasePath('/channel-list', lang);
     case 'reviews':
-      return withBasePath('/reviews');
+      return withLangBasePath('/reviews', lang);
     case 'devices':
-      return withBasePath('/devices');
+      return withLangBasePath('/devices', lang);
     case 'guide':
-      return withBasePath('/iptv-guide');
+      return withLangBasePath('/iptv-guide', lang);
     case 'blog':
-      return withBasePath('/blog');
+      return withLangBasePath('/blog', lang);
     case 'free-trial':
-      return withBasePath('/free-iptv-trial-uk');
+      return withLangBasePath('/free-iptv-trial-uk', lang);
     case 'epl-12m':
-      return withBasePath('/iptv-subscription-12-months-english-premier-league');
+      return withLangBasePath('/iptv-subscription-12-months-english-premier-league', lang);
     case 'epl-sub':
-      return withBasePath('/subscription-epl-iptv');
+      return withLangBasePath('/subscription-epl-iptv', lang);
     case 'faq':
-      return withBasePath('/faq');
+      return withLangBasePath('/faq', lang);
     case 'contact':
-      return withBasePath('/contact');
+      return withLangBasePath('/contact', lang);
     case 'admin':
       return withBasePath('/admin');
     case 'home':
     default:
-      return withBasePath('/');
+      return withLangBasePath('/', lang);
   }
 };
 
@@ -167,7 +172,7 @@ const VIEW_LABELS: Record<NavView, string> = {
 };
 
 function AppContent() {
-  const { isRtl, g } = useLanguage();
+  const { language, isRtl, g } = useLanguage();
   const initialRouteView = typeof window !== 'undefined' ? pathToView(window.location.pathname) : 'home';
   const [currentView, setCurrentView] = useState<NavView>(
     initialRouteView === 'pricing' || initialRouteView === 'faq' || initialRouteView === 'reviews'
@@ -241,7 +246,7 @@ function AppContent() {
   const [communityReviews, setCommunityReviews] = useState<CustomerReview[]>([]);
   const [communitySummary, setCommunitySummary] = useState<ReviewsSummary | undefined>(undefined);
 
-  // Dynamically manage on-page SEO, clean Product Review JSON-LD, catalog routes, OpenGraph, and Blogs
+  // Dynamically manage on-page SEO, clean Product Review JSON-LD, hreflang, catalog routes, OpenGraph, and Blogs
   usePageSeo(seoView, {
     currentPathname,
     activeBlogSlug,
@@ -254,8 +259,9 @@ function AppContent() {
 
   useEffect(() => {
     if (typeof window !== 'undefined' && !isInsideSiteBase(window.location.pathname)) {
-      const target = withBasePath(window.location.pathname) + window.location.search + window.location.hash;
+      const target = withLangBasePath(window.location.pathname, language) + window.location.search + window.location.hash;
       window.history.replaceState(null, '', target);
+      setCurrentPathname(withLangBasePath(window.location.pathname, language));
     }
     const cleanupWheel = initSmoothWheelScroll();
     let cancelInitialScroll: (() => void) | null = null;
@@ -293,10 +299,20 @@ function AppContent() {
         setCurrentView(target);
       }
     };
+    const handleLangUrlChange = (e: Event) => {
+      const detail = (e as CustomEvent<{ pathname?: string }>).detail;
+      if (detail?.pathname) {
+        setCurrentPathname(detail.pathname);
+      } else {
+        setCurrentPathname(window.location.pathname);
+      }
+    };
     window.addEventListener('popstate', handlePopState);
+    window.addEventListener(LANG_URL_CHANGE_EVENT, handleLangUrlChange);
     return () => {
       cancelPopScroll?.();
       window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener(LANG_URL_CHANGE_EVENT, handleLangUrlChange);
     };
   }, []);
 
@@ -309,7 +325,7 @@ function AppContent() {
   }, [isTrialModalOpen, selectedPlanForCheckout]);
 
   const handleNavigate = (view: NavView) => {
-    const nextPath = viewToPath(view);
+    const nextPath = viewToPath(view, language);
     setCurrentPathname(nextPath);
     setSeoView(view);
     if (view === 'blog') {
@@ -351,7 +367,7 @@ function AppContent() {
   };
 
   const handleNavigatePath = (internalPath: string) => {
-    const fullPath = withBasePath(internalPath);
+    const fullPath = withLangBasePath(internalPath, language);
     const targetView = pathToView(fullPath);
     setCurrentPathname(fullPath);
     setSeoView(targetView);
@@ -368,7 +384,10 @@ function AppContent() {
   };
 
   const handleSelectBlogSlug = (slug: string | null) => {
-    const nextPath = withBasePath(slug ? `/blog/${encodeURIComponent(slug)}` : '/blog');
+    const nextPath = withLangBasePath(
+      slug ? `/blog/${encodeURIComponent(slug)}` : '/blog',
+      language
+    );
     setCurrentPathname(nextPath);
     setSeoView('blog');
     setActiveBlogSlug(slug);

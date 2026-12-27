@@ -5,7 +5,7 @@ import { BlogPost } from '../types/blog';
 import { CustomerReview, ReviewsSummary } from '../types/review';
 import { getLocaleInfo, resolveSeoMetadata } from '../seo/seoEngine';
 import { CatalogSeoContext, parseCatalogPath } from '../seo/catalogSeo';
-import { stripBasePath, withBasePath } from '../utils/siteBase';
+import { SiteLangCode, stripBasePath, withLangBasePath } from '../utils/siteBase';
 
 function upsertMeta(attrName: 'name' | 'property', attrValue: string, content: string) {
   let el = document.querySelector(`meta[${attrName}="${attrValue}"]`);
@@ -17,39 +17,46 @@ function upsertMeta(attrName: 'name' | 'property', attrValue: string, content: s
   el.setAttribute('content', content);
 }
 
-function removeMetas(selector: string) {
+function removeElements(selector: string) {
   document.querySelectorAll(selector).forEach((el) => el.remove());
 }
 
-function viewToSeoPath(view: NavView, activeBlogSlug: string | null): string {
+function viewToSeoPath(
+  view: NavView,
+  activeBlogSlug: string | null,
+  lang: SiteLangCode
+): string {
   switch (view) {
     case 'pricing':
-      return withBasePath('/pricing');
+      return withLangBasePath('/pricing', lang);
     case 'channels':
-      return withBasePath('/channel-list');
+      return withLangBasePath('/channel-list', lang);
     case 'reviews':
-      return withBasePath('/reviews');
+      return withLangBasePath('/reviews', lang);
     case 'devices':
-      return withBasePath('/devices');
+      return withLangBasePath('/devices', lang);
     case 'guide':
-      return withBasePath('/iptv-guide');
+      return withLangBasePath('/iptv-guide', lang);
     case 'blog':
-      return withBasePath(activeBlogSlug ? `/blog/${encodeURIComponent(activeBlogSlug)}` : '/blog');
+      return withLangBasePath(
+        activeBlogSlug ? `/blog/${encodeURIComponent(activeBlogSlug)}` : '/blog',
+        lang
+      );
     case 'free-trial':
-      return withBasePath('/free-iptv-trial-uk');
+      return withLangBasePath('/free-iptv-trial-uk', lang);
     case 'epl-12m':
-      return withBasePath('/iptv-subscription-12-months-english-premier-league');
+      return withLangBasePath('/iptv-subscription-12-months-english-premier-league', lang);
     case 'epl-sub':
-      return withBasePath('/subscription-epl-iptv');
+      return withLangBasePath('/subscription-epl-iptv', lang);
     case 'faq':
-      return withBasePath('/faq');
+      return withLangBasePath('/faq', lang);
     case 'contact':
-      return withBasePath('/contact');
+      return withLangBasePath('/contact', lang);
     case 'admin':
-      return withBasePath('/admin');
+      return withLangBasePath('/admin', 'en');
     case 'home':
     default:
-      return withBasePath('/');
+      return withLangBasePath('/', lang);
   }
 }
 
@@ -81,7 +88,7 @@ export const usePageSeo = (
     const pathname =
       isCatalogPath || isCommunityReviewsPath
         ? currentPathname!
-        : viewToSeoPath(view, activeBlogSlug);
+        : viewToSeoPath(view, activeBlogSlug, language as SiteLangCode);
     const hasSearchQuery =
       typeof window !== 'undefined' && Boolean(window.location.search?.trim());
     const origin =
@@ -101,9 +108,10 @@ export const usePageSeo = (
       hasSearchQuery,
     });
 
-    const { htmlLang } = getLocaleInfo(language);
+    const { htmlLang, dir } = getLocaleInfo(language);
 
     document.documentElement.lang = htmlLang;
+    document.documentElement.dir = dir;
     document.title = seo.title;
 
     upsertMeta('name', 'description', seo.description);
@@ -119,7 +127,51 @@ export const usePageSeo = (
     }
     canonical.setAttribute('href', seo.canonicalUrl);
 
+    // Reciprocal hreflang alternates across all 9 language directories + x-default
+    removeElements('link[rel="alternate"][hreflang]');
+    for (const alt of seo.alternates) {
+      const link = document.createElement('link');
+      link.setAttribute('rel', 'alternate');
+      link.setAttribute('hreflang', alt.hreflang);
+      link.setAttribute('href', alt.href);
+      document.head.appendChild(link);
+    }
+
+    // AI / LLM discovery links (llms.txt, llms-full.txt, ai-index.json)
+    removeElements('link[data-ai-discovery="true"]');
+    if (seo.pageKey !== 'admin') {
+      const aiLinks: Array<{ type: string; title: string; href: string }> = [
+        { type: 'text/markdown', title: 'LLMs.txt AI Knowledge Index', href: seo.aiDiscovery.llmsTxt },
+        {
+          type: 'text/markdown',
+          title: 'LLMs Full Knowledge Corpus',
+          href: seo.aiDiscovery.llmsFullTxt,
+        },
+        {
+          type: 'application/json',
+          title: 'Structured AI Knowledge Index',
+          href: seo.aiDiscovery.aiIndexJson,
+        },
+      ];
+      for (const item of aiLinks) {
+        const el = document.createElement('link');
+        el.setAttribute('rel', 'alternate');
+        el.setAttribute('type', item.type);
+        el.setAttribute('title', item.title);
+        el.setAttribute('href', item.href);
+        el.setAttribute('data-ai-discovery', 'true');
+        document.head.appendChild(el);
+      }
+    }
+
     upsertMeta('property', 'og:locale', seo.ogLocale);
+    removeElements('meta[property="og:locale:alternate"]');
+    for (const altLocale of seo.ogAlternateLocales) {
+      const el = document.createElement('meta');
+      el.setAttribute('property', 'og:locale:alternate');
+      el.setAttribute('content', altLocale);
+      document.head.appendChild(el);
+    }
     upsertMeta('property', 'og:type', seo.ogType);
     upsertMeta('property', 'og:site_name', 'Royal British IPTV UK');
     upsertMeta('property', 'og:url', seo.canonicalUrl);
@@ -135,15 +187,15 @@ export const usePageSeo = (
     if (seo.ogImageWidth) {
       upsertMeta('property', 'og:image:width', String(seo.ogImageWidth));
     } else {
-      removeMetas('meta[property="og:image:width"]');
+      removeElements('meta[property="og:image:width"]');
     }
     if (seo.ogImageHeight) {
       upsertMeta('property', 'og:image:height', String(seo.ogImageHeight));
     } else {
-      removeMetas('meta[property="og:image:height"]');
+      removeElements('meta[property="og:image:height"]');
     }
 
-    removeMetas(
+    removeElements(
       'meta[property="article:published_time"], meta[property="article:modified_time"], meta[property="article:section"], meta[property="article:tag"]'
     );
     if (seo.articleMeta) {
@@ -163,7 +215,7 @@ export const usePageSeo = (
     upsertMeta('name', 'twitter:description', seo.description);
     upsertMeta('name', 'twitter:image', seo.ogImage);
     upsertMeta('name', 'twitter:image:alt', seo.ogImageAlt);
-    removeMetas('meta[name="twitter:site"], meta[name="twitter:creator"]');
+    removeElements('meta[name="twitter:site"], meta[name="twitter:creator"]');
 
     const legacyDynamic = document.getElementById('dynamic-page-schema');
     if (legacyDynamic) legacyDynamic.remove();

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ArrowLeft, CheckCircle2, MapPin, MessageSquare, Star, Tv } from 'lucide-react';
 import { CustomerReview, ReviewsSummary } from '../types/review';
 import { withBasePath } from '../utils/siteBase';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface CommunityReviewsSeoViewProps {
   onGoHome: () => void;
@@ -9,9 +10,9 @@ interface CommunityReviewsSeoViewProps {
   onDataLoaded?: (reviews: CustomerReview[], summary: ReviewsSummary) => void;
 }
 
-function formatDate(iso: string): string {
+function formatDate(iso: string, locale: string): string {
   try {
-    return new Date(iso).toLocaleDateString('en-GB', {
+    return new Date(iso).toLocaleDateString(locale || 'en-GB', {
       day: 'numeric',
       month: 'short',
       year: 'numeric',
@@ -26,6 +27,27 @@ export const CommunityReviewsSeoView: React.FC<CommunityReviewsSeoViewProps> = (
   onOpenTrialModal,
   onDataLoaded,
 }) => {
+  const { lp, language } = useLanguage();
+  const cr = lp.communityReviews;
+  const dateLocale =
+    language === 'en'
+      ? 'en-GB'
+      : language === 'zh'
+      ? 'zh-CN'
+      : language === 'pt'
+      ? 'pt-PT'
+      : language === 'hu'
+      ? 'hu-HU'
+      : language === 'pl'
+      ? 'pl-PL'
+      : language === 'fr'
+      ? 'fr-FR'
+      : language === 'es'
+      ? 'es-ES'
+      : language === 'de'
+      ? 'de-DE'
+      : 'ar';
+
   const [reviews, setReviews] = useState<CustomerReview[]>([]);
   const [summary, setSummary] = useState<ReviewsSummary>({
     totalApproved: 0,
@@ -68,15 +90,12 @@ export const CommunityReviewsSeoView: React.FC<CommunityReviewsSeoViewProps> = (
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#ff5a5a] hover:text-white transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Royal British IPTV UK</span>
+              <span>{cr.backHome}</span>
             </button>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Verified Community &amp; Forum Reviews Archive
+              {cr.h1}
             </h1>
-            <p className="text-sm text-[#b0b0b0] max-w-2xl">
-              Security-verified UK customer feedback and public discussion board reviews for Royal
-              British IPTV UK — United Kingdom IPTV &amp; British IPTV Subscription Plans.
-            </p>
+            <p className="text-sm text-[#b0b0b0] max-w-2xl">{cr.subtitle}</p>
           </div>
 
           <div className="flex items-center gap-4 px-5 py-3 rounded-2xl bg-[#242424] border border-white/10 shrink-0">
@@ -87,7 +106,7 @@ export const CommunityReviewsSeoView: React.FC<CommunityReviewsSeoViewProps> = (
                 </span>
                 <Star className="w-5 h-5 fill-amber-400 text-amber-400" />
               </div>
-              <p className="text-[11px] text-[#999999] uppercase tracking-wider">Avg Rating</p>
+              <p className="text-[11px] text-[#999999] uppercase tracking-wider">{cr.avgRating}</p>
             </div>
             <div className="w-px h-9 bg-white/10" />
             <div>
@@ -95,25 +114,23 @@ export const CommunityReviewsSeoView: React.FC<CommunityReviewsSeoViewProps> = (
                 {summary.totalApproved}
               </div>
               <p className="text-[11px] text-[#999999] uppercase tracking-wider">
-                Verified Reviews
+                {cr.verifiedReviews}
               </p>
             </div>
           </div>
         </div>
 
         {loading ? (
-          <div className="py-16 text-center text-sm text-[#b0b0b0]">
-            Loading verified community reviews...
-          </div>
+          <div className="py-16 text-center text-sm text-[#b0b0b0]">{cr.loading}</div>
         ) : reviews.length === 0 ? (
           <div className="rounded-2xl bg-[#242424] border border-white/10 p-10 text-center space-y-3">
-            <p className="text-base font-bold text-white">No verified community reviews yet.</p>
+            <p className="text-base font-bold text-white">{cr.emptyTitle}</p>
             <button
               type="button"
               onClick={onOpenTrialModal}
               className="rb-pill-cta inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold text-white"
             >
-              Start Free 6-Hour UK IPTV Trial
+              {cr.emptyCta}
             </button>
           </div>
         ) : (
@@ -143,14 +160,14 @@ export const CommunityReviewsSeoView: React.FC<CommunityReviewsSeoViewProps> = (
                         )}
                       </h2>
                       <p className="text-xs text-[#999999] mt-0.5 tabular-nums">
-                        {formatDate(review.createdAt)}
+                        {formatDate(review.createdAt, dateLocale)}
                       </p>
                     </div>
 
                     <div className="flex items-center gap-3">
                       <div
                         className="flex items-center gap-0.5"
-                        aria-label={`${review.rating} out of 5 stars`}
+                        aria-label={`${review.rating} / 5`}
                       >
                         {[1, 2, 3, 4, 5].map((s) => (
                           <Star
@@ -165,7 +182,7 @@ export const CommunityReviewsSeoView: React.FC<CommunityReviewsSeoViewProps> = (
                       </div>
                       <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400">
                         <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>Verified</span>
+                        <span>{cr.verifiedBadge}</span>
                       </span>
                     </div>
                   </div>
@@ -185,7 +202,9 @@ export const CommunityReviewsSeoView: React.FC<CommunityReviewsSeoViewProps> = (
                     <div className="pt-3 mt-2 border-t border-white/10 space-y-2">
                       <p className="text-xs font-bold uppercase tracking-wider text-[#ff5a5a] inline-flex items-center gap-1.5">
                         <MessageSquare className="w-3.5 h-3.5" />
-                        <span>Community Discussion Replies ({approvedReplies.length})</span>
+                        <span>
+                          {cr.repliesTitle} ({approvedReplies.length})
+                        </span>
                       </p>
                       <div className="space-y-2">
                         {approvedReplies.map((reply) => (
@@ -200,7 +219,7 @@ export const CommunityReviewsSeoView: React.FC<CommunityReviewsSeoViewProps> = (
                               </span>
                               <span className="text-[#888888] tabular-nums">
                                 {reply.sourcePlatform ? `${reply.sourcePlatform} · ` : ''}
-                                {formatDate(reply.createdAt)}
+                                {formatDate(reply.createdAt, dateLocale)}
                               </span>
                             </div>
                             <p className="text-xs sm:text-sm text-[#d4d4d4] leading-relaxed">

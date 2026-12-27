@@ -1,12 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  extractLangFromPath,
   isInsideSiteBase,
   resolveRootRedirectTarget,
   SITE_BASE_PATH,
   SITE_BASE_PREFIX,
   stripBasePath,
+  switchPathLanguage,
   withBasePath,
+  withLangBasePath,
 } from './siteBase';
 
 test('withBasePath prefixes routes, assets, and API paths under /iptv-uk-1 cleanly', () => {
@@ -45,22 +48,62 @@ test('withBasePath prefixes routes, assets, and API paths under /iptv-uk-1 clean
   assert.equal(withBasePath('data:image/png;base64,abc'), 'data:image/png;base64,abc');
 });
 
-test('stripBasePath removes /iptv-uk-1 (and legacy /iptv-uk) prefix cleanly for SPA routing', () => {
+test('stripBasePath removes /iptv-uk-1, legacy /iptv-uk, and optional language directory prefix cleanly', () => {
   assert.equal(stripBasePath('/iptv-uk-1'), '/');
   assert.equal(stripBasePath('/iptv-uk-1/'), '/');
   assert.equal(stripBasePath('/iptv-uk-1/pricing'), '/pricing');
   assert.equal(stripBasePath('/iptv-uk-1/pricing/'), '/pricing');
   assert.equal(stripBasePath('/iptv-uk-1/blog/my-article'), '/blog/my-article');
+  assert.equal(stripBasePath('/iptv-uk-1/fr/'), '/');
+  assert.equal(stripBasePath('/iptv-uk-1/fr/pricing'), '/pricing');
+  assert.equal(stripBasePath('/iptv-uk-1/ar/channel-list'), '/channel-list');
+  assert.equal(stripBasePath('/iptv-uk-1/zh/iptv-subscription-12-months-english-premier-league'), '/iptv-subscription-12-months-english-premier-league');
   assert.equal(stripBasePath('/iptv-uk/pricing'), '/pricing');
   assert.equal(stripBasePath('/pricing'), '/pricing');
   assert.equal(stripBasePath('/'), '/');
 });
 
-test('resolveRootRedirectTarget redirects main domain root, legacy /iptv-uk/*, and unprefixed routes to /iptv-uk-1/', () => {
+test('language directory helpers extract, build, and switch URLs across all 9 languages', () => {
+  assert.equal(extractLangFromPath('/iptv-uk-1/'), 'en');
+  assert.equal(extractLangFromPath('/iptv-uk-1/pricing'), 'en');
+  assert.equal(extractLangFromPath('/iptv-uk-1/fr/'), 'fr');
+  assert.equal(extractLangFromPath('/iptv-uk-1/ar/pricing'), 'ar');
+  assert.equal(extractLangFromPath('/iptv-uk-1/de/channel-list'), 'de');
+  assert.equal(extractLangFromPath('/iptv-uk-1/zh/free-iptv-trial-uk'), 'zh');
+
+  assert.equal(withLangBasePath('/', 'en'), '/iptv-uk-1/');
+  assert.equal(withLangBasePath('/pricing', 'en'), '/iptv-uk-1/pricing');
+  assert.equal(withLangBasePath('/', 'fr'), '/iptv-uk-1/fr/');
+  assert.equal(withLangBasePath('/pricing', 'ar'), '/iptv-uk-1/ar/pricing');
+  assert.equal(withLangBasePath('/iptv-uk-1/es/devices', 'de'), '/iptv-uk-1/de/devices');
+
+  assert.equal(switchPathLanguage('/iptv-uk-1/pricing', 'fr'), '/iptv-uk-1/fr/pricing');
+  assert.equal(switchPathLanguage('/iptv-uk-1/fr/pricing', 'en'), '/iptv-uk-1/pricing');
+  assert.equal(switchPathLanguage('/iptv-uk-1/', 'ar'), '/iptv-uk-1/ar/');
+  assert.equal(switchPathLanguage('/iptv-uk-1/ar/', 'es'), '/iptv-uk-1/es/');
+});
+
+test('resolveRootRedirectTarget redirects root, legacy /iptv-uk/*, language aliases, and AI manifests cleanly', () => {
   assert.equal(resolveRootRedirectTarget('/'), '/iptv-uk-1/');
   assert.equal(resolveRootRedirectTarget('/', '?utm_source=google'), '/iptv-uk-1/?utm_source=google');
   assert.equal(resolveRootRedirectTarget('/iptv-uk-1'), '/iptv-uk-1/');
   assert.equal(resolveRootRedirectTarget('/iptv-uk-1', '?ref=1'), '/iptv-uk-1/?ref=1');
+
+  // Canonicalize /iptv-uk-1/en* -> /iptv-uk-1/* and bare /iptv-uk-1/{lang} -> /iptv-uk-1/{lang}/
+  assert.equal(resolveRootRedirectTarget('/iptv-uk-1/en'), '/iptv-uk-1/');
+  assert.equal(resolveRootRedirectTarget('/iptv-uk-1/en/'), '/iptv-uk-1/');
+  assert.equal(resolveRootRedirectTarget('/iptv-uk-1/en/pricing'), '/iptv-uk-1/pricing');
+  assert.equal(resolveRootRedirectTarget('/iptv-uk-1/fr'), '/iptv-uk-1/fr/');
+  assert.equal(resolveRootRedirectTarget('/iptv-uk-1/ar'), '/iptv-uk-1/ar/');
+  assert.equal(resolveRootRedirectTarget('/fr/pricing'), '/iptv-uk-1/fr/pricing');
+  assert.equal(resolveRootRedirectTarget('/ar/'), '/iptv-uk-1/ar/');
+
+  // AI / LLM manifests at root redirect cleanly to /iptv-uk-1/*
+  assert.equal(resolveRootRedirectTarget('/llms.txt'), '/iptv-uk-1/llms.txt');
+  assert.equal(resolveRootRedirectTarget('/llms-full.txt'), '/iptv-uk-1/llms-full.txt');
+  assert.equal(resolveRootRedirectTarget('/ai-index.json'), '/iptv-uk-1/ai-index.json');
+  assert.equal(resolveRootRedirectTarget('/.well-known/ai-plugin.json'), '/iptv-uk-1/ai-index.json');
+  assert.equal(resolveRootRedirectTarget('/sitemap-languages.xml'), '/iptv-uk-1/sitemap-languages.xml');
 
   // Legacy /iptv-uk directory MUST redirect to /iptv-uk-1/
   assert.equal(resolveRootRedirectTarget('/iptv-uk'), '/iptv-uk-1/');
@@ -93,6 +136,8 @@ test('resolveRootRedirectTarget redirects main domain root, legacy /iptv-uk/*, a
 
   // Must NOT redirect paths already under /iptv-uk-1/, API routes, /robots.txt, /favicon.ico, or Vite internals
   assert.equal(resolveRootRedirectTarget('/iptv-uk-1/'), null);
+  assert.equal(resolveRootRedirectTarget('/iptv-uk-1/fr/'), null);
+  assert.equal(resolveRootRedirectTarget('/iptv-uk-1/ar/pricing'), null);
   assert.equal(resolveRootRedirectTarget('/iptv-uk-1/pricing'), null);
   assert.equal(resolveRootRedirectTarget('/api/health'), null);
   assert.equal(resolveRootRedirectTarget('/robots.txt'), null);
@@ -105,6 +150,7 @@ test('isInsideSiteBase accurately detects /iptv-uk-1 directory paths', () => {
   assert.equal(isInsideSiteBase('/iptv-uk-1'), true);
   assert.equal(isInsideSiteBase('/iptv-uk-1/'), true);
   assert.equal(isInsideSiteBase('/iptv-uk-1/blog/post-1'), true);
+  assert.equal(isInsideSiteBase('/iptv-uk-1/fr/pricing'), true);
   assert.equal(isInsideSiteBase('/'), false);
   assert.equal(isInsideSiteBase('/pricing'), false);
   assert.equal(isInsideSiteBase('/iptv-uk'), false);

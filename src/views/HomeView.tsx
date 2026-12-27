@@ -110,7 +110,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onSelectPlan,
   currency,
 }) => {
-  const { g, ec } = useLanguage();
+  const { g, ec, lp, langPath } = useLanguage();
   const [openFaqId, setOpenFaqId] = useState<string | null>(FAQS[0]?.id ?? null);
   const [selectedDevices, setSelectedDevices] = useState<number>(1);
   const curr = CURRENCIES[currency];
@@ -417,7 +417,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <a
-              href={withBasePath('/iptv-subscription-12-months-english-premier-league')}
+              href={langPath('/iptv-subscription-12-months-english-premier-league')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('epl-12m');
@@ -426,13 +426,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
             >
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-wider text-[#ff5a5a]">
-                  Full Season 4K Pass · £60/Year
+                  {lp.epl.homeCard1Tag}
                 </p>
                 <h3 className="text-base font-extrabold text-white mt-1 group-hover:text-[#ff6b6b] transition-colors">
-                  IPTV Subscription 12 Months English Premier League
+                  {lp.epl.homeCard1Title}
                 </h3>
                 <p className="text-xs text-[#b0b0b0] mt-1">
-                  All 380 EPL fixtures, Saturday 3pm international English feeds, Sky Sports UHD &amp; TNT Sports.
+                  {lp.epl.homeCard1Desc}
                 </p>
               </div>
               <span className="w-9 h-9 rounded-full bg-white/5 group-hover:bg-[#d30707] text-[#ff4a4a] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
@@ -441,7 +441,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </a>
 
             <a
-              href={withBasePath('/subscription-epl-iptv')}
+              href={langPath('/subscription-epl-iptv')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('epl-sub');
@@ -450,13 +450,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
             >
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-wider text-[#ff5a5a]">
-                  6, 12 &amp; 24 Month EPL Plans
+                  {lp.epl.homeCard2Tag}
                 </p>
                 <h3 className="text-base font-extrabold text-white mt-1 group-hover:text-[#ff6b6b] transition-colors">
-                  Subscription EPL IPTV UK — Live Matchday Hub
+                  {lp.epl.homeCard2Title}
                 </h3>
                 <p className="text-xs text-[#b0b0b0] mt-1">
-                  Compare flexible English Premier League IPTV plans with instant WhatsApp activation &amp; 6h trial.
+                  {lp.epl.homeCard2Desc}
                 </p>
               </div>
               <span className="w-9 h-9 rounded-full bg-white/5 group-hover:bg-[#d30707] text-[#ff4a4a] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">

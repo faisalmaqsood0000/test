@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -15,7 +15,7 @@ import {
   Wifi,
   Zap,
 } from 'lucide-react';
-import { CONTACT_INFO, CURRENCIES, CurrencyCode, Plan, PLANS } from '../data/pricing';
+import { CURRENCIES, CurrencyCode, Plan, PLANS } from '../data/pricing';
 import { CATALOG_STATS } from '../data/catalogStats';
 import { WhatsAppIcon } from '../components/BrandIcons';
 import { buildWhatsAppLink } from '../utils/whatsapp';
@@ -28,6 +28,7 @@ import {
 import { withBasePath } from '../utils/siteBase';
 import { NavView } from '../components/Navbar';
 import { EPL_12M_FAQS, EPL_SUB_FAQS } from '../data/eplFaqs';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export { EPL_12M_FAQS, EPL_SUB_FAQS };
 export type EplLandingVariant = 'epl-12m' | 'epl-sub';
@@ -41,14 +42,7 @@ interface EplSeoLandingViewProps {
   onNavigatePath: (internalPath: string) => void;
 }
 
-const EPL_BROADCASTER_BOUQUETS = [
-  { name: 'Sky Sports Main Event 4K UHD', detail: '50fps / 60fps HDR Premier League Headline Matches' },
-  { name: 'Sky Sports Premier League FHD', detail: 'Dedicated 24/7 EPL Live Games, Analysis & Highlights' },
-  { name: 'TNT Sports Ultimate 4K', detail: 'Saturday 12:30pm Kick-Offs & Midweek EPL Rounds' },
-  { name: 'International 3PM English Feeds', detail: 'Peacock, Optus Sport, Hub Premier & SuperSport EPL' },
-  { name: 'Club TV & Matchday Channels', detail: 'LFCTV, MUTV, Chelsea TV, Arsenal & Spurs Coverage' },
-  { name: 'Cup & European Football 4K', detail: 'FA Cup, Carabao Cup, UEFA Champions League & Europa' },
-];
+const ARCH_ICONS = [Zap, Wifi, Tv, ShieldCheck];
 
 export const EplSeoLandingView: React.FC<EplSeoLandingViewProps> = ({
   variant,
@@ -58,10 +52,18 @@ export const EplSeoLandingView: React.FC<EplSeoLandingViewProps> = ({
   onNavigate,
   onNavigatePath,
 }) => {
+  const { lp, g, ec, langPath } = useLanguage();
+  const epl = lp.epl;
+
   const [selectedDevices, setSelectedDevices] = useState<number>(1);
-  const faqs = variant === 'epl-12m' ? EPL_12M_FAQS : EPL_SUB_FAQS;
+  const isAnnualFocused = variant === 'epl-12m';
+  const faqs = isAnnualFocused ? epl.faqs12m : epl.faqsSub;
   const [openFaqId, setOpenFaqId] = useState<string | null>(faqs[0]?.id ?? null);
   const curr = CURRENCIES[currency];
+
+  useEffect(() => {
+    setOpenFaqId(faqs[0]?.id ?? null);
+  }, [variant, faqs]);
 
   const formatPrice = (gbp: number) => `${curr.symbol}${(gbp * curr.rate).toFixed(2)}`;
   const annualPlan = PLANS.find((p) => p.id === 'royal-12m') || PLANS[1];
@@ -70,8 +72,6 @@ export const EplSeoLandingView: React.FC<EplSeoLandingViewProps> = ({
     selectedDevices,
     annualPlan.durationMonths
   );
-
-  const isAnnualFocused = variant === 'epl-12m';
 
   const directWhatsAppUrl = buildWhatsAppLink({
     source: isAnnualFocused
@@ -101,35 +101,29 @@ export const EplSeoLandingView: React.FC<EplSeoLandingViewProps> = ({
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1a1a1a]/90 border border-[#d30707]/40 text-xs sm:text-sm font-semibold text-white/95 mb-5 shadow-lg">
             <Trophy className="w-4 h-4 text-[#ff4a4a]" />
-            <span>
-              {isAnnualFocused
-                ? 'United Kingdom IPTV & British IPTV Subscription Plans · 380 Live EPL Fixtures'
-                : 'United Kingdom IPTV & British IPTV Subscription Plans · 4K 60fps Premier League'}
-            </span>
+            <span>{isAnnualFocused ? epl.badge12m : epl.badgeSub}</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight text-white leading-[1.12] max-w-4xl mx-auto">
             {isAnnualFocused ? (
               <>
-                IPTV Subscription 12 Months{' '}
+                {epl.h1Start12m}{' '}
                 <span className="bg-gradient-to-r from-[#ff4d4d] via-[#d30707] to-[#ff2a2a] bg-clip-text text-transparent">
-                  English Premier League
+                  {epl.h1Highlight12m}
                 </span>
               </>
             ) : (
               <>
-                Subscription EPL IPTV —{' '}
+                {epl.h1StartSub}{' '}
                 <span className="bg-gradient-to-r from-[#ff4d4d] via-[#d30707] to-[#ff2a2a] bg-clip-text text-transparent">
-                  4K English Premier League UK
+                  {epl.h1HighlightSub}
                 </span>
               </>
             )}
           </h1>
 
           <p className="mt-5 text-base sm:text-lg text-[#c8c8c8] max-w-3xl mx-auto leading-relaxed">
-            {isAnnualFocused
-              ? 'Lock in our flagship 12-month English Premier League IPTV subscription (£60/year) as part of our United Kingdom IPTV & British IPTV Subscription Plans. Stream all 380 live EPL matches, Saturday 3pm English feeds, Sky Sports 4K UHD, TNT Sports Ultimate, 30,235 live channels, and 15,739 movies & series with instant WhatsApp activation.'
-              : 'Get an anti-freeze Subscription EPL IPTV pass engineered for British football supporters. Compare our 6-month, 12-month, and 24-month United Kingdom IPTV & British IPTV Subscription Plans with true 4K 60fps Premier League feeds, Saturday 3pm coverage, multi-device 20% discounts, and 24/7 UK WhatsApp support.'}
+            {isAnnualFocused ? epl.desc12m : epl.descSub}
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
@@ -141,8 +135,8 @@ export const EplSeoLandingView: React.FC<EplSeoLandingViewProps> = ({
               <WhatsAppIcon className="w-4 h-4" />
               <span>
                 {isAnnualFocused
-                  ? `Order 12-Month EPL Plan (${formatPrice(annualBreakdown.finalTotalGBP)})`
-                  : 'Order Subscription EPL IPTV on WhatsApp'}
+                  ? `${epl.ctaOrder12mPrefix} (${formatPrice(annualBreakdown.finalTotalGBP)})`
+                  : epl.ctaOrderSub}
               </span>
               <ArrowRight className="w-4 h-4" />
             </button>
@@ -153,15 +147,15 @@ export const EplSeoLandingView: React.FC<EplSeoLandingViewProps> = ({
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full text-sm sm:text-base font-bold text-white bg-white/8 hover:bg-white/15 border border-white/25 transition-colors"
             >
               <Play className="w-4 h-4 text-[#ff4a4a] fill-[#ff4a4a]" />
-              <span>Claim Free 6-Hour EPL Trial</span>
+              <span>{epl.ctaTrial}</span>
             </button>
           </div>
 
           <div className="mt-9 grid grid-cols-3 gap-3 max-w-2xl mx-auto">
             {[
-              { value: '380 / 380', label: 'Live EPL Fixtures + 3PMs' },
-              { value: CATALOG_STATS.formatted.sports, label: 'Global Sports Channels' },
-              { value: '4K 60fps', label: 'Anti-Freeze UK Nodes' },
+              { value: '380 / 380', label: epl.stat1Label },
+              { value: CATALOG_STATS.formatted.sports, label: epl.stat2Label },
+              { value: '4K 60fps', label: epl.stat3Label },
             ].map((item) => (
               <div
                 key={item.label}
@@ -185,16 +179,12 @@ export const EplSeoLandingView: React.FC<EplSeoLandingViewProps> = ({
           <div className="text-center max-w-2xl mx-auto mb-10">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#d30707]/15 border border-[#d30707]/35 text-[#ff6b6b] text-xs font-bold uppercase tracking-wider mb-3">
               <Crown className="w-3.5 h-3.5" />
-              <span>United Kingdom IPTV &amp; British IPTV Subscription Plans</span>
+              <span>{epl.pricingKicker}</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-white">
-              {isAnnualFocused
-                ? '12-Month English Premier League Plan & Multi-Year Savings'
-                : 'Compare Subscription EPL IPTV Packages (6, 12 & 24 Months)'}
+              {isAnnualFocused ? epl.pricingTitle12m : epl.pricingTitleSub}
             </h2>
-            <p className="text-sm sm:text-base text-[#b0b0b0] mt-3">
-              Every plan delivers identical 4K Premier League channels, Saturday 3pm fixtures, 30,235 live channels across 232 countries, and 15,739 movies &amp; series—ordered exclusively via WhatsApp.
-            </p>
+            <p className="text-sm sm:text-base text-[#b0b0b0] mt-3">{epl.pricingSub}</p>
           </div>
 
           {/* Device Selector */}
@@ -203,10 +193,11 @@ export const EplSeoLandingView: React.FC<EplSeoLandingViewProps> = ({
               <div>
                 <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-amber-300">
                   <Layers className="w-4 h-4 text-[#ff4a4a]" />
-                  <span>Multi-Room Football Bundle · Up to 4 Devices</span>
+                  <span>{epl.bundleKicker}</span>
                 </div>
                 <p className="text-sm font-bold text-white mt-1">
-                  Select Devices <span className="text-emerald-400">(20% OFF Every Extra Screen)</span>
+                  {epl.bundleTitle}{' '}
+                  <span className="text-emerald-400">{epl.bundleDiscount}</span>
                 </p>
               </div>
               <div className="inline-flex items-center gap-1.5 bg-[#161616] border border-white/12 rounded-full p-1 self-start md:self-auto">
@@ -230,7 +221,7 @@ export const EplSeoLandingView: React.FC<EplSeoLandingViewProps> = ({
                         : 'text-[#c8c8c8] hover:text-white hover:bg-white/8'
                     }`}
                   >
-                    {count} {count === 1 ? 'Device' : 'Devices'}
+                    {count} {count === 1 ? g.home.deviceSingular : g.home.devicePlural}
                   </button>
                 ))}
                 <button
@@ -249,6 +240,14 @@ export const EplSeoLandingView: React.FC<EplSeoLandingViewProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
             {PLANS.map((plan) => {
               const isHighlighted = plan.id === 'royal-12m';
+              const planKey =
+                plan.durationMonths === 6
+                  ? '6-months'
+                  : plan.durationMonths === 12
+                  ? '12-months'
+                  : '24-months';
+              const locMeta = g.home.planDurations[planKey];
+              const locFeatures = ec.planFeatures[planKey] || plan.features.map((f) => f.text);
               const breakdown = calculateMultiDevicePricing(
                 plan.priceGBP,
                 selectedDevices,
@@ -267,31 +266,43 @@ export const EplSeoLandingView: React.FC<EplSeoLandingViewProps> = ({
                     <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
                       <span className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider rb-crimson-gradient text-white shadow-lg whitespace-nowrap">
                         <Sparkles className="w-3.5 h-3.5" />
-                        <span>#1 EPL 12-Month Choice</span>
+                        <span>{epl.choiceBadge}</span>
                       </span>
                     </div>
                   )}
 
                   <div>
                     <div className="text-center pb-5 border-b border-white/10">
-                      <h3 className="text-2xl font-extrabold text-white">{plan.duration}</h3>
-                      <p className="text-xs text-[#b0b0b0] mt-1">{plan.subtitle}</p>
+                      <h3 className="text-2xl font-extrabold text-white">
+                        {locMeta?.duration || plan.duration}
+                      </h3>
+                      <p className="text-xs text-[#b0b0b0] mt-1">
+                        {locMeta?.subtitle || plan.subtitle}
+                      </p>
                       <div className="mt-3 text-4xl sm:text-5xl font-extrabold text-white tabular-nums">
                         {formatPrice(breakdown.finalTotalGBP)}
                       </div>
                       <p className="text-xs font-semibold text-[#ff6b6b] uppercase tracking-wider mt-1.5">
-                        {plan.periodLabel} · {formatPrice(breakdown.monthlyEquivalentGBP)}/mo eq.
+                        {locMeta?.periodLabel || plan.periodLabel} ·{' '}
+                        {formatPrice(breakdown.monthlyEquivalentGBP)}
+                        {g.home.moEq}
                       </p>
                     </div>
 
                     <ul className="mt-5 space-y-2.5">
-                      {plan.features.slice(0, 6).map((feat, idx) => (
+                      {locFeatures.slice(0, 6).map((featText, idx) => (
                         <li key={idx} className="flex items-start gap-2.5 text-sm">
                           <span className="mt-0.5 w-5 h-5 rounded-full bg-[#d30707]/20 border border-[#d30707]/45 flex items-center justify-center shrink-0">
                             <Check className="w-3 h-3 text-[#ff5a5a]" />
                           </span>
-                          <span className={feat.isHighlighted ? 'text-white font-semibold' : 'text-[#c8c8c8]'}>
-                            {feat.text}
+                          <span
+                            className={
+                              plan.features[idx]?.isHighlighted
+                                ? 'text-white font-semibold'
+                                : 'text-[#c8c8c8]'
+                            }
+                          >
+                            {featText}
                           </span>
                         </li>
                       ))}
@@ -310,7 +321,11 @@ export const EplSeoLandingView: React.FC<EplSeoLandingViewProps> = ({
                     >
                       <WhatsAppIcon className="w-4 h-4 shrink-0" />
                       <span>
-                        Order {plan.duration} ({selectedDevices} {selectedDevices === 1 ? 'Dev' : 'Devs'})
+                        {epl.orderBtnPrefix} {locMeta?.duration || plan.duration} ({selectedDevices}{' '}
+                        {selectedDevices === 1
+                          ? g.home.devShortSingular
+                          : g.home.devShortPlural}
+                        )
                       </span>
                     </button>
                   </div>
@@ -327,28 +342,17 @@ export const EplSeoLandingView: React.FC<EplSeoLandingViewProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5 space-y-4">
               <span className="text-xs font-bold uppercase tracking-widest text-[#ff4a4a]">
-                {isAnnualFocused
-                  ? 'Full-Season EPL Broadcast Coverage'
-                  : 'Anti-Freeze Matchday Engineering'}
+                {isAnnualFocused ? epl.archKicker12m : epl.archKickerSub}
               </span>
               <h2 className="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
-                {isAnnualFocused
-                  ? 'Why UK Fans Choose a 12-Month English Premier League IPTV Plan'
-                  : 'Built Specifically for Live Subscription EPL IPTV in the UK'}
+                {isAnnualFocused ? epl.archTitle12m : epl.archTitleSub}
               </h2>
               <p className="text-sm sm:text-base text-[#b0b0b0] leading-relaxed">
-                {isAnnualFocused
-                  ? 'Instead of paying separate monthly bills across Sky Sports, TNT Sports, and Prime Video, our IPTV subscription 12 months English Premier League package puts every UK televised match and Saturday 3pm fixture inside one organised EPG guide for just £60 a year.'
-                  : 'Finding a reliable subscription epl iptv service comes down to server capacity at 3:00pm Saturday and 4:30pm Sunday. Royal British IPTV UK runs dedicated UK and European edge nodes with primary and backup 4K/60fps channels so big derbies never freeze.'}
+                {isAnnualFocused ? epl.archDesc12m : epl.archDescSub}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                {[
-                  { icon: Zap, title: 'Instant 60fps Motion', text: 'Zero ball blur on fast Premier League counter-attacks.' },
-                  { icon: Wifi, title: 'UK ISP Friendly', text: 'Smooth on BT, Sky, Virgin Media, TalkTalk & Hyperoptic.' },
-                  { icon: Tv, title: '7-Day EPG & Catch-Up', text: 'Replay Match of the Day and late kick-offs anytime.' },
-                  { icon: ShieldCheck, title: '24/7 UK WhatsApp', text: `Live setup help on ${CONTACT_INFO.whatsappDisplay}.` },
-                ].map((feat) => {
-                  const Icon = feat.icon;
+                {epl.archFeatures.map((feat, idx) => {
+                  const Icon = ARCH_ICONS[idx % ARCH_ICONS.length];
                   return (
                     <div
                       key={feat.title}
@@ -364,7 +368,7 @@ export const EplSeoLandingView: React.FC<EplSeoLandingViewProps> = ({
             </div>
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {EPL_BROADCASTER_BOUQUETS.map((bouquet) => (
+              {epl.bouquets.map((bouquet) => (
                 <div
                   key={bouquet.name}
                   className="rounded-2xl bg-[#1a1a1a] border border-white/10 hover:border-[#d30707]/45 p-5 transition-colors"
@@ -383,36 +387,34 @@ export const EplSeoLandingView: React.FC<EplSeoLandingViewProps> = ({
 
           {/* Related Internal SEO Cross-Links */}
           <div className="rounded-2xl bg-[#1a1a1a] border border-[#d30707]/30 p-6 flex flex-col lg:flex-row items-center justify-between gap-4">
-            <div className="space-y-1 text-center lg:text-left">
+            <div className="space-y-1 text-center lg:text-start">
               <p className="text-xs font-bold uppercase tracking-wider text-[#ff5a5a]">
-                Explore More United Kingdom IPTV &amp; British IPTV Subscription Plans
+                {epl.crossKicker}
               </p>
-              <p className="text-sm text-[#d4d4d4]">
-                Compare our full EPL packages, browse all 2,484 live sports channels, or claim a free 6-hour trial before subscribing.
-              </p>
+              <p className="text-sm text-[#d4d4d4]">{epl.crossDesc}</p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
               {isAnnualFocused ? (
                 <a
-                  href={withBasePath('/subscription-epl-iptv')}
+                  href={langPath('/subscription-epl-iptv')}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigatePath('/subscription-epl-iptv');
                   }}
                   className="px-4 py-2.5 rounded-full bg-[#242424] hover:bg-[#d30707] border border-white/15 text-xs font-bold text-white transition-colors"
                 >
-                  Subscription EPL IPTV Plans
+                  {epl.crossBtnSub}
                 </a>
               ) : (
                 <a
-                  href={withBasePath('/iptv-subscription-12-months-english-premier-league')}
+                  href={langPath('/iptv-subscription-12-months-english-premier-league')}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigatePath('/iptv-subscription-12-months-english-premier-league');
                   }}
                   className="px-4 py-2.5 rounded-full bg-[#242424] hover:bg-[#d30707] border border-white/15 text-xs font-bold text-white transition-colors"
                 >
-                  12 Months English Premier League IPTV
+                  {epl.crossBtn12m}
                 </a>
               )}
               <button
@@ -420,7 +422,7 @@ export const EplSeoLandingView: React.FC<EplSeoLandingViewProps> = ({
                 onClick={() => onNavigate('channels')}
                 className="px-4 py-2.5 rounded-full bg-[#242424] hover:bg-white/10 border border-white/15 text-xs font-bold text-white transition-colors"
               >
-                Browse 30,235 Channels
+                {epl.crossBtnChannels}
               </button>
               <a
                 href={directWhatsAppUrl}
@@ -429,7 +431,7 @@ export const EplSeoLandingView: React.FC<EplSeoLandingViewProps> = ({
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-xs font-bold text-white"
               >
                 <WhatsAppIcon className="w-3.5 h-3.5" />
-                <span>WhatsApp Support</span>
+                <span>{epl.crossBtnWhatsapp}</span>
               </a>
             </div>
           </div>
@@ -441,12 +443,10 @@ export const EplSeoLandingView: React.FC<EplSeoLandingViewProps> = ({
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <span className="text-xs font-bold uppercase tracking-widest text-[#ff4a4a]">
-              Premier League IPTV FAQ
+              {epl.faqKicker}
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-2">
-              {isAnnualFocused
-                ? 'IPTV Subscription 12 Months English Premier League — Common Questions'
-                : 'Subscription EPL IPTV — Frequently Asked Questions'}
+              {isAnnualFocused ? epl.faqTitle12m : epl.faqTitleSub}
             </h2>
           </div>
 
@@ -464,7 +464,7 @@ export const EplSeoLandingView: React.FC<EplSeoLandingViewProps> = ({
                     type="button"
                     onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
                     aria-expanded={isOpen}
-                    className="w-full px-5 py-4 text-left flex items-center justify-between gap-4"
+                    className="w-full px-5 py-4 text-start flex items-center justify-between gap-4"
                   >
                     <span className="text-sm sm:text-base font-bold text-white">
                       {faq.question}

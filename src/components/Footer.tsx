@@ -4,7 +4,8 @@ import { CONTACT_INFO } from '../data/pricing';
 import { NavView } from './Navbar';
 import { buildWhatsAppLink } from '../utils/whatsapp';
 import { useLanguage } from '../i18n/LanguageContext';
-import { withBasePath } from '../utils/siteBase';
+import { LANGUAGES } from '../i18n/translations';
+import { withBasePath, withLangBasePath } from '../utils/siteBase';
 import {
   BankTransferIcon,
   BitcoinIcon,
@@ -34,7 +35,7 @@ export const Footer: React.FC<FooterProps> = ({
   onNavigatePath,
   onOpenTrialModal,
 }) => {
-  const { g, ec } = useLanguage();
+  const { language, setLanguage, g, ec, lp, langPath } = useLanguage();
 
   const footerWhatsAppUrl = buildWhatsAppLink({
     source: 'Website Footer — WhatsApp Support',
@@ -55,7 +56,7 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Brand Column */}
           <div className="lg:col-span-3 space-y-5">
             <a
-              href={withBasePath('/')}
+              href={langPath('/')}
               onClick={(e) => handleNav(e, 'home')}
               className="inline-flex items-center gap-3 focus:outline-none"
             >
@@ -95,7 +96,7 @@ export const Footer: React.FC<FooterProps> = ({
             <ul className="space-y-2.5 text-sm">
               <li>
                 <a
-                  href={withBasePath('/pricing')}
+                  href={langPath('/pricing')}
                   onClick={(e) => handleNav(e, 'pricing')}
                   className="hover:text-[#ff4a4a] transition-colors"
                 >
@@ -104,7 +105,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a
-                  href={withBasePath('/channel-list')}
+                  href={langPath('/channel-list')}
                   onClick={(e) => handleNav(e, 'channels')}
                   className="hover:text-[#ff4a4a] transition-colors"
                 >
@@ -113,7 +114,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a
-                  href={withBasePath('/movies')}
+                  href={langPath('/movies')}
                   onClick={(e) => {
                     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                     if (onNavigatePath) {
@@ -128,7 +129,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a
-                  href={withBasePath('/series')}
+                  href={langPath('/series')}
                   onClick={(e) => {
                     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                     if (onNavigatePath) {
@@ -143,7 +144,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a
-                  href={withBasePath('/reviews')}
+                  href={langPath('/reviews')}
                   onClick={(e) => handleNav(e, 'reviews')}
                   className="hover:text-[#ff4a4a] transition-colors"
                 >
@@ -152,7 +153,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a
-                  href={withBasePath('/devices')}
+                  href={langPath('/devices')}
                   onClick={(e) => handleNav(e, 'devices')}
                   className="hover:text-[#ff4a4a] transition-colors"
                 >
@@ -161,7 +162,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a
-                  href={withBasePath('/iptv-guide')}
+                  href={langPath('/iptv-guide')}
                   onClick={(e) => handleNav(e, 'guide')}
                   className="hover:text-[#ff4a4a] transition-colors"
                 >
@@ -179,7 +180,7 @@ export const Footer: React.FC<FooterProps> = ({
             <ul className="space-y-2.5 text-sm">
               <li>
                 <a
-                  href={withBasePath('/free-iptv-trial-uk')}
+                  href={langPath('/free-iptv-trial-uk')}
                   onClick={(e) => handleNav(e, 'free-trial')}
                   className="hover:text-[#ff4a4a] transition-colors"
                 >
@@ -188,25 +189,25 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a
-                  href={withBasePath('/iptv-subscription-12-months-english-premier-league')}
+                  href={langPath('/iptv-subscription-12-months-english-premier-league')}
                   onClick={(e) => handleNav(e, 'epl-12m')}
                   className="hover:text-[#ff4a4a] transition-colors"
                 >
-                  12 Months English Premier League IPTV
+                  {lp.epl.footerLink12m}
                 </a>
               </li>
               <li>
                 <a
-                  href={withBasePath('/subscription-epl-iptv')}
+                  href={langPath('/subscription-epl-iptv')}
                   onClick={(e) => handleNav(e, 'epl-sub')}
                   className="hover:text-[#ff4a4a] transition-colors"
                 >
-                  Subscription EPL IPTV UK
+                  {lp.epl.footerLinkSub}
                 </a>
               </li>
               <li>
                 <a
-                  href={withBasePath('/blog')}
+                  href={langPath('/blog')}
                   onClick={(e) => handleNav(e, 'blog')}
                   className="hover:text-[#ff4a4a] transition-colors"
                 >
@@ -215,7 +216,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a
-                  href={withBasePath('/faq')}
+                  href={langPath('/faq')}
                   onClick={(e) => handleNav(e, 'faq')}
                   className="hover:text-[#ff4a4a] transition-colors"
                 >
@@ -224,7 +225,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a
-                  href={withBasePath('/contact')}
+                  href={langPath('/contact')}
                   onClick={(e) => handleNav(e, 'contact')}
                   className="hover:text-[#ff4a4a] transition-colors"
                 >
@@ -307,6 +308,43 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
         </div>
 
+        {/* Crawlable Multilingual Directories Bar */}
+        <nav
+          aria-label={lp.seo.footerLanguagesLabel}
+          data-testid="footer-language-directories"
+          className="py-5 border-b border-white/10 flex flex-col md:flex-row items-center justify-between gap-3"
+        >
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#b8b8b8] shrink-0">
+            <Globe className="w-3.5 h-3.5 text-[#d30707]" />
+            <span>{lp.seo.footerLanguagesLabel}</span>
+          </div>
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-1.5">
+            {LANGUAGES.map((lang) => {
+              const isActive = language === lang.code;
+              return (
+                <a
+                  key={lang.code}
+                  href={withLangBasePath('/', lang.code)}
+                  hrefLang={lang.code === 'en' ? 'en-GB' : lang.code}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    e.preventDefault();
+                    setLanguage(lang.code);
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors ${
+                    isActive
+                      ? 'bg-[#d30707]/25 text-white border border-[#d30707]/50'
+                      : 'bg-[#1f1f1f] text-[#b0b0b0] hover:text-white border border-white/8 hover:border-white/20'
+                  }`}
+                >
+                  <span>{lang.flag}</span>
+                  <span>{lang.nativeLabel}</span>
+                </a>
+              );
+            })}
+          </div>
+        </nav>
+
         {/* Bottom Legal & Trust Strip */}
         <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#888888]">
           <p>
@@ -326,6 +364,18 @@ export const Footer: React.FC<FooterProps> = ({
               className="text-[#888888] hover:text-white transition-colors"
             >
               {g.footer.reviewsFeed}
+            </a>
+            <a
+              href={withBasePath('/sitemap.xml')}
+              className="text-[#888888] hover:text-white transition-colors"
+            >
+              Sitemap
+            </a>
+            <a
+              href={withBasePath('/llms.txt')}
+              className="text-[#888888] hover:text-white transition-colors"
+            >
+              LLMs.txt
             </a>
           </div>
         </div>

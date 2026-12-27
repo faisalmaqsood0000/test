@@ -109,3 +109,32 @@ test('EXTENDED_CONTENT_STRINGS translates devices, catalog, planFeatures, contac
   }
 });
 
+test('LOCALIZED_PAGES_AND_SEO translates EPL pages, Community Reviews, and SEO titles/descriptions across all 9 languages with zero emails', async () => {
+  const { LOCALIZED_PAGES_AND_SEO, getLocalizedPagesAndSeo } = await import('./localizedPagesAndSeo');
+  const en = LOCALIZED_PAGES_AND_SEO.en;
+
+  for (const lang of LANGUAGES) {
+    const lp = getLocalizedPagesAndSeo(lang.code);
+    assert.ok(lp.epl.homeCard1Title.trim().length > 0);
+    assert.ok(lp.epl.faqs12m.length >= 4, `Expected >=4 EPL 12m FAQs for ${lang.code}`);
+    assert.ok(lp.epl.faqsSub.length >= 4, `Expected >=4 EPL sub FAQs for ${lang.code}`);
+    assert.ok(lp.epl.bouquets.length === 6, `Expected 6 bouquets for ${lang.code}`);
+    assert.ok(lp.communityReviews.h1.trim().length > 0);
+    assert.ok(lp.seo.homeTitle.trim().length > 0);
+    assert.ok(lp.seo.pricingTitle.trim().length > 0);
+
+    if (lang.code !== 'en') {
+      assert.notEqual(lp.epl.ctaTrial, en.epl.ctaTrial, `${lang.code} epl.ctaTrial not translated`);
+      assert.notEqual(lp.communityReviews.h1, en.communityReviews.h1, `${lang.code} communityReviews.h1 not translated`);
+      assert.notEqual(lp.seo.homeTitle, en.seo.homeTitle, `${lang.code} seo.homeTitle not translated`);
+      assert.notEqual(lp.seo.pricingTitle, en.seo.pricingTitle, `${lang.code} seo.pricingTitle not translated`);
+    }
+
+    assert.equal(
+      /mailto:|info@royalbritishiptv|telegram/i.test(JSON.stringify(lp)),
+      false,
+      `Email or Telegram leaked in LOCALIZED_PAGES_AND_SEO[${lang.code}]`
+    );
+  }
+});
+

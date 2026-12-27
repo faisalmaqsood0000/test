@@ -1,0 +1,234 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Global Hardened Primitives
+    // -------------------------------------------------------------------------
+    function isValidId(id) {
+      return id is string && id.size() >= 2 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'faisalmaqsood0000@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'admin'
+      );
+    }
+
+    // -------------------------------------------------------------------------
+    // Entity Validation Blueprints
+    // -------------------------------------------------------------------------
+    function isValidReview(data, reviewId) {
+      return data.keys().hasAll([
+          'id',
+          'customerName',
+          'city',
+          'rating',
+          'comment',
+          'deviceUsed',
+          'tvPhotoUrl',
+          'hasDbImage',
+          'status',
+          'createdAt',
+          'displayDate',
+          'reviewedAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id',
+          'customerName',
+          'city',
+          'rating',
+          'comment',
+          'deviceUsed',
+          'tvPhotoUrl',
+          'hasDbImage',
+          'status',
+          'createdAt',
+          'displayDate',
+          'reviewedAt',
+          'updatedAt'
+        ]) &&
+        data.id is string && data.id == reviewId && isValidId(data.id) &&
+        data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 80 &&
+        data.city is string && data.city.size() >= 2 && data.city.size() <= 80 &&
+        data.rating is int && data.rating >= 1 && data.rating <= 5 &&
+        data.comment is string && data.comment.size() >= 10 && data.comment.size() <= 900 &&
+        data.deviceUsed is string && data.deviceUsed.size() <= 80 &&
+        data.tvPhotoUrl is string && data.tvPhotoUrl.size() >= 1 && data.tvPhotoUrl.size() <= 512 &&
+        data.hasDbImage is bool &&
+        data.status in ['pending', 'approved', 'rejected'] &&
+        data.createdAt is timestamp &&
+        data.displayDate is string && data.displayDate.size() >= 4 && data.displayDate.size() <= 64 &&
+        data.reviewedAt is string && data.reviewedAt.size() <= 64 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidReviewImage(data, reviewId) {
+      return data.keys().hasAll(['reviewId', 'dataUrl', 'mimeType', 'updatedAt']) &&
+        data.keys().hasOnly(['reviewId', 'dataUrl', 'mimeType', 'updatedAt']) &&
+        data.reviewId is string && data.reviewId == reviewId && isValidId(data.reviewId) &&
+        data.dataUrl is string && data.dataUrl.size() >= 32 && data.dataUrl.size() <= 560000 &&
+        data.mimeType in ['image/jpeg', 'image/png', 'image/webp'] &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAdminUser(data, uid) {
+      return data.keys().hasAll(['uid', 'email', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'role', 'createdAt']) &&
+        data.uid is string && data.uid == uid && data.uid.size() >= 1 && data.uid.size() <= 128 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 256 &&
+        data.role == 'admin' &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidSiteMeta(data) {
+      return data.keys().hasAll(['seededReviews', 'version', 'updatedAt']) &&
+        data.keys().hasOnly(['seededReviews', 'version', 'updatedAt']) &&
+        data.seededReviews is bool &&
+        data.version is int && data.version >= 1 && data.version <= 1000 &&
+        data.updatedAt is timestamp;
+    }
+
+    // -------------------------------------------------------------------------
+    // /reviews/{reviewId}
+    // -------------------------------------------------------------------------
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId) && (existing().status == 'approved' || isAdmin());
+      allow list: if existing().status == 'approved' || isAdmin();
+
+      // Public visitors may submit a pending review; admins may seed/create directly.
+      allow create: if isValidId(reviewId) &&
+        isValidReview(incoming(), reviewId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (incoming().status == 'pending' && incoming().reviewedAt == '')
+        );
+
+      // Only verified admins can edit content, replace image pointer, or moderate status.
+      allow update: if isValidId(reviewId) &&
+        isValidReview(incoming(), reviewId) &&
+        isAdmin() &&
+        incoming().id == existing().id &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'customerName',
+          'city',
+          'rating',
+          'comment',
+          'deviceUsed',
+          'tvPhotoUrl',
+          'hasDbImage',
+          'status',
+          'reviewedAt',
+          'updatedAt'
+        ]);
+
+      // Reviews are NEVER auto-deleted; only verified admins can manually delete.
+      allow delete: if isValidId(reviewId) && isAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // /reviewImages/{reviewId}
+    // -------------------------------------------------------------------------
+    match /reviewImages/{reviewId} {
+      allow get: if isValidId(reviewId) && (
+        isAdmin() || (
+          exists(/databases/$(database)/documents/reviews/$(reviewId)) &&
+          get(/databases/$(database)/documents/reviews/$(reviewId)).data.status == 'approved'
+        )
+      );
+      allow list: if false;
+
+      // Atomic creation paired with parent /reviews/{reviewId}
+      allow create: if isValidId(reviewId) &&
+        isValidReviewImage(incoming(), reviewId) &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            existsAfter(/databases/$(database)/documents/reviews/$(reviewId)) &&
+            getAfter(/databases/$(database)/documents/reviews/$(reviewId)).data.status == 'pending' &&
+            getAfter(/databases/$(database)/documents/reviews/$(reviewId)).data.hasDbImage == true
+          )
+        );
+
+      // Only verified admins can replace a stored review photo.
+      allow update: if isValidId(reviewId) &&
+        isValidReviewImage(incoming(), reviewId) &&
+        isAdmin() &&
+        incoming().reviewId == existing().reviewId &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'dataUrl',
+          'mimeType',
+          'updatedAt'
+        ]);
+
+      allow delete: if isValidId(reviewId) && isAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // /admins/{uid}
+    // -------------------------------------------------------------------------
+    match /admins/{uid} {
+      allow get: if isVerifiedUser() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(uid) &&
+        isValidAdminUser(incoming(), uid) &&
+        isAdmin() &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(uid) && isBootstrappedAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // /siteMeta/{docId}
+    // -------------------------------------------------------------------------
+    match /siteMeta/{docId} {
+      allow get: if isValidId(docId) && docId == 'reviewsSeed';
+      allow list: if false;
+      allow create: if isValidId(docId) &&
+        isValidSiteMeta(incoming()) &&
+        isAdmin() &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(docId) &&
+        isValidSiteMeta(incoming()) &&
+        isAdmin() &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'seededReviews',
+          'version',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+  }
+}

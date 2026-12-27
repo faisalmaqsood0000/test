@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+:root {
+  --bg-dark: #242424;
+  --bg-section: #1a1a1a;
+  --bg-card: #1e1e1e;
+  --red-dark: #7b0404;
+  --red-bright: #d30707;
+  --red-hover: #ff1b1b;
+  --red-gradient: linear-gradient(135deg, #7b0404, #d30707);
+  --red-pill-gradient: linear-gradient(135deg, #b50000 0%, #e50909 55%, #ff2020 100%);
+  --text-white: #ffffff;
+  --text-gray: #b0b0b0;
+  --text-muted: #777777;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-crimson: rgba(211, 7, 7, 0.25);
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #242424;
+    color: #ffffff;
+    overscroll-behavior-y: contain;
+  }
+
+  a[href],
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type='button']:not(:disabled),
+  input[type='submit']:not(:disabled),
+  input[type='reset']:not(:disabled),
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled),
+  input[type='file']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled='true'],
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+
+  select {
+    color-scheme: dark;
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: #181818;
+    color: #ffffff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ff4a4a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem 1rem;
+    padding-right: 2.25rem;
+  }
+
+  select option {
+    background-color: #161616;
+    color: #ffffff;
+  }
+}
+
+.rb-crimson-gradient {
+  background: linear-gradient(135deg, #7b0404, #d30707);
+}
+
+.rb-pill-cta {
+  background: linear-gradient(135deg, #b50000 0%, #e50909 55%, #ff2020 100%);
+  box-shadow: 0 8px 24px rgba(211, 7, 7, 0.35);
+}
+
+.rb-pill-cta:hover {
+  background: linear-gradient(135deg, #c90404 0%, #f01010 55%, #ff3333 100%);
+  box-shadow: 0 10px 28px rgba(211, 7, 7, 0.48);
+}
+
+/* Custom dark crimson scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a2323;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7b0404;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 48s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 48s linear infinite;
+}
+
+.marquee-group:hover .animate-marquee-left,
+.marquee-group:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@keyframes reviews-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.reviews-marquee-track {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  will-change: transform;
+  animation: reviews-marquee var(--reviews-marquee-duration, 38s) linear infinite;
+}
+
+.reviews-marquee-viewport:hover .reviews-marquee-track,
+.reviews-marquee-viewport:focus-within .reviews-marquee-track,
+.reviews-marquee-track[data-paused='true'] {
+  animation-play-state: paused;
+}
+
+@keyframes festive-snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 18px), 52vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 110vh, 0);
+  }
+}
+
+.festive-snow-container {
+  contain: strict;
+}
+
+.festive-snowflake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.92);
+  animation: festive-snowfall var(--snow-duration, 12s) linear var(--snow-delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .reviews-marquee-track,
+  .festive-snowflake,
+  .animate-fadeIn {
+    animation: none;
+  }
+
+  .festive-snow-container {
+    display: none;
+  }
+
+  .reviews-marquee-viewport {
+    overflow-x: auto;
+  }
+}

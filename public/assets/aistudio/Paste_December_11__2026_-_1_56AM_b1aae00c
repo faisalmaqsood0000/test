@@ -1,0 +1,4555 @@
+<!DOCTYPE html><html lang="en-GB"><head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>United Kingdom IPTV | British IPTV UK Subscription Plans</title>
+  <meta content="Compare United Kingdom IPTV, IPTV UK subscription plans, and British IPTV options for UK IPTV viewers. Check 4K streaming, EPG, device limits &amp; support." name="description">
+  <link href="https://royalbritishiptv.com/iptv-uk/" rel="canonical">
+  <link href="./favicon.webp" rel="icon" type="image/webp">
+  <meta content="website" property="og:type">
+  <meta content="https://royalbritishiptv.com/iptv-uk/" property="og:url">
+  <meta content="United Kingdom IPTV &amp; British IPTV UK Subscription | Royal British IPTV" property="og:title">
+  <meta content="Compare United Kingdom IPTV and IPTV UK subscription plans from Royal British IPTV, including Full HD and 4K quality, EPG navigation, device limits, and UK support." property="og:description">
+  <meta content="https://royalbritishiptv.com/iptv-uk/royal-tv-uk-iptv-logo.webp" property="og:image">
+  <meta content="Royal British IPTV UK" property="og:site_name">
+  <meta content="en_GB" property="og:locale">
+  <meta content="summary_large_image" name="twitter:card">
+  <meta content="United Kingdom IPTV &amp; British IPTV UK Subscription | Royal British IPTV" name="twitter:title">
+  <meta content="Compare United Kingdom IPTV and IPTV UK subscription plans from Royal British IPTV, including Full HD and 4K quality, EPG navigation, device limits, and UK support." name="twitter:description">
+  <meta content="https://royalbritishiptv.com/royal-tv-uk-iptv-logo.webp" name="twitter:image">
+  <meta content="index, follow" name="robots">
+  <meta content="Royal British IPTV UK" name="author">
+  <link as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload">
+  <noscript>
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    </noscript>
+  <link as="style" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload">
+  <noscript>
+        <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+    </noscript>
+  <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-BND0102TP4"></script>
+  <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-BND0102TP4');
+    </script>
+  <style>
+        /* ===== CSS Variables ===== */
+        :root {
+            --bg-dark: #242424;
+            --bg-section: #1a1a1a;
+            --red-gradient: linear-gradient(135deg, #7b0404, #d30707);
+            --red-dark: #7b0404;
+            --red-bright: #d30707;
+            --border-red: rgba(211, 7, 7, 0.2);
+            --border-red-light: rgba(211, 7, 7, 0.08);
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.5);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* ===== Reset & Base ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--red-bright);
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== Scroll Animations ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== Buttons ===== */
+        .btn-primary {
+            display: inline-block;
+            background: var(--red-gradient);
+            color: #fff;
+            font-weight: 700;
+            padding: 16px 44px;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 32px rgba(211, 7, 7, 0.3);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(211, 7, 7, 0.4);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background: transparent;
+            color: #fff;
+            font-weight: 600;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-size: 1rem;
+            border: 1px solid var(--border-red);
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background: var(--red-gradient);
+            border-color: var(--red-bright);
+            box-shadow: 0 8px 32px rgba(211, 7, 7, 0.2);
+            transform: translateY(-2px);
+            color: #fff;
+        }
+
+        .btn-outline-white {
+            display: inline-block;
+            background: transparent;
+            color: #fff;
+            font-weight: 600;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-size: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-outline-white:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #fff;
+            transform: translateY(-2px);
+            color: #fff;
+        }
+
+        .btn-small {
+            padding: 10px 28px;
+            font-size: 0.9rem;
+        }
+
+        /* =========================================================
+   ROYAL IPTV - COMPLETE RESPONSIVE HEADER
+   PREFIX: rb-
+   ========================================================= */
+
+
+        /* =========================================================
+   ROOT VARIABLES
+   ========================================================= */
+
+        :root {
+            --rb-red: #d30707;
+            --rb-red-bright: #ff1b1b;
+            --rb-red-dark: #a80000;
+
+            --rb-bg: #111111;
+            --rb-bg-soft: #191919;
+            --rb-panel: #202020;
+
+            --rb-text: #ffffff;
+            --rb-text-soft: #c8c8c8;
+            --rb-text-muted: #777777;
+
+            --rb-border: rgba(255, 255, 255, 0.08);
+            --rb-border-red: rgba(211, 7, 7, 0.25);
+
+            --rb-gradient: linear-gradient(135deg,
+                    #b50000 0%,
+                    #e50909 55%,
+                    #ff2020 100%);
+
+            --rb-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+
+            --rb-speed: 0.35s;
+        }
+
+
+        /* =========================================================
+   HEADER
+   ========================================================= */
+
+        .rb-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+
+            padding: 12px 20px;
+
+            z-index: 1000;
+
+            pointer-events: none;
+
+            box-sizing: border-box;
+        }
+
+
+        /* =========================================================
+   HEADER INNER
+   ========================================================= */
+
+        .rb-header-inner {
+            width: 100%;
+            max-width: 1100px;
+
+            min-height: 48px;
+
+            margin: 0 auto;
+
+            padding: 6px 18px 6px 22px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 20px;
+
+            box-sizing: border-box;
+
+            background: rgba(35, 35, 35, 0.78);
+
+            border: 1px solid rgba(255, 255, 255, 0.07);
+
+            border-radius: 60px;
+
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+
+            box-shadow: var(--rb-shadow);
+
+            pointer-events: auto;
+        }
+
+
+        /* =========================================================
+   LOGO
+   ========================================================= */
+
+        .rb-logo {
+            display: flex;
+            align-items: center;
+
+            flex-shrink: 0;
+
+            text-decoration: none;
+        }
+
+        .rb-logo img {
+            display: block;
+
+            width: auto;
+            height: 34px;
+
+            max-width: 220px;
+        }
+
+
+        /* =========================================================
+   DESKTOP NAVIGATION
+   ========================================================= */
+
+        .rb-desktop-nav {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+
+            gap: 18px;
+
+            margin-left: auto;
+        }
+
+        .rb-desktop-nav>a {
+            position: relative;
+
+            color: var(--rb-text-soft);
+
+            text-decoration: none;
+
+            font-family: inherit;
+
+            font-size: 14px;
+            font-weight: 500;
+
+            line-height: 1;
+
+            white-space: nowrap;
+
+            transition:
+                color var(--rb-speed) ease,
+                transform var(--rb-speed) ease;
+        }
+
+        .rb-desktop-nav>a:not(.rb-nav-button)::after {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            bottom: -7px;
+
+            width: 0;
+            height: 2px;
+
+            background: var(--rb-red-bright);
+
+            border-radius: 10px;
+
+            transition: width var(--rb-speed) ease;
+        }
+
+        .rb-desktop-nav>a:not(.rb-nav-button):hover {
+            color: #ffffff;
+        }
+
+        .rb-desktop-nav>a:not(.rb-nav-button):hover::after {
+            width: 100%;
+        }
+
+
+        /* =========================================================
+   DESKTOP SUBSCRIBE BUTTON
+   ========================================================= */
+
+        .rb-nav-button {
+            display: inline-flex !important;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 10px 19px;
+
+            color: #ffffff !important;
+
+            background: var(--rb-gradient);
+
+            border-radius: 50px;
+
+            font-size: 13px !important;
+            font-weight: 700 !important;
+
+            box-shadow:
+                0 5px 18px rgba(211, 7, 7, 0.25);
+
+            transition:
+                transform var(--rb-speed) ease,
+                box-shadow var(--rb-speed) ease;
+        }
+
+        .rb-nav-button:hover {
+            color: #ffffff !important;
+
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 8px 25px rgba(211, 7, 7, 0.4);
+        }
+
+
+        /* =========================================================
+   MOBILE MENU BUTTON
+   ========================================================= */
+
+        .rb-menu-button {
+            display: none;
+
+            position: relative;
+
+            width: 42px;
+            height: 42px;
+
+            padding: 0;
+
+            margin: 0;
+
+            flex-shrink: 0;
+
+            align-items: center;
+            justify-content: center;
+
+            flex-direction: column;
+
+            gap: 5px;
+
+            background: transparent;
+
+            border: 0;
+
+            border-radius: 10px;
+
+            cursor: pointer;
+
+            -webkit-tap-highlight-color: transparent;
+
+            z-index: 2001;
+        }
+
+        .rb-menu-button span {
+            display: block;
+
+            width: 24px;
+            height: 2px;
+
+            background: #ffffff;
+
+            border-radius: 10px;
+
+            transform-origin: center;
+
+            transition:
+                transform 0.35s ease,
+                opacity 0.25s ease,
+                width 0.35s ease;
+        }
+
+
+        /* =========================================================
+   BURGER -> X
+   ========================================================= */
+
+        .rb-menu-button.is-active span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .rb-menu-button.is-active span:nth-child(2) {
+            opacity: 0;
+
+            transform: scaleX(0);
+        }
+
+        .rb-menu-button.is-active span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+
+        /* =========================================================
+   OVERLAY
+   ========================================================= */
+
+        .rb-menu-overlay {
+            position: fixed;
+
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            background: rgba(0, 0, 0, 0.68);
+
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            pointer-events: none;
+
+            z-index: 1998;
+
+            transition:
+                opacity 0.35s ease,
+                visibility 0.35s ease;
+        }
+
+        .rb-menu-overlay.is-active {
+            opacity: 1;
+
+            visibility: visible;
+
+            pointer-events: auto;
+        }
+
+
+        /* =========================================================
+   MOBILE SIDE MENU
+   ========================================================= */
+
+        .rb-mobile-menu {
+            position: fixed;
+
+            top: 0;
+            right: 0;
+
+            width: 330px;
+            max-width: 88vw;
+
+            height: 100dvh;
+            min-height: 100vh;
+
+            display: flex;
+            flex-direction: column;
+
+            box-sizing: border-box;
+
+            background:
+                linear-gradient(180deg,
+                    #171717 0%,
+                    #111111 100%);
+
+            border-left: 1px solid var(--rb-border-red);
+
+            box-shadow:
+                -15px 0 45px rgba(0, 0, 0, 0.55);
+
+            z-index: 2000;
+
+            transform: translateX(105%);
+
+            visibility: hidden;
+
+            pointer-events: none;
+
+            transition:
+                transform 0.4s cubic-bezier(0.22,
+                    1,
+                    0.36,
+                    1),
+                visibility 0.4s ease;
+        }
+
+        .rb-mobile-menu.is-active {
+            transform: translateX(0);
+
+            visibility: visible;
+
+            pointer-events: auto;
+        }
+
+
+        /* =========================================================
+   MOBILE HEADER
+   ========================================================= */
+
+        .rb-mobile-header {
+            min-height: 72px;
+
+            padding: 14px 18px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 15px;
+
+            box-sizing: border-box;
+
+            border-bottom: 1px solid var(--rb-border);
+
+            flex-shrink: 0;
+        }
+
+        .rb-mobile-logo {
+            display: flex;
+            align-items: center;
+
+            text-decoration: none;
+        }
+
+        .rb-mobile-logo img {
+            display: block;
+
+            width: auto;
+            height: 30px;
+
+            max-width: 190px;
+        }
+
+
+        /* =========================================================
+   CLOSE BUTTON
+   ========================================================= */
+
+        .rb-close-button {
+            position: relative;
+
+            width: 38px;
+            height: 38px;
+
+            padding: 0;
+
+            flex-shrink: 0;
+
+            border: 1px solid var(--rb-border);
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.04);
+
+            cursor: pointer;
+
+            transition:
+                background var(--rb-speed) ease,
+                border-color var(--rb-speed) ease,
+                transform var(--rb-speed) ease;
+
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .rb-close-button span {
+            position: absolute;
+
+            left: 50%;
+            top: 50%;
+
+            width: 17px;
+            height: 2px;
+
+            background: #ffffff;
+
+            border-radius: 10px;
+
+            transform-origin: center;
+        }
+
+        .rb-close-button span:nth-child(1) {
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
+
+        .rb-close-button span:nth-child(2) {
+            transform: translate(-50%, -50%) rotate(-45deg);
+        }
+
+        .rb-close-button:hover {
+            background: rgba(211, 7, 7, 0.15);
+
+            border-color: var(--rb-red-bright);
+
+            transform: rotate(90deg);
+        }
+
+
+        /* =========================================================
+   MOBILE CONTENT
+   ========================================================= */
+
+        .rb-mobile-content {
+            flex: 1;
+
+            overflow-y: auto;
+            overflow-x: hidden;
+
+            padding: 18px;
+
+            box-sizing: border-box;
+
+            scrollbar-width: thin;
+
+            scrollbar-color:
+                var(--rb-red) transparent;
+        }
+
+        .rb-mobile-content::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .rb-mobile-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .rb-mobile-content::-webkit-scrollbar-thumb {
+            background: var(--rb-red);
+
+            border-radius: 10px;
+        }
+
+
+        /* =========================================================
+   MOBILE NAV
+   ========================================================= */
+
+        .rb-mobile-nav {
+            display: flex;
+            flex-direction: column;
+
+            gap: 3px;
+        }
+
+        .rb-mobile-link {
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            width: 100%;
+
+            min-height: 48px;
+
+            padding: 11px 13px;
+
+            box-sizing: border-box;
+
+            color: var(--rb-text-soft);
+
+            text-decoration: none;
+
+            font-family: inherit;
+
+            font-size: 15px;
+            font-weight: 500;
+
+            border-radius: 11px;
+
+            transition:
+                color var(--rb-speed) ease,
+                background var(--rb-speed) ease,
+                transform var(--rb-speed) ease;
+        }
+
+        .rb-mobile-link:hover {
+            color: #ffffff;
+
+            background: rgba(211, 7, 7, 0.09);
+
+            transform: translateX(4px);
+        }
+
+        .rb-link-icon {
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            width: 25px;
+            min-width: 25px;
+            height: 25px;
+
+            color: var(--rb-red-bright);
+
+            font-size: 15px;
+            font-weight: 700;
+
+            text-align: center;
+        }
+
+
+        /* =========================================================
+   MOBILE CTA
+   ========================================================= */
+
+        .rb-mobile-cta {
+            margin-top: 20px;
+
+            padding-top: 18px;
+
+            border-top: 1px solid var(--rb-border);
+        }
+
+        .rb-mobile-subscribe {
+            justify-content: center;
+
+            color: #ffffff !important;
+
+            background: var(--rb-gradient);
+
+            font-weight: 700;
+
+            border-radius: 10px;
+
+            box-shadow:
+                0 7px 22px rgba(211, 7, 7, 0.25);
+        }
+
+        .rb-mobile-subscribe:hover {
+            color: #ffffff !important;
+
+            background: var(--rb-gradient);
+
+            transform: translateY(-1px);
+        }
+
+
+        /* =========================================================
+   CONTACT
+   ========================================================= */
+
+        .rb-mobile-contact {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 5px;
+
+            margin-top: 20px;
+
+            padding-top: 17px;
+
+            border-top: 1px solid var(--rb-border);
+        }
+
+        .rb-mobile-contact a {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            min-height: 34px;
+
+            color: var(--rb-text-muted);
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            transition:
+                color var(--rb-speed) ease;
+        }
+
+        .rb-mobile-contact a:hover {
+            color: #ffffff;
+        }
+
+        .rb-contact-icon {
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            width: 20px;
+            min-width: 20px;
+
+            color: var(--rb-red-bright);
+
+            font-size: 14px;
+        }
+
+
+        /* =========================================================
+   MOBILE FOOTER
+   ========================================================= */
+
+        .rb-mobile-footer {
+            padding: 13px 18px;
+
+            box-sizing: border-box;
+
+            color: #555555;
+
+            font-size: 10px;
+
+            text-align: center;
+
+            border-top: 1px solid var(--rb-border);
+
+            flex-shrink: 0;
+        }
+
+
+        /* =========================================================
+   BODY LOCK
+   ========================================================= */
+
+        html.rb-menu-open,
+        body.rb-menu-open {
+            overflow: hidden !important;
+        }
+
+
+        /* =========================================================
+   TABLET
+   ========================================================= */
+
+        @media (max-width: 950px) {
+
+            .rb-desktop-nav {
+                gap: 12px;
+            }
+
+            .rb-desktop-nav>a {
+                font-size: 13px;
+            }
+
+            .rb-nav-button {
+                padding: 9px 15px;
+            }
+        }
+
+
+        /* =========================================================
+   MOBILE
+   ========================================================= */
+
+        @media (max-width: 768px) {
+
+            .rb-header {
+                padding: 10px 12px;
+            }
+
+            .rb-header-inner {
+                min-height: 44px;
+
+                padding: 5px 10px 5px 15px;
+
+                border-radius: 30px;
+
+                gap: 10px;
+            }
+
+            .rb-logo img {
+                height: 28px;
+
+                max-width: 180px;
+            }
+
+            .rb-desktop-nav {
+                display: none;
+            }
+
+            .rb-menu-button {
+                display: flex;
+            }
+        }
+
+
+        /* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+        @media (max-width: 480px) {
+
+            .rb-header {
+                padding: 8px;
+            }
+
+            .rb-header-inner {
+                min-height: 42px;
+
+                padding: 4px 8px 4px 12px;
+
+                border-radius: 24px;
+            }
+
+            .rb-logo img {
+                height: 24px;
+
+                max-width: 155px;
+            }
+
+            .rb-menu-button {
+                width: 38px;
+                height: 38px;
+            }
+
+            .rb-menu-button span {
+                width: 22px;
+            }
+
+            .rb-mobile-menu {
+                width: 290px;
+                max-width: 88vw;
+            }
+
+            .rb-mobile-header {
+                min-height: 66px;
+
+                padding: 12px 15px;
+            }
+
+            .rb-mobile-logo img {
+                height: 26px;
+
+                max-width: 165px;
+            }
+
+            .rb-mobile-content {
+                padding: 15px;
+            }
+
+            .rb-mobile-link {
+                min-height: 45px;
+
+                padding: 10px 11px;
+
+                font-size: 14px;
+            }
+
+            .rb-mobile-footer {
+                padding: 11px 15px;
+            }
+        }
+
+
+        /* =========================================================
+   REDUCE MOTION ACCESSIBILITY
+   ========================================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .rb-mobile-menu,
+            .rb-menu-overlay,
+            .rb-menu-button span,
+            .rb-close-button,
+            .rb-mobile-link,
+            .rb-desktop-nav>a {
+                transition: none !important;
+            }
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            padding: 140px 0 0;
+            text-align: center;
+            position: relative;
+            background: url('./uk-iptv-hero-image.webp') center/cover no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(36, 36, 36, 0.7);
+            pointer-events: none;
+        }
+
+        .hero>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding-bottom: 40px;
+        }
+
+        .hero .logo-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 50px;
+            padding: 6px 24px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .hero .logo-badge img {
+            height: 20px;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.05;
+            margin-bottom: 16px;
+            letter-spacing: -1.5px;
+        }
+
+        .hero h1 .highlight {
+            background: var(--red-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 620px;
+            margin: 0 auto 32px;
+        }
+
+        .hero .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* ===== Hero Device Carousel ===== */
+        .hero-carousel-wrapper {
+            width: 100%;
+            overflow: hidden;
+            padding: 10px 0;
+            position: relative;
+            z-index: 2;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .hero-carousel-wrapper .marquee-row {
+            width: 100%;
+            overflow: hidden;
+            padding: 12px 0;
+        }
+
+        .hero-carousel-wrapper .marquee {
+            display: flex;
+            white-space: nowrap;
+        }
+
+        .hero-carousel-wrapper .marquee img {
+            height: 44px;
+            margin-right: 160px;
+            transition: 0.2s;
+            opacity: 0.6;
+        }
+
+        .hero-carousel-wrapper .marquee img:hover {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .left {
+            animation: scroll-left 20s linear infinite;
+        }
+
+        .right {
+            animation: scroll-right 20s linear infinite;
+        }
+
+        @keyframes scroll-left {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        @keyframes scroll-right {
+            0% {
+                transform: translateX(-50%);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        /* ===== Fade Overlay Between Hero and Next Section ===== */
+        .hero-fade-overlay {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent 0%, var(--bg-dark) 100%);
+            margin-top: -2px;
+        }
+
+        /* ===== Section Titles ===== */
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-title .highlight {
+            background: var(--red-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            max-width: 640px;
+            margin: 0 auto 50px;
+            font-size: 1.1rem;
+        }
+
+        /* ===== Red Section Dividers (only 2) ===== */
+        .section-divider {
+            padding: 80px 0;
+            background: var(--red-gradient);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-divider::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .section-divider .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-divider h2 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .section-divider p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 640px;
+            margin: 0 auto 28px;
+        }
+
+        .section-divider .btn-primary {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-divider .btn-primary:hover {
+            background: #fff;
+            color: var(--bg-dark);
+            border-color: #fff;
+        }
+
+        /* ===== Features Grid ===== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+            margin: 50px 0 30px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-red-light);
+            border-radius: 20px;
+            padding: 36px 24px 30px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow-card);
+        }
+
+        .feature-card:hover {
+            border-color: var(--border-red);
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+        }
+
+        .feature-card .icon {
+            font-size: 3rem;
+            color: var(--red-bright);
+            margin-bottom: 16px;
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .icon {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .feature-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+
+        /* ===== Detail Features ===== */
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin: 40px 0 30px;
+        }
+
+        .detail-card {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 18px;
+            padding: 36px 28px;
+            border: 1px solid var(--border-red-light);
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .detail-card:hover {
+            border-color: var(--border-red);
+            transform: translateY(-6px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+        }
+
+        .detail-card .icon {
+            font-size: 2.4rem;
+            color: var(--red-bright);
+            margin-bottom: 14px;
+        }
+
+        .detail-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .detail-card p {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+        }
+
+        /* ===== Sports Section ===== */
+        .sports-section {
+            padding: 50px 24;
+        }
+
+        .sports-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 18px;
+            margin: 30px 0 10px;
+        }
+
+        .sports-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-red-light);
+            border-radius: 14px;
+            padding: 24px 12px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .sports-item:hover {
+            border-color: var(--border-red);
+            transform: translateY(-6px);
+            background: rgba(211, 7, 7, 0.04);
+        }
+
+        .sports-item i {
+            font-size: 2.6rem;
+            color: var(--red-bright);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .sports-item span {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+
+        /* ===== Sports Marquee (Logos Only) ===== */
+        .sports-marquee-wrapper {
+            width: 100%;
+            overflow: hidden;
+            padding: 10px 0;
+            margin: 20px 0 10px;
+        }
+
+        .sports-marquee-row {
+            width: 100%;
+            overflow: hidden;
+            padding: 8px 0;
+        }
+
+        .sports-marquee {
+            display: flex;
+            white-space: nowrap;
+            align-items: center;
+        }
+
+        .sports-marquee img {
+            height: 55px;
+            width: auto;
+            margin-right: 120px;
+            transition: 0.3s ease;
+            opacity: 0.5;
+            filter: grayscale(30%);
+        }
+
+        .sports-marquee img:hover {
+            opacity: 1;
+            transform: scale(1.1);
+            filter: grayscale(0%);
+        }
+
+        .sports-marquee.left {
+            animation: scroll-left 30s linear infinite;
+        }
+
+        .sports-marquee.right {
+            animation: scroll-right 30s linear infinite;
+        }
+
+        @keyframes scroll-left {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        @keyframes scroll-right {
+            0% {
+                transform: translateX(-50%);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 992px) {
+            .sports-marquee img {
+                height: 45px;
+                margin-right: 80px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .sports-marquee img {
+                height: 35px;
+                margin-right: 60px;
+            }
+        }
+
+        @media (max-width: 460px) {
+            .sports-marquee img {
+                height: 28px;
+                margin-right: 40px;
+            }
+        }
+
+
+
+        /* ===== Channels Section ===== */
+        .channels-section {
+            padding: 50px 0;
+        }
+
+        /* ===== Movies Section ===== */
+        .movies-section {
+            padding: 50px 0;
+        }
+
+        /* ===== Carousel Wrapper ===== */
+        .carousel-wrapper {
+            position: relative;
+            padding: 0 40px;
+        }
+
+        .swiper-slide {
+            text-align: center;
+        }
+
+        .swiper-slide img {
+            width: 100%;
+            border-radius: 14px;
+            object-fit: cover;
+            border: 1px solid var(--border-red-light);
+            transition: var(--transition);
+        }
+
+        .swiper-slide:hover img {
+            border-color: var(--border-red);
+            transform: scale(1.03);
+        }
+
+        .swiper-slide .slide-label {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .swiper-button-next,
+        .swiper-button-prev {
+            color: var(--red-bright) !important;
+            background: rgba(36, 36, 36, 0.8);
+            border-radius: 50%;
+            width: 46px;
+            height: 46px;
+            border: 1px solid var(--border-red-light);
+        }
+
+        .swiper-button-next::after,
+        .swiper-button-prev::after {
+            font-size: 1.2rem !important;
+            font-weight: 700;
+        }
+
+        .swiper-button-next:hover,
+        .swiper-button-prev:hover {
+            background: rgba(211, 7, 7, 0.15);
+            border-color: var(--red-bright);
+        }
+
+        /* ===== Pricing ===== */
+        .pricing-section {
+            padding: 40px 24 50px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 30px 0 20px;
+        }
+
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 24px;
+            border: 1px solid var(--border-red-light);
+            padding: 40px 30px 36px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow-card);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--border-red);
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+        }
+
+        .pricing-card.popular {
+            border-color: var(--red-bright);
+            background: rgba(211, 7, 7, 0.04);
+            box-shadow: 0 8px 40px rgba(211, 7, 7, 0.08);
+        }
+
+        .pricing-card.popular .badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--red-gradient);
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 16px rgba(211, 7, 7, 0.3);
+        }
+
+        .pricing-card .plan-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+
+        .pricing-card .plan-sub {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .pricing-card .price {
+            font-size: 3.4rem;
+            font-weight: 800;
+            margin: 8px 0 2px;
+            background: var(--red-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .pricing-card .price small {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            -webkit-text-fill-color: var(--text-secondary);
+        }
+
+        .pricing-card .price-sub {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 18px;
+        }
+
+        .pricing-card .price-original {
+            color: #666;
+            font-size: 0.9rem;
+            text-decoration: line-through;
+            margin-bottom: 4px;
+        }
+
+        .pricing-card .connection-info {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            text-align: left;
+            margin: 20px 0 28px;
+            padding: 0;
+        }
+
+        .pricing-card ul li {
+            padding: 7px 0;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .pricing-card ul li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-card ul li i {
+            color: var(--red-bright);
+            width: 18px;
+            font-size: 0.85rem;
+        }
+
+        .pricing-card .total {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+        }
+
+        .pricing-card .total strong {
+            color: #fff;
+            font-size: 1.2rem;
+        }
+
+        .pricing-card .btn-primary,
+        .pricing-card .btn-secondary {
+            width: 100%;
+            justify-content: center;
+            text-align: center;
+        }
+
+        /* ===== Testimonials ===== */
+        .testimonials-section {
+            padding: 40px 24 50px;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin: 30px 0 20px;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-red-light);
+            border-radius: 18px;
+            padding: 32px 28px;
+            transition: var(--transition);
+            box-shadow: var(--shadow-card);
+        }
+
+        .testimonial-card:hover {
+            border-color: var(--border-red);
+            transform: translateY(-6px);
+        }
+
+        .testimonial-card .stars {
+            color: var(--red-bright);
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+
+        .testimonial-card .quote {
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+            font-style: italic;
+            margin-bottom: 16px;
+        }
+
+        .testimonial-card .author {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .testimonial-card .author .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--red-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #fff;
+            font-size: 0.95rem;
+        }
+
+        .testimonial-card .author .name {
+            font-weight: 600;
+            font-size: 0.98rem;
+        }
+
+        .testimonial-card .author .role {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        /* ============================================================
+   FAQ SECTION - FIXED CSS
+   ============================================================ */
+
+        /* ===== FAQ Grid ===== */
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px 50px;
+            margin: 30px 0 20px;
+        }
+
+        /* ===== FAQ Item ===== */
+        .faq-item {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 0;
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: var(--border-red);
+        }
+
+        /* ===== FAQ Question ===== */
+        .faq-item .question {
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+            padding: 16px 0;
+            transition: color 0.3s ease;
+            user-select: none;
+        }
+
+        .faq-item .question:hover {
+            color: var(--red-bright);
+        }
+
+        .faq-item .question i {
+            color: var(--red-bright);
+            font-size: 0.85rem;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            flex-shrink: 0;
+        }
+
+        /* Rotate icon when active */
+        .faq-item.active .question i {
+            transform: rotate(180deg);
+        }
+
+        /* ===== FAQ Answer ===== */
+        .faq-item .answer {
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+            line-height: 1.8;
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 0 0 0;
+            opacity: 0;
+            transition: max-height 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                padding 0.4s ease,
+                opacity 0.4s ease;
+        }
+
+        /* Active state */
+        .faq-item.active .answer {
+            max-height: 600px;
+            padding: 0 0 18px 0;
+            opacity: 1;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 992px) {
+            .faq-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .faq-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .faq-item .question {
+                font-size: 0.95rem;
+                padding: 14px 0;
+            }
+
+            .faq-item .answer {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .faq-item .question {
+                font-size: 0.88rem;
+                padding: 12px 0;
+            }
+
+            .faq-item .answer {
+                font-size: 0.85rem;
+            }
+
+            .faq-item.active .answer {
+                padding: 0 0 14px 0;
+            }
+        }
+
+        /* ===== Footer ===== */
+        .footer-section {
+            padding: 60px 0 30px;
+            border-top: 1px solid var(--border-red-light);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr .8fr 1.4fr .8fr;
+            gap: 50px;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #fff;
+        }
+
+        .footer-col p,
+        .footer-col a {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            line-height: 2.2;
+            text-decoration: none;
+            display: block;
+        }
+
+        .footer-col a:hover {
+            color: var(--red-bright);
+        }
+
+        .footer-col .logo img {
+            height: 36px;
+            width: auto;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border-red-light);
+            padding-top: 24px;
+            text-align: center;
+            color: #4a4a4a;
+            font-size: 0.85rem;
+        }
+
+        .footer-bottom a {
+            color: var(--red-bright);
+            text-decoration: none;
+        }
+
+        /* ===== WhatsApp Widget ===== */
+        .whatsapp-widget {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 999;
+            animation: pulseWhatsApp 2s ease-in-out infinite;
+        }
+
+        .whatsapp-widget a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 2.2rem;
+            box-shadow: 0 8px 32px rgba(37, 211, 102, 0.4);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .whatsapp-widget a:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 40px rgba(37, 211, 102, 0.5);
+        }
+
+        @keyframes pulseWhatsApp {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 992px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .sports-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+
+            .faq-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+
+        @media (max-width: 700px) {
+            header .nav-wrapper {
+                border-radius: 30px;
+                padding: 6px 14px 6px 18px;
+                margin: 0 12px;
+            }
+
+            .nav-links {
+                gap: 10px;
+                font-size: 0.78rem;
+            }
+
+            .nav-links a {
+                font-size: 0.78rem;
+            }
+
+            .logo img {
+                height: 30px;
+            }
+
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero {
+                padding: 120px 0 0;
+                min-height: auto;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 420px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                max-width: 420px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .sports-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .section-divider h2 {
+                font-size: 1.8rem;
+            }
+
+            .carousel-wrapper {
+                padding: 0 16px;
+            }
+
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+
+            .pricing-card.popular:hover {
+                transform: scale(1.02);
+            }
+
+            .btn-primary {
+                padding: 14px 28px;
+                font-size: 0.95rem;
+            }
+
+            .btn-secondary {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+            }
+
+            .hero .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-carousel-wrapper .marquee img {
+                height: 32px;
+                margin-right: 80px;
+            }
+
+            .hero-fade-overlay {
+                height: 60px;
+            }
+        }
+
+        @media (max-width: 460px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sports-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                gap: 6px;
+            }
+
+            .nav-links a {
+                font-size: 0.7rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero {
+                padding: 110px 0 0;
+            }
+
+            .pricing-card .price {
+                font-size: 2.6rem;
+            }
+
+            .section-divider {
+                padding: 40px 0;
+            }
+
+            .section-divider h2 {
+                font-size: 1.4rem;
+            }
+
+            .hero-carousel-wrapper .marquee img {
+                height: 28px;
+                margin-right: 50px;
+            }
+
+            .hero-fade-overlay {
+                height: 40px;
+            }
+        }
+
+        /* ============================================================
+   PROCESS / HOW IT WORKS SECTION
+   ============================================================ */
+        .process-section {
+            padding: 70px 0 60px;
+            background: var(--bg-dark);
+            border-top: 1px solid var(--border-red-light);
+            border-bottom: 1px solid var(--border-red-light);
+        }
+
+        .process-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .process-badge {
+            display: inline-block;
+            background: rgba(211, 7, 7, 0.12);
+            border: 1px solid rgba(211, 7, 7, 0.2);
+            border-radius: 50px;
+            padding: 4px 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--red-bright);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .process-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .process-title .highlight {
+            background: var(--red-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .process-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            max-width: 560px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* ===== Process Steps ===== */
+        .process-steps {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .process-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            padding: 30px 20px 25px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-red-light);
+            border-radius: 20px;
+            transition: var(--transition);
+            box-shadow: var(--shadow-card);
+        }
+
+        .process-step:hover {
+            border-color: var(--border-red);
+            transform: translateY(-6px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .step-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: var(--red-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0.15;
+            line-height: 1;
+            margin-bottom: 4px;
+            position: absolute;
+            top: 10px;
+            right: 18px;
+        }
+
+        .step-icon {
+            font-size: 2.8rem;
+            color: var(--red-bright);
+            margin-bottom: 14px;
+            display: inline-block;
+            background: rgba(211, 7, 7, 0.06);
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            border-radius: 50%;
+            border: 1px solid var(--border-red-light);
+            transition: var(--transition);
+        }
+
+        .process-step:hover .step-icon {
+            background: rgba(211, 7, 7, 0.12);
+            border-color: var(--red-bright);
+            transform: scale(1.05) rotate(-5deg);
+        }
+
+        .process-step h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .process-step p {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            line-height: 1.7;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+
+        .step-connector {
+            display: none;
+        }
+
+        /* ===== Support Note ===== */
+        .process-support {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px 30px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-red-light);
+            border-radius: 16px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .process-support p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .process-support i {
+            color: var(--red-bright);
+            margin-right: 8px;
+        }
+
+        .process-support a {
+            color: var(--red-bright);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .process-support a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        /* ============================================================
+   RESPONSIVE
+   ============================================================ */
+        @media (max-width: 992px) {
+            .process-steps {
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            .process-step {
+                flex: 1 1 280px;
+            }
+
+            .step-connector {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .process-section {
+                padding: 50px 0 40px;
+            }
+
+            .process-title {
+                font-size: 2.2rem;
+            }
+
+            .process-steps {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+
+            .process-step {
+                flex: 1 1 auto;
+                max-width: 400px;
+                width: 100%;
+                padding: 25px 18px 20px;
+            }
+
+            .process-step p {
+                max-width: 100%;
+            }
+
+            .step-number {
+                font-size: 2.8rem;
+                top: 6px;
+                right: 14px;
+            }
+
+            .step-icon {
+                width: 60px;
+                height: 60px;
+                line-height: 60px;
+                font-size: 2.2rem;
+            }
+
+            .process-support {
+                padding: 16px 20px;
+                margin-top: 30px;
+            }
+
+            .process-support p {
+                font-size: 0.88rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .process-section {
+                padding: 40px 0 30px;
+            }
+
+            .process-title {
+                font-size: 1.8rem;
+            }
+
+            .process-subtitle {
+                font-size: 0.92rem;
+            }
+
+            .process-badge {
+                font-size: 0.6rem;
+                padding: 3px 14px;
+            }
+
+            .process-step h3 {
+                font-size: 1.05rem;
+            }
+
+            .process-step p {
+                font-size: 0.85rem;
+            }
+        }
+
+
+        /* ============================================================
+           DESKTOP VIEW: 7 Columns
+           ============================================================ */
+        .channels-section {
+            padding: 60px 0;
+        }
+
+        .channels-grid-7 {
+            display: grid;
+            grid-template-columns: 0.7fr 0.7fr 0.7fr 3.5fr 0.7fr 0.7fr 0.7fr;
+            gap: 20px;
+            align-items: stretch;
+            margin: 30px 0;
+        }
+
+        /* ===== Chip Columns (Desktop) ===== */
+        .chip-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 0;
+            overflow: hidden;
+            max-height: 520px;
+            min-height: 400px;
+        }
+
+        .chip-stack-wrapper {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: relative;
+            padding: 30px 0;
+        }
+
+        .chip-column .chip-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            padding: 4px 0;
+            will-change: transform;
+        }
+
+        /* ===== Smart Chip ===== */
+        .smart-chip {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-red-light);
+            border-radius: 50px;
+            padding: 8px 16px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            white-space: nowrap;
+            width: 100%;
+            text-align: center;
+            flex-shrink: 0;
+            letter-spacing: 0.3px;
+            cursor: default;
+        }
+
+        .smart-chip:hover {
+            background: rgba(211, 7, 7, 0.12);
+            border-color: var(--red-bright);
+            color: #fff;
+            box-shadow: 0 8px 28px rgba(211, 7, 7, 0.2);
+        }
+
+        .left-col-1 .smart-chip:hover,
+        .left-col-2 .smart-chip:hover,
+        .left-col-3 .smart-chip:hover {
+            transform: scale(1.05) translateX(6px);
+        }
+
+        .right-col-4 .smart-chip:hover,
+        .right-col-5 .smart-chip:hover,
+        .right-col-6 .smart-chip:hover {
+            transform: scale(1.05) translateX(-6px);
+        }
+
+        /* ===== Chip Overlays ===== */
+        .chip-overlay {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 80px;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .chip-overlay.top {
+            top: 0;
+            background: linear-gradient(to bottom, var(--bg-dark) 0%, transparent 100%);
+        }
+
+        .chip-overlay.bottom {
+            bottom: 0;
+            background: linear-gradient(to top, var(--bg-dark) 0%, transparent 100%);
+        }
+
+        /* ===== Chip Connectors ===== */
+        .chip-connector {
+            position: absolute;
+            top: 50%;
+            width: 40px;
+            height: 2px;
+            transform: translateY(-50%);
+            pointer-events: none;
+            opacity: 0.3;
+            z-index: 2;
+        }
+
+        .chip-connector.left {
+            right: -20px;
+            background: linear-gradient(90deg, rgba(211, 7, 7, 0.5), transparent);
+        }
+
+        .chip-connector.right {
+            left: -20px;
+            background: linear-gradient(90deg, transparent, rgba(211, 7, 7, 0.5));
+        }
+
+        /* ===== Center Content ===== */
+        .center-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px 24px;
+            position: relative;
+        }
+
+        .center-label {
+            display: inline-block;
+            background: rgba(211, 7, 7, 0.12);
+            border: 1px solid rgba(211, 7, 7, 0.2);
+            border-radius: 50px;
+            padding: 6px 24px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--red-bright);
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            margin-bottom: 12px;
+        }
+
+        .center-heading {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .center-heading .highlight {
+            background: var(--red-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .center-paragraph {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            max-width: 520px;
+            margin: 0 auto 20px;
+            line-height: 1.8;
+        }
+
+        .center-icons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 10px 0 20px;
+        }
+
+        .center-icons span {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-red-light);
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .center-icons span:hover {
+            border-color: var(--red-bright);
+            color: #fff;
+            background: rgba(211, 7, 7, 0.06);
+        }
+
+        /* ============================================================
+           MOBILE VIEW: Top Marquee → | Content | Bottom Marquee ←
+           ============================================================ */
+        @media (max-width: 768px) {
+
+            /* Hide desktop grid */
+            .channels-grid-7 {
+                display: none;
+            }
+
+            /* Show mobile layout */
+            .mobile-layout {
+                display: flex;
+                flex-direction: column;
+                gap: 0;
+                margin: 10px 0;
+            }
+
+            /* Mobile Marquee Rows */
+            .mobile-marquee-row {
+                display: block;
+                width: 100%;
+                overflow: hidden;
+                padding: 8px 0;
+                position: relative;
+                background: var(--bg-dark);
+            }
+
+            .mobile-marquee-row .marquee-track {
+                display: flex;
+                gap: 12px;
+                white-space: nowrap;
+                will-change: transform;
+                width: max-content;
+            }
+
+            .mobile-marquee-row .marquee-track .marquee-chip {
+                display: inline-block;
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid var(--border-red-light);
+                border-radius: 50px;
+                padding: 6px 16px;
+                font-size: 0.7rem;
+                font-weight: 500;
+                color: var(--text-secondary);
+                backdrop-filter: blur(8px);
+                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+                white-space: nowrap;
+                flex-shrink: 0;
+                letter-spacing: 0.3px;
+                transition: var(--transition);
+            }
+
+            .mobile-marquee-row .marquee-track .marquee-chip:hover {
+                background: rgba(211, 7, 7, 0.12);
+                border-color: var(--red-bright);
+                color: #fff;
+            }
+
+            /* Top Marquee: Left to Right */
+            .marquee-left-to-right {
+                animation: marqueeLeftToRight 30s linear infinite;
+            }
+
+            /* Bottom Marquee: Right to Left */
+            .marquee-right-to-left {
+                animation: marqueeRightToLeft 30s linear infinite;
+            }
+
+            @keyframes marqueeLeftToRight {
+                0% {
+                    transform: translateX(-50%);
+                }
+
+                100% {
+                    transform: translateX(0);
+                }
+            }
+
+            @keyframes marqueeRightToLeft {
+                0% {
+                    transform: translateX(0);
+                }
+
+                100% {
+                    transform: translateX(-50%);
+                }
+            }
+
+            /* Center Content - VISIBLE */
+            .center-content {
+                padding: 25px 15px 30px;
+                width: 100%;
+                background: var(--bg-dark);
+                order: 2;
+            }
+
+            .center-heading {
+                font-size: 2.2rem;
+            }
+
+            .center-paragraph {
+                font-size: 0.95rem;
+                max-width: 100%;
+            }
+
+            .center-icons {
+                gap: 8px;
+            }
+
+            .center-icons span {
+                font-size: 0.7rem;
+                padding: 5px 14px;
+            }
+
+            /* Mobile Marquee Overlays */
+            .mobile-marquee-overlay {
+                position: absolute;
+                left: 0;
+                right: 0;
+                height: 30px;
+                pointer-events: none;
+                z-index: 5;
+            }
+
+            .mobile-marquee-overlay.top {
+                top: 0;
+                background: linear-gradient(to bottom, var(--bg-dark) 0%, transparent 100%);
+            }
+
+            .mobile-marquee-overlay.bottom {
+                bottom: 0;
+                background: linear-gradient(to top, var(--bg-dark) 0%, transparent 100%);
+            }
+
+            /* Order */
+            .mobile-marquee-row.top-marquee {
+                order: 1;
+                padding-bottom: 5px;
+            }
+
+            .center-content {
+                order: 2;
+            }
+
+            .mobile-marquee-row.bottom-marquee {
+                order: 3;
+                padding-top: 5px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .channels-section {
+                padding: 30px 0;
+            }
+
+            .center-heading {
+                font-size: 1.8rem;
+            }
+
+            .center-label {
+                font-size: 0.6rem;
+                padding: 4px 14px;
+                letter-spacing: 1.5px;
+            }
+
+            .mobile-marquee-row .marquee-track .marquee-chip {
+                font-size: 0.55rem;
+                padding: 4px 12px;
+            }
+
+            .center-icons span {
+                font-size: 0.6rem;
+                padding: 4px 10px;
+            }
+
+            .center-paragraph {
+                font-size: 0.85rem;
+            }
+
+            .mobile-marquee-row {
+                padding: 6px 0;
+            }
+
+            .marquee-left-to-right {
+                animation-duration: 25s;
+            }
+
+            .marquee-right-to-left {
+                animation-duration: 25s;
+            }
+        }
+
+        /* ===== Desktop: Hide mobile layout ===== */
+        @media (min-width: 769px) {
+            .mobile-layout {
+                display: none !important;
+            }
+        }
+
+        /* ===== Mobile: Show mobile layout ===== */
+        @media (max-width: 768px) {
+            .mobile-layout {
+                display: flex !important;
+                flex-direction: column;
+                gap: 0;
+                margin: 10px 0;
+            }
+        }
+    </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://royalbritishiptv.com/#organization",
+      "name": "Royal British IPTV UK",
+      "url": "https://royalbritishiptv.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://royalbritishiptv.com/royal-tv-uk-iptv-logo.webp"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://royalbritishiptv.com/#website",
+      "url": "https://royalbritishiptv.com/",
+      "name": "Royal British IPTV UK",
+      "inLanguage": "en-GB",
+      "publisher": {
+        "@id": "https://royalbritishiptv.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://royalbritishiptv.com/iptv-uk/#webpage",
+      "url": "https://royalbritishiptv.com/iptv-uk/",
+      "name": "United Kingdom IPTV | British IPTV UK Subscription Plans",
+      "description": "Compare United Kingdom IPTV, IPTV UK subscription plans, and British IPTV options for UK IPTV viewers. Check 4K streaming, EPG, device limits & support.",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://royalbritishiptv.com/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://royalbritishiptv.com/royal-tv-uk-iptv-logo.webp"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://royalbritishiptv.com/iptv-uk/#article",
+      "headline": "United Kingdom IPTV & British IPTV Subscription Plans",
+      "description": "Compare United Kingdom IPTV, IPTV UK subscription plans, and British IPTV options for UK IPTV viewers. Check 4K streaming, EPG, device limits & support.",
+      "keywords": [
+        "united kingdom iptv",
+        "iptv uk",
+        "iptv uk subscription",
+        "uk iptv",
+        "british iptv"
+      ],
+      "inLanguage": "en-GB",
+      "mainEntityOfPage": {
+        "@id": "https://royalbritishiptv.com/iptv-uk/#webpage"
+      },
+      "author": {
+        "@id": "https://royalbritishiptv.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://royalbritishiptv.com/#organization"
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "British IPTV Subscription UK | Royal British IPTV Plans",
+  "url": "https://royalbritishiptv.com/iptv-uk/",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://royalbritishiptv.com/iptv-uk/search?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "British IPTV Subscription UK | Royal British IPTV Plans",
+  "description": "Review Royal British IPTV subscription terms, plan durations, device requirements and support options. Check content availability and rights before paying.",
+  "image": "https://royalbritishiptv.com/iptv-uk/cover.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Royal British IPTV UK"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "British IPTV Subscription UK | Royal British IPTV Plans",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://royalbritishiptv.com/iptv-uk/logo.png"
+    }
+  },
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://royalbritishiptv.com/iptv-uk/"
+  }
+}
+  </script>
+  <meta name="keywords" content="united kingdom iptv, iptv uk, iptv uk subscription, uk iptv, british iptv">
+</head>
+
+<body><!-- ===== HEADER ===== -->
+    <!-- =========================================================
+     ROYAL IPTV - COMPLETE RESPONSIVE HEADER
+     ========================================================= -->
+    <!-- ===== HEADER ===== -->
+    <header class="rb-header" id="rbHeader">
+        <div class="rb-header-inner">
+            <a aria-label="Royal IPTV Home" class="rb-logo" href="./">
+                <img alt="Royal British IPTV logo" src="./royal-tv-uk-transparent.webp" loading="lazy">
+            </a>
+            <nav aria-label="Main navigation" class="rb-desktop-nav">
+                <a href="./">Home</a>
+                <a href="#features">Features</a>
+                <a href="#sports">Sports</a>
+                <a href="#channels">Channels</a>
+                <a href="#movies">Movies</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#faq">FAQ</a>
+                <a href="./how-to-setup-iptv-uk/">Setup Guide</a>
+                <a href="./contact/">Contact</a>
+                <a class="rb-nav-button" href="#pricing">Subscribe</a>
+            </nav>
+            <button aria-controls="rbMobileMenu" aria-expanded="false" aria-label="Open navigation menu" class="rb-menu-button" id="rbMenuButton" type="button">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+    <!-- ===== MOBILE MENU OVERLAY ===== -->
+    <div aria-hidden="true" class="rb-menu-overlay" id="rbMenuOverlay"></div>
+    <!-- ===== MOBILE SIDE MENU ===== -->
+    <aside aria-hidden="true" class="rb-mobile-menu" id="rbMobileMenu">
+        <div class="rb-mobile-header">
+            <a aria-label="Royal IPTV Home" class="rb-mobile-logo" href="./">
+                <img alt="Royal British IPTV logo" src="./royal-tv-uk-transparent.webp" loading="lazy">
+            </a>
+            <button aria-label="Close navigation menu" class="rb-close-button" id="rbCloseButton" type="button">
+                <span></span><span></span>
+            </button>
+        </div>
+        <div class="rb-mobile-content">
+            <nav aria-label="Mobile navigation" class="rb-mobile-nav">
+                <a class="rb-mobile-link" href="./"><span class="rb-link-icon"><i class="fas fa-home"></i></span><span>Home</span></a>
+                <a class="rb-mobile-link" href="#features"><span class="rb-link-icon"><i class="fas fa-star"></i></span><span>Features</span></a>
+                <a class="rb-mobile-link" href="#sports"><span class="rb-link-icon"><i class="fas fa-futbol"></i></span><span>Sports</span></a>
+                <a class="rb-mobile-link" href="#channels"><span class="rb-link-icon"><i class="fas fa-tv"></i></span><span>Channels</span></a>
+                <a class="rb-mobile-link" href="#movies"><span class="rb-link-icon"><i class="fas fa-film"></i></span><span>Movies</span></a>
+                <a class="rb-mobile-link" href="#pricing"><span class="rb-link-icon"><i class="fas fa-tag"></i></span><span>Pricing</span></a>
+                <a class="rb-mobile-link" href="#faq"><span class="rb-link-icon"><i class="fas fa-question-circle"></i></span><span>FAQ</span></a>
+                <a class="rb-mobile-link" href="./how-to-setup-iptv-uk/"><span class="rb-link-icon"><i class="fas fa-cogs"></i></span><span>Setup Guide</span></a>
+                <a class="rb-mobile-link" href="./contact/"><span class="rb-link-icon"><i class="fas fa-envelope"></i></span><span>Contact</span></a>
+            </nav>
+            <div class="rb-mobile-cta">
+                <a class="rb-mobile-subscribe rb-mobile-link" href="https://wa.me/+447418378240">
+                    <i class="fas fa-play" style="margin-right:8px;"></i> Subscribe Now
+                </a>
+            </div>
+            <div class="rb-mobile-contact">
+                <a href="tel:+447418378240"><span class="rb-contact-icon"><i class="fas fa-phone"></i></span><span>+44-7418-378240</span></a>
+                <a href="mailto:info@royalbritishiptvuk.com"><span class="rb-contact-icon"><i class="fas fa-envelope"></i></span><span>info@royalbritishiptvuk.com</span></a>
+            </div>
+        </div>
+        <div class="rb-mobile-footer">© 2026 Royal British IPTV UK</div>
+    </aside>
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="hero-content container">
+            <div class="logo-badge">
+                <img alt="Royal British IPTV logo" src="./royal-tv-uk-transparent.webp" style="height:16px;" loading="lazy">
+                ROYAL BRITISH IPTV
+            </div>
+            <h1>United Kingdom IPTV &amp; British IPTV Subscription Plans</h1>
+            <p>Review the subscription durations, connection limits and device requirements in one place. Before
+                selecting a British IPTV plan, check that the content you intend to watch is authorised in your region
+                and compatible with your equipment.</p>
+            <div class="hero-buttons">
+                <a class="btn-primary" href="#pricing"><i class="fas fa-play" style="margin-right:10px;"></i>Get Your
+                    IPTV Subscription</a>
+                <a class="btn-outline-white" href="#channels">Try Demo / See Channels</a>
+            </div>
+        </div>
+        <!-- ===== HERO DEVICE CAROUSEL - 2 OPPOSING ROWS ===== -->
+        <div class="hero-carousel-wrapper">
+            <!-- Row 1 - Left to Right -->
+<div class="marquee-row">
+    <div class="marquee left">
+        <a href="#pricing"><img alt="IPTV UK for Roku devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-roku-devices.webp" loading="lazy"></a>
+        <a href="#pricing"><img alt="IPTV UK for Vizio devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-vizio-devices.webp" loading="lazy"></a>
+        <a href="#pricing"><img alt="IPTV UK for Chromecast devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-chromecast-devices.webp" loading="lazy"></a>
+        <a href="#pricing"><img alt="IPTV UK for Apple TV devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-apple-tv-device.webp" loading="lazy"></a>
+        <a href="#pricing"><img alt="IPTV UK for Xfinity devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-xfinity-device.webp" loading="lazy"></a>
+        <a href="#pricing"><img alt="IPTV UK for Xbox devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-xbox-devices.webp" loading="lazy"></a>
+        <a href="#pricing"><img alt="IPTV UK for Samsung devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-samsung-devices.webp" loading="lazy"></a>
+        <a href="#pricing"><img alt="IPTV UK for LG devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-lg-devices.webp" loading="lazy"></a>
+        <!-- duplicate for seamless loop -->
+        <a href="#pricing"><img alt="IPTV UK for Roku devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-roku-devices.webp" loading="lazy"></a>
+        <a href="#pricing"><img alt="IPTV UK for Vizio devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-vizio-devices.webp" loading="lazy"></a>
+        <a href="#pricing"><img alt="IPTV UK for Chromecast devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-chromecast-devices.webp" loading="lazy"></a>
+        <a href="#pricing"><img alt="IPTV UK for Apple TV devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-apple-tv-device.webp" loading="lazy"></a>
+        <a href="#pricing"><img alt="IPTV UK for Xfinity devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-xfinity-device.webp" loading="lazy"></a>
+        <a href="#pricing"><img alt="IPTV UK for Xbox devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-xbox-devices.webp" loading="lazy"></a>
+        <a href="#pricing"><img alt="IPTV UK for Samsung devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-samsung-devices.webp" loading="lazy"></a>
+        <a href="#pricing"><img alt="IPTV UK for LG devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-lg-devices.webp" loading="lazy"></a>
+    </div>
+</div>
+            <!-- Row 2 - Right to Left (Opposite Direction) -->
+            <div class="marquee-row">
+                <div class="marquee right">
+                    <a href="#pricing"><img alt="IPTV UK for Vizio devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-vizio-devices.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="IPTV UK for Chromecast devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-chromecast-devices.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="IPTV UK for Apple TV devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-apple-tv-device.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="IPTV UK for Xfinity devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-xfinity-device.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="IPTV UK for Xbox devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-xbox-devices.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="IPTV UK for Apple devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-apple-devices.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="IPTV UK for Samsung devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-samsung-devices.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="IPTV UK for LG devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-lg-devices.webp" loading="lazy"></a>
+                    <!-- duplicate for seamless loop -->
+                    <a href="#pricing"><img alt="IPTV UK for Vizio devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-vizio-devices.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="IPTV UK for Chromecast devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-chromecast-devices.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="IPTV UK for Apple TV devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-apple-tv-device.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="IPTV UK for Xfinity devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-xfinity-device.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="IPTV UK for Xbox devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-xbox-devices.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="IPTV UK for Apple devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-apple-devices.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="IPTV UK for Samsung devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-samsung-devices.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="IPTV UK for LG devices" decoding="async" src="./images/iptv-devices/use-iptv-uk-for-lg-devices.webp" loading="lazy"></a>
+                </div>
+            </div>
+        </div>
+        <!-- ===== FADE OVERLAY ===== -->
+        <div class="hero-fade-overlay"></div>
+    </section>
+    <!-- ===== FEATURES ===== -->
+    <section class="container" id="features">
+        <h2 class="section-title reveal">Why <span class="highlight">Royal British IPTV</span> UK?</h2>
+        <p class="section-subtitle reveal">A useful comparison starts with picture quality, device compatibility,
+            account conditions and support. These details matter when comparing IPTV services.</p>
+        <div class="features-grid">
+            <div class="feature-card reveal">
+                <div class="icon"><i class="fas fa-bolt"></i></div>
+                <h3>Streaming Quality</h3>
+                <p>Playback depends on the quality of the source and your internet connection. Check how your device
+                    performs with a reliable network, particularly when the household is busy.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="icon"><i class="fas fa-tv"></i></div>
+                <h3>Full HD &amp; 4K</h3>
+                <p>Full HD and 4K describe different picture resolutions. Actual playback depends on the source
+                    material, compatible equipment and the settings of your television or player.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="icon"><i class="fas fa-globe"></i></div>
+                <h3>Regional Availability</h3>
+                <p>Regional catalogues depend on distribution agreements and viewing restrictions. Confirm which British
+                    and international content is authorised for your location before assuming it will be available.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="icon"><i class="fas fa-headset"></i></div>
+                <h3>Customer Support</h3>
+                <p>For questions about account access or device compatibility, use the contact details provided on this
+                    website. Include your device model and any relevant error message.</p>
+            </div>
+        </div>
+    </section>
+    <!-- ===== DIVIDER 1 (RED) ===== -->
+    <section class="section-divider">
+        <div class="container">
+            <h2>What to Check in a British IPTV Plan</h2>
+            <p>Consider the subscription length, number of active connections and compatibility with your television.
+                Review refund conditions and confirm authorised content before committing to a plan.</p>
+            <a class="btn-primary" href="#pricing">Explore Plans</a>
+        </div>
+    </section>
+    <!-- ===== DETAIL FEATURES ===== -->
+    <section class="container" style="padding-top: 50px;">
+        <h2 class="section-title reveal">Premium <span class="highlight">Features</span></h2>
+        <p class="section-subtitle reveal">Compare these practical internet television features. Confirm which
+            capabilities are supported on your equipment before relying on general descriptions.</p>
+        <div class="detail-grid">
+            <div class="detail-card reveal">
+                <div class="icon"><i class="fas fa-exchange-alt"></i></div>
+                <h3>Channel Navigation</h3>
+                <p>Channel switching can vary with the player, network and source. A responsive interface helps
+                    navigation, but switching times cannot be guaranteed on every network or device.</p>
+            </div>
+            <div class="detail-card reveal">
+                <div class="icon"><i class="fas fa-film"></i></div>
+                <h3>Picture Resolution</h3>
+                <p>A compatible display and sufficiently fast connection are needed for higher resolutions. Check source
+                    resolution and formats; not every programme is available in 4K.</p>
+            </div>
+            <div class="detail-card reveal">
+                <div class="icon"><i class="fas fa-calendar-alt"></i></div>
+                <h3>Electronic Programme Guide</h3>
+                <p>An electronic programme guide, or EPG, helps you check what is scheduled next. Programme information
+                    varies by source, region and player update schedule.</p>
+            </div>
+            <div class="detail-card reveal">
+                <div class="icon"><i class="fas fa-users"></i></div>
+                <h3>Device &amp; Connection Limits</h3>
+                <p>The listed plans include one active connection. Confirm registered device limits and whether
+                    simultaneous viewing requires a different arrangement for your household.</p>
+            </div>
+            <div class="detail-card reveal">
+                <div class="icon"><i class="fas fa-smile"></i></div>
+                <h3>Player Interface</h3>
+                <p>A clear player interface makes it easier to find programmes, browse categories and adjust settings.
+                    Check remote-control compatibility, text size and accessibility options for each viewer.</p>
+            </div>
+            <div class="detail-card reveal">
+                <div class="icon"><i class="fas fa-ban"></i></div>
+                <h3>Advertising Information</h3>
+                <p>Advertising depends on the broadcaster, programme and service terms. Ask about advertising during
+                    live or on-demand playback; internet delivery does not remove commercials.</p>
+            </div>
+        </div>
+    </section>
+    <!-- ===== SPORTS SECTION WITH DOUBLE MARQUEE (LOGOS ONLY) ===== -->
+    <section class="container sports-section" id="sports" style="padding-top: 50px;">
+        <h2 class="section-title reveal">Live Sports <span class="highlight">&amp; Leagues</span></h2>
+        <p class="section-subtitle reveal">Sports rights differ by competition, broadcaster, season and location. The
+            illustrations in this section are examples of sporting categories, not confirmation of access. Check the
+            authorised broadcaster for each event before making viewing arrangements.</p>
+        <!-- Double Marquee Sports Logos Only -->
+        <div class="sports-marquee-wrapper">
+            <div class="sports-marquee-row">
+                <div class="sports-marquee left">
+                    <a href="#pricing"><img alt="Emirates FA Cup Logo" decoding="async" src="./images/sports-games/emirates-fa-cup.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="Bundesliga Logo" decoding="async" src="./images/sports-games/BUNDESLIGA.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="Serie A TIM Logo" decoding="async" src="./images/sports-games/Serie-A-TIM.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="UEFA Europa League Logo" decoding="async" src="./images/sports-games/UEFA-Europa-League.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="Ligue 1 Logo" decoding="async" src="./images/sports-games/Ligue-1.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="UEFA Europa Conference League Logo" decoding="async" src="./images/sports-games/UEFA-Europa-Conference-League.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="AFC Champions League Logo" decoding="async" src="./images/sports-games/AFC-Champions-League.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="Champions League Logo" decoding="async" src="./images/sports-games/champions-league-football-sport.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="UEFA Euro Logo" decoding="async" src="./images/sports-games/uefa-euro-football-sport.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="African Cup of Nations Logo" decoding="async" src="./images/sports-games/African-Cup-Of-Nations-Football.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="Premier League Logo" decoding="async" src="./images/sports-games/premier-league-football-sport.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="La Liga Logo" decoding="async" src="./images/sports-games/la-liga-football-sport.webp" loading="lazy"></a>
+                    <!-- Duplicate for seamless loop -->
+                    <a href="#pricing"><img alt="Emirates FA Cup Logo" decoding="async" src="./images/sports-games/emirates-fa-cup.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="Bundesliga Logo" decoding="async" src="./images/sports-games/BUNDESLIGA.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="Serie A TIM Logo" decoding="async" src="./images/sports-games/Serie-A-TIM.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="UEFA Europa League Logo" decoding="async" src="./images/sports-games/UEFA-Europa-League.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="Ligue 1 Logo" decoding="async" src="./images/sports-games/Ligue-1.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="UEFA Europa Conference League Logo" decoding="async" src="./images/sports-games/UEFA-Europa-Conference-League.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="AFC Champions League Logo" decoding="async" src="./images/sports-games/AFC-Champions-League.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="Champions League Logo" decoding="async" src="./images/sports-games/champions-league-football-sport.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="UEFA Euro Logo" decoding="async" src="./images/sports-games/uefa-euro-football-sport.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="African Cup of Nations Logo" decoding="async" src="./images/sports-games/African-Cup-Of-Nations-Football.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="Premier League Logo" decoding="async" src="./images/sports-games/premier-league-football-sport.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="La Liga Logo" decoding="async" src="./images/sports-games/la-liga-football-sport.webp" loading="lazy"></a>
+                </div>
+            </div>
+            <div class="sports-marquee-row">
+                <div class="sports-marquee right">
+                    <!-- Reversed order for visual variety -->
+                    <a href="#pricing"><img alt="La Liga Logo" decoding="async" src="./images/sports-games/la-liga-football-sport.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="Premier League Logo" decoding="async" src="./images/sports-games/premier-league-football-sport.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="African Cup of Nations Logo" decoding="async" src="./images/sports-games/African-Cup-Of-Nations-Football.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="UEFA Euro Logo" decoding="async" src="./images/sports-games/uefa-euro-football-sport.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="Champions League Logo" decoding="async" src="./images/sports-games/champions-league-football-sport.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="AFC Champions League Logo" decoding="async" src="./images/sports-games/AFC-Champions-League.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="UEFA Europa Conference League Logo" decoding="async" src="./images/sports-games/UEFA-Europa-Conference-League.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="Ligue 1 Logo" decoding="async" src="./images/sports-games/Ligue-1.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="UEFA Europa League Logo" decoding="async" src="./images/sports-games/UEFA-Europa-League.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="Serie A TIM Logo" decoding="async" src="./images/sports-games/Serie-A-TIM.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="Bundesliga Logo" decoding="async" src="./images/sports-games/BUNDESLIGA.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="Emirates FA Cup Logo" decoding="async" src="./images/sports-games/emirates-fa-cup.webp" loading="lazy"></a>
+                    <!-- Duplicate for seamless loop -->
+                    <a href="#pricing"><img alt="La Liga Logo" decoding="async" src="./images/sports-games/la-liga-football-sport.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="Premier League Logo" decoding="async" src="./images/sports-games/premier-league-football-sport.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="African Cup of Nations Logo" decoding="async" src="./images/sports-games/African-Cup-Of-Nations-Football.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="UEFA Euro Logo" decoding="async" src="./images/sports-games/uefa-euro-football-sport.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="Champions League Logo" decoding="async" src="./images/sports-games/champions-league-football-sport.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="AFC Champions League Logo" decoding="async" src="./images/sports-games/AFC-Champions-League.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="UEFA Europa Conference League Logo" decoding="async" src="./images/sports-games/UEFA-Europa-Conference-League.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="Ligue 1 Logo" decoding="async" src="./images/sports-games/Ligue-1.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="UEFA Europa League Logo" decoding="async" src="./images/sports-games/UEFA-Europa-League.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="Serie A TIM Logo" decoding="async" src="./images/sports-games/Serie-A-TIM.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="Bundesliga Logo" decoding="async" src="./images/sports-games/BUNDESLIGA.webp" loading="lazy"></a>
+                    <a href="#pricing"><img alt="Emirates FA Cup Logo" decoding="async" src="./images/sports-games/emirates-fa-cup.webp" loading="lazy"></a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== PRICING ===== -->
+    <section class="container pricing-section" id="pricing" style="padding-top: 50px;">
+        <h2 class="section-title reveal">Choose Your <span class="highlight">Royal Plan</span></h2>
+        <p class="section-subtitle reveal">Compare the listed six-, twelve- and twenty-four-month durations, total
+            prices and connection limits. Read the written terms and confirm content authorisation, device compatibility
+            and any additional costs before choosing a subscription.</p>
+        <div class="pricing-grid">
+            <!-- 6 Months - Updated price: £40 -->
+            <div class="pricing-card reveal">
+                <div class="plan-name">6 Months</div>
+                <div class="plan-sub">Six-month subscription term</div>
+                <div class="price-original">£63.99 / £89.99</div>
+                <div class="price">£40.00</div>
+                <div class="price-sub">every 6 months</div>
+                <div class="connection-info">1 connection included</div>
+                <ul>
+                    <li><i class="fas fa-check"></i> Confirm Live Channel Availability</li>
+                    <li><i class="fas fa-check"></i> Confirm On-Demand Availability</li>
+                    <li><i class="fas fa-check"></i> Check Full HD &amp; 4K Support</li>
+                    <li><i class="fas fa-check"></i> Check Regional Content Rights</li>
+                    <li><i class="fas fa-check"></i> Check Playback Stability</li>
+                    <li><i class="fas fa-check"></i> Check Connection Requirements</li>
+                    <li><i class="fas fa-check"></i> Check EPG Compatibility</li>
+                    <li><i class="fas fa-check"></i> Check Smart TV, Firestick, Android, iOS and PC</li>
+                    <li><i class="fas fa-check"></i> Confirm Activation Time</li>
+                    <li><i class="fas fa-check"></i> Review Privacy &amp; Security Terms</li>
+                    <li><i class="fas fa-check"></i> Log in on 2 devices (1 active)</li>
+                    <li><i class="fas fa-check"></i> WhatsApp Support</li>
+                </ul>
+                <div class="total">Total: <strong>£40.00</strong></div>
+                <a class="btn-secondary" href="https://wa.me/+447418378240?text=Hi%20Royal%20British%20IPTV%2C%20I%27d%20like%20to%20subscribe%20to%20the%206%20Month%20Plan%20for%20%C2%A340.%20Please%20send%20me%20payment%20details." rel="noopener noreferrer" style="display:block;text-align:center;" target="_blank">Get Started</a>
+            </div>
+            <!-- 12 Months - Popular - Updated price: £60 -->
+            <div class="pricing-card popular reveal">
+                <div class="badge">⭐ Best value</div>
+                <div class="plan-name">12 Months</div>
+                <div class="plan-sub">Twelve-month subscription term</div>
+                <div class="price-original">£109.99 / £154.99</div>
+                <div class="price">£60.00</div>
+                <div class="price-sub">every 12 months</div>
+                <div class="connection-info">1 connection included</div>
+                <ul>
+                    <li><i class="fas fa-check"></i> Confirm Live Channel Availability</li>
+                    <li><i class="fas fa-check"></i> Confirm On-Demand Availability</li>
+                    <li><i class="fas fa-check"></i> Check Full HD &amp; 4K Support</li>
+                    <li><i class="fas fa-check"></i> Check Regional Content Rights</li>
+                    <li><i class="fas fa-check"></i> Check Playback Stability</li>
+                    <li><i class="fas fa-check"></i> Check Connection Requirements</li>
+                    <li><i class="fas fa-check"></i> Check EPG Compatibility</li>
+                    <li><i class="fas fa-check"></i> Check Smart TV, Firestick, Android, iOS and PC</li>
+                    <li><i class="fas fa-check"></i> Confirm Activation Time</li>
+                    <li><i class="fas fa-check"></i> Review Privacy &amp; Security Terms</li>
+                    <li><i class="fas fa-check"></i> Log in on 2 devices (1 active)</li>
+                    <li><i class="fas fa-check"></i> WhatsApp Support</li>
+                </ul>
+                <div class="total">Total: <strong>£60.00</strong></div>
+                <a class="btn-primary" href="https://wa.me/+447418378240?text=Hi%20Royal%20British%20IPTV%2C%20I%27d%20like%20to%20subscribe%20to%20the%2012%20Month%20Plan%20for%20%C2%A360.%20Please%20send%20me%20payment%20details." rel="noopener noreferrer" style="display:block;text-align:center;" target="_blank">Get Started</a>
+            </div>
+            <!-- 24 Months - Updated price: £100 -->
+            <div class="pricing-card reveal">
+                <div class="plan-name">24 Months</div>
+                <div class="plan-sub">Lowest equivalent monthly price</div>
+                <div class="price-original">£189.99 / £299.99</div>
+                <div class="price">£100.00</div>
+                <div class="price-sub">every 24 months</div>
+                <div class="connection-info">1 connection included</div>
+                <ul>
+                    <li><i class="fas fa-check"></i> Confirm Live Channel Availability</li>
+                    <li><i class="fas fa-check"></i> Confirm On-Demand Availability</li>
+                    <li><i class="fas fa-check"></i> Check Full HD &amp; 4K Support</li>
+                    <li><i class="fas fa-check"></i> Check Regional Content Rights</li>
+                    <li><i class="fas fa-check"></i> Check Playback Stability</li>
+                    <li><i class="fas fa-check"></i> Check Connection Requirements</li>
+                    <li><i class="fas fa-check"></i> Check EPG Compatibility</li>
+                    <li><i class="fas fa-check"></i> Check Smart TV, Firestick, Android, iOS and PC</li>
+                    <li><i class="fas fa-check"></i> Confirm Activation Time</li>
+                    <li><i class="fas fa-check"></i> Review Privacy &amp; Security Terms</li>
+                    <li><i class="fas fa-check"></i> Log in on 2 devices (1 active)</li>
+                    <li><i class="fas fa-check"></i> WhatsApp Support</li>
+                </ul>
+                <div class="total">Total: <strong>£100.00</strong></div>
+                <a class="btn-secondary" href="https://wa.me/+447418378240?text=Hi%20Royal%20British%20IPTV%2C%20I%27d%20like%20to%20subscribe%20to%20the%2024%20Month%20Plan%20for%20%C2%A3100.%20Please%20send%20me%20payment%20details." rel="noopener noreferrer" style="display:block;text-align:center;" target="_blank">Get Started</a>
+            </div>
+        </div>
+    </section>
+    <!-- ===== CHANNELS SECTION ===== -->
+    <section class="container channels-section" id="channels">
+        <!-- ========================================================== -->
+        <!-- MOBILE LAYOUT (Visible only on mobile)                     -->
+        <!-- ========================================================== -->
+        <div class="mobile-layout">
+            <!-- TOP MARQUEE (Left to Right) -->
+            <div class="mobile-marquee-row top-marquee">
+                <div class="mobile-marquee-overlay top"></div>
+                <div class="mobile-marquee-overlay bottom"></div>
+                <div class="marquee-track marquee-left-to-right" id="mobile-marquee-top">
+                    <span class="marquee-chip">Premier League</span>
+                    <span class="marquee-chip">Champions League</span>
+                    <span class="marquee-chip">EFL</span>
+                    <span class="marquee-chip">UFC</span>
+                    <span class="marquee-chip">Cricket</span>
+                    <span class="marquee-chip">Boxing</span>
+                    <span class="marquee-chip">La Liga</span>
+                    <span class="marquee-chip">Bundesliga</span>
+                    <span class="marquee-chip">Serie A</span>
+                    <span class="marquee-chip">FA Cup</span>
+                    <span class="marquee-chip">EURO 2024</span>
+                    <span class="marquee-chip">UEFA</span>
+                    <span class="marquee-chip">BBC One</span>
+                    <span class="marquee-chip">ITV</span>
+                    <span class="marquee-chip">Sky Sports</span>
+                    <span class="marquee-chip">BT Sport</span>
+                    <span class="marquee-chip">Channel 4</span>
+                    <span class="marquee-chip">UKTV</span>
+                    <!-- Duplicate for seamless loop -->
+                    <span class="marquee-chip">Premier League</span>
+                    <span class="marquee-chip">Champions League</span>
+                    <span class="marquee-chip">EFL</span>
+                    <span class="marquee-chip">UFC</span>
+                    <span class="marquee-chip">Cricket</span>
+                    <span class="marquee-chip">Boxing</span>
+                    <span class="marquee-chip">La Liga</span>
+                    <span class="marquee-chip">Bundesliga</span>
+                    <span class="marquee-chip">Serie A</span>
+                    <span class="marquee-chip">FA Cup</span>
+                    <span class="marquee-chip">EURO 2024</span>
+                    <span class="marquee-chip">UEFA</span>
+                    <span class="marquee-chip">BBC One</span>
+                    <span class="marquee-chip">ITV</span>
+                    <span class="marquee-chip">Sky Sports</span>
+                    <span class="marquee-chip">BT Sport</span>
+                    <span class="marquee-chip">Channel 4</span>
+                    <span class="marquee-chip">UKTV</span>
+                </div>
+            </div>
+            <!-- CENTER CONTENT -->
+            <div class="center-content">
+                <div class="center-label">BRITISH IPTV</div>
+                <h2 class="center-heading">Television <span class="highlight">Categories</span></h2>
+                <p class="center-paragraph">Live television can include news, entertainment, films and sport, but
+                    availability depends on the service’s distribution rights. Use these categories as a guide to the
+                    kinds of programmes you might wish to watch. Confirm the authorised channel list for your location
+                    before relying on any specific programme or network.</p>
+                <div class="center-icons">
+                    <span>Sports</span>
+                    <span>Movies</span>
+                    <span>Series</span>
+                    <span>News</span>
+                    <span>Kids</span>
+                    <span>Entertainment</span>
+                </div>
+                <a class="btn-primary" href="#channels">View All Channels</a>
+            </div>
+            <!-- BOTTOM MARQUEE (Right to Left) -->
+            <div class="mobile-marquee-row bottom-marquee">
+                <div class="mobile-marquee-overlay top"></div>
+                <div class="mobile-marquee-overlay bottom"></div>
+                <div class="marquee-track marquee-right-to-left" id="mobile-marquee-bottom">
+                    <span class="marquee-chip">Action Movies</span>
+                    <span class="marquee-chip">Comedy</span>
+                    <span class="marquee-chip">Drama</span>
+                    <span class="marquee-chip">Thriller</span>
+                    <span class="marquee-chip">Romance</span>
+                    <span class="marquee-chip">Sci-Fi</span>
+                    <span class="marquee-chip">BBC News</span>
+                    <span class="marquee-chip">Sky News</span>
+                    <span class="marquee-chip">CNN</span>
+                    <span class="marquee-chip">Al Jazeera</span>
+                    <span class="marquee-chip">CNBC</span>
+                    <span class="marquee-chip">Bloomberg</span>
+                    <span class="marquee-chip">CBBC</span>
+                    <span class="marquee-chip">Cartoon Network</span>
+                    <span class="marquee-chip">Nickelodeon</span>
+                    <span class="marquee-chip">Disney</span>
+                    <span class="marquee-chip">PBS Kids</span>
+                    <span class="marquee-chip">Boomerang</span>
+                    <!-- Duplicate for seamless loop -->
+                    <span class="marquee-chip">Action Movies</span>
+                    <span class="marquee-chip">Comedy</span>
+                    <span class="marquee-chip">Drama</span>
+                    <span class="marquee-chip">Thriller</span>
+                    <span class="marquee-chip">Romance</span>
+                    <span class="marquee-chip">Sci-Fi</span>
+                    <span class="marquee-chip">BBC News</span>
+                    <span class="marquee-chip">Sky News</span>
+                    <span class="marquee-chip">CNN</span>
+                    <span class="marquee-chip">Al Jazeera</span>
+                    <span class="marquee-chip">CNBC</span>
+                    <span class="marquee-chip">Bloomberg</span>
+                    <span class="marquee-chip">CBBC</span>
+                    <span class="marquee-chip">Cartoon Network</span>
+                    <span class="marquee-chip">Nickelodeon</span>
+                    <span class="marquee-chip">Disney</span>
+                    <span class="marquee-chip">PBS Kids</span>
+                    <span class="marquee-chip">Boomerang</span>
+                </div>
+            </div>
+        </div>
+        <!-- ===== END MOBILE LAYOUT ===== -->
+        <!-- ========================================================== -->
+        <!-- DESKTOP: 7 Column Grid (Hidden on Mobile)                   -->
+        <!-- ========================================================== -->
+        <div class="channels-grid-7">
+            <!-- LEFT COLUMN 1 -->
+            <div class="chip-column left-col-1">
+                <div class="chip-connector left"></div>
+                <div class="chip-stack-wrapper">
+                    <div class="chip-stack" id="marquee-left-1">
+                        <div class="smart-chip">Premier League</div>
+                        <div class="smart-chip">Champions League</div>
+                        <div class="smart-chip">EFL</div>
+                        <div class="smart-chip">UFC</div>
+                        <div class="smart-chip">Cricket</div>
+                        <div class="smart-chip">Boxing</div>
+                        <div class="smart-chip">Premier League</div>
+                        <div class="smart-chip">Champions League</div>
+                        <div class="smart-chip">EFL</div>
+                        <div class="smart-chip">UFC</div>
+                        <div class="smart-chip">Cricket</div>
+                        <div class="smart-chip">Boxing</div>
+                    </div>
+                </div>
+                <div class="chip-overlay top"></div>
+                <div class="chip-overlay bottom"></div>
+            </div>
+            <!-- LEFT COLUMN 2 -->
+            <div class="chip-column left-col-2">
+                <div class="chip-connector left"></div>
+                <div class="chip-stack-wrapper">
+                    <div class="chip-stack" id="marquee-left-2">
+                        <div class="smart-chip">La Liga</div>
+                        <div class="smart-chip">Bundesliga</div>
+                        <div class="smart-chip">Serie A</div>
+                        <div class="smart-chip">FA Cup</div>
+                        <div class="smart-chip">EURO 2024</div>
+                        <div class="smart-chip">UEFA</div>
+                        <div class="smart-chip">La Liga</div>
+                        <div class="smart-chip">Bundesliga</div>
+                        <div class="smart-chip">Serie A</div>
+                        <div class="smart-chip">FA Cup</div>
+                        <div class="smart-chip">EURO 2024</div>
+                        <div class="smart-chip">UEFA</div>
+                    </div>
+                </div>
+                <div class="chip-overlay top"></div>
+                <div class="chip-overlay bottom"></div>
+            </div>
+            <!-- LEFT COLUMN 3 -->
+            <div class="chip-column left-col-3">
+                <div class="chip-connector left"></div>
+                <div class="chip-stack-wrapper">
+                    <div class="chip-stack" id="marquee-left-3">
+                        <div class="smart-chip">BBC One</div>
+                        <div class="smart-chip">ITV</div>
+                        <div class="smart-chip">Sky Sports</div>
+                        <div class="smart-chip">BT Sport</div>
+                        <div class="smart-chip">Channel 4</div>
+                        <div class="smart-chip">UKTV</div>
+                        <div class="smart-chip">BBC One</div>
+                        <div class="smart-chip">ITV</div>
+                        <div class="smart-chip">Sky Sports</div>
+                        <div class="smart-chip">BT Sport</div>
+                        <div class="smart-chip">Channel 4</div>
+                        <div class="smart-chip">UKTV</div>
+                    </div>
+                </div>
+                <div class="chip-overlay top"></div>
+                <div class="chip-overlay bottom"></div>
+            </div>
+            <!-- CENTER CONTENT (Desktop) -->
+            <div class="center-content">
+                <div class="center-label">BRITISH IPTV</div>
+                <h2 class="center-heading">Television <span class="highlight">Categories</span></h2>
+                <p class="center-paragraph">Live television can include news, entertainment, films and sport, but
+                    availability depends on the service’s distribution rights. Use these categories as a guide to the
+                    kinds of programmes you might wish to watch. Confirm the authorised channel list for your location
+                    before relying on any specific programme or network.</p>
+                <div class="center-icons">
+                    <span>Sports</span>
+                    <span>Movies</span>
+                    <span>Series</span>
+                    <span>News</span>
+                    <span>Kids</span>
+                    <span>Entertainment</span>
+                </div>
+                View All Channels
+            </div>
+            <!-- RIGHT COLUMN 4 -->
+            <div class="chip-column right-col-4">
+                <div class="chip-connector right"></div>
+                <div class="chip-stack-wrapper">
+                    <div class="chip-stack" id="marquee-right-4">
+                        <div class="smart-chip">Action Movies</div>
+                        <div class="smart-chip">Comedy</div>
+                        <div class="smart-chip">Drama</div>
+                        <div class="smart-chip">Thriller</div>
+                        <div class="smart-chip">Romance</div>
+                        <div class="smart-chip">Sci-Fi</div>
+                        <div class="smart-chip">Action Movies</div>
+                        <div class="smart-chip">Comedy</div>
+                        <div class="smart-chip">Drama</div>
+                        <div class="smart-chip">Thriller</div>
+                        <div class="smart-chip">Romance</div>
+                        <div class="smart-chip">Sci-Fi</div>
+                    </div>
+                </div>
+                <div class="chip-overlay top"></div>
+                <div class="chip-overlay bottom"></div>
+            </div>
+            <!-- RIGHT COLUMN 5 -->
+            <div class="chip-column right-col-5">
+                <div class="chip-connector right"></div>
+                <div class="chip-stack-wrapper">
+                    <div class="chip-stack" id="marquee-right-5">
+                        <div class="smart-chip">BBC News</div>
+                        <div class="smart-chip">Sky News</div>
+                        <div class="smart-chip">CNN</div>
+                        <div class="smart-chip">Al Jazeera</div>
+                        <div class="smart-chip">CNBC</div>
+                        <div class="smart-chip">Bloomberg</div>
+                        <div class="smart-chip">BBC News</div>
+                        <div class="smart-chip">Sky News</div>
+                        <div class="smart-chip">CNN</div>
+                        <div class="smart-chip">Al Jazeera</div>
+                        <div class="smart-chip">CNBC</div>
+                        <div class="smart-chip">Bloomberg</div>
+                    </div>
+                </div>
+                <div class="chip-overlay top"></div>
+                <div class="chip-overlay bottom"></div>
+            </div>
+            <!-- RIGHT COLUMN 6 -->
+            <div class="chip-column right-col-6">
+                <div class="chip-connector right"></div>
+                <div class="chip-stack-wrapper">
+                    <div class="chip-stack" id="marquee-right-6">
+                        <div class="smart-chip">CBBC</div>
+                        <div class="smart-chip">Cartoon Network</div>
+                        <div class="smart-chip">Nickelodeon</div>
+                        <div class="smart-chip">Disney</div>
+                        <div class="smart-chip">PBS Kids</div>
+                        <div class="smart-chip">Boomerang</div>
+                        <div class="smart-chip">CBBC</div>
+                        <div class="smart-chip">Cartoon Network</div>
+                        <div class="smart-chip">Nickelodeon</div>
+                        <div class="smart-chip">Disney</div>
+                        <div class="smart-chip">PBS Kids</div>
+                        <div class="smart-chip">Boomerang</div>
+                    </div>
+                </div>
+                <div class="chip-overlay top"></div>
+                <div class="chip-overlay bottom"></div>
+            </div>
+        </div>
+        <!-- ===== END DESKTOP GRID ===== -->
+    </section>
+    <!-- ============================================================
+   HOW IT WORKS / PROCESS SECTION
+   ============================================================ -->
+    <section class="process-section">
+        <div class="container">
+            <div class="process-header">
+                <span class="process-badge">GET STARTED</span>
+                <h2 class="process-title">How <span class="highlight">Royal IPTV</span> Works</h2>
+                <p class="process-subtitle">The account process has three stages: check the terms, confirm your account
+                    information and use a compatible player for authorised viewing.</p>
+            </div>
+            <div class="process-steps">
+                <!-- Step 1 -->
+                <div class="process-step">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="step-content">
+                        <h3>Choose Your Plan</h3>
+                        <p>Compare the six-, twelve- and twenty-four-month terms listed above. Check which content is
+                            authorised, whether your equipment is supported, and what the connection limit means for
+                            your household.</p>
+                    </div>
+                    <div class="step-connector">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="process-step">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="step-content">
+                        <h3>Order via WhatsApp</h3>
+                        <p>Use the published contact details for questions about payment and account terms. Confirm the
+                            total cost, subscription conditions, payment arrangements and expected delivery time before
+                            completing any order.</p>
+                    </div>
+                    <div class="step-connector">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="process-step">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="step-content">
+                        <h3>Login &amp; Start Watching</h3>
+                        <p>For an authorised account, install a compatible player from a trusted publisher and enter
+                            your own login details. Follow the setup guide if you need help checking your device or
+                            connection.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Support Note -->
+            <div class="process-support">
+                <p><i class="fas fa-headset"></i> Need help? Contact our 24/7 support team on <a href="https://wa.me/+447418378240" rel="noopener noreferrer">WhatsApp</a> or email us at <a href="mailto:royaliptvprovider@gmail.com">royaliptvprovider@gmail.com</a></p>
+            </div>
+        </div>
+    </section>
+    <!-- ===== DIVIDER 2 (RED) ===== -->
+    <section class="section-divider">
+        <div class="container">
+            <h2>Check Your Viewing Requirements Before Choosing An Internet Television Subscription.</h2>
+            <p>Review the plan terms, device support and content availability before deciding whether a service is
+                suitable. In particular, ask for confirmation of the rights to distribute the programmes you want to
+                watch in your region.</p>
+            <a class="btn-primary" href="#pricing">Get Started Now</a>
+        </div>
+    </section>
+    <!-- ===== MOVIES SECTION (Bottom) ===== -->
+    <section class="container movies-section" id="movies">
+        <h2 class="section-title reveal">Featured <span class="highlight">Movies &amp; Series</span></h2>
+        <p class="section-subtitle reveal">On-demand films and television series depend on current rights agreements.
+            The featured artwork is illustrative; it does not establish access to specific titles. Check the authorised
+            regional catalogue.</p>
+        <div class="carousel-wrapper reveal">
+            <div class="swiper moviesSwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <img alt="Vision Quest" src="./images/movies-shows/vision-quest.webp" loading="lazy">
+                        <div class="slide-label">Vision Quest · Disney+ · 2026</div>
+                    </div>
+                    <div class="swiper-slide">
+                        <img alt="The Madison" src="./images/movies-shows/the-madison.webp" loading="lazy">
+                        <div class="slide-label">The Madison · Paramount+ · 2026</div>
+                    </div>
+                    <div class="swiper-slide">
+                        <img alt="Digger" src="./images/movies-shows/digger.webp" loading="lazy">
+                        <div class="slide-label">Digger · Tom Cruise · 2026</div>
+                    </div>
+                    <div class="swiper-slide">
+                        <img alt="Avengers: Doomsday" src="./images/movies-shows/avengers-doomsday.webp" loading="lazy">
+                        <div class="slide-label">Avengers: Doomsday · Marvel · 2026</div>
+                    </div>
+                    <!-- Keeping placeholder data for slides 5 & 6 since only 4 posters were provided, but using local paths -->
+                    <div class="swiper-slide">
+                        <img alt="British Thriller" src="./images/movies-shows/vision-quest.webp" loading="lazy">
+                        <div class="slide-label">British Thriller · 2026</div>
+                    </div>
+                    <div class="swiper-slide">
+                        <img alt="Documentary" src="./images/movies-shows/the-madison.webp" loading="lazy">
+                        <div class="slide-label">Documentary · 2025</div>
+                    </div>
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="container testimonials-section">
+        <h2 class="section-title reveal">Three Things <span class="highlight">To Check</span></h2>
+        <p class="section-subtitle reveal">Consider these practical checks for picture quality, device suitability and
+            content rights before paying.</p>
+        <div class="testimonials-grid">
+            <div class="testimonial-card reveal">
+                <div class="stars">01</div>
+                <div class="quote">Check the player on your intended television and confirm which resolutions are
+                    supported. Playback can vary with network conditions, when other people share the connection.</div>
+                <div class="author">
+                    <div class="avatar">PQ</div>
+                    <div>
+                        <div class="name">Picture Quality</div>
+                        <div class="role">Device &amp; network</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal">
+                <div class="stars">02</div>
+                <div class="quote">Check whether your device has a compatible player from a trusted publisher. Keep your
+                    login information private and review the connection conditions for shared households.</div>
+                <div class="author">
+                    <div class="avatar">DC</div>
+                    <div>
+                        <div class="name">Device Checks</div>
+                        <div class="role">Account conditions</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal">
+                <div class="stars">03</div>
+                <div class="quote">Ask which programmes are authorised for your region, and check the refund terms.
+                    Illustrative images and channel names alone do not establish that a subscription includes
+                    distribution rights.</div>
+                <div class="author">
+                    <div class="avatar">CR</div>
+                    <div>
+                        <div class="name">Content Rights</div>
+                        <div class="role">Availability checks</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== FAQ ===== -->
+    <section class="container faq-section" id="faq" style="padding-top: 50px;">
+        <h2 class="section-title reveal">Frequently Asked <span class="highlight">Questions</span></h2>
+        <p class="section-subtitle reveal">Find answers about IPTV subscriptions, account limits, device compatibility,
+            picture quality, refund conditions and the importance of checking content rights.</p>
+        <div class="faq-grid">
+            <div class="faq-item active">
+                <div class="question" onclick="toggleFaq(this)">
+                    <span>What should I know about Royal British IPTV UK?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="answer">IPTV stands for Internet Protocol Television, a way of receiving television over an
+                    internet connection instead of a conventional aerial or satellite dish. Royal British IPTV lists
+                    subscription options for different lengths of time on this page. Before choosing a plan, ask which
+                    programmes and channels are authorised for your location, which devices are compatible and what
+                    happens when the subscription expires. The price alone does not tell you whether a service is
+                    suitable. Check the viewing conditions, account limits and refund terms, and compare them with your
+                    own requirements. Do not assume that a channel logo or programme image confirms distribution rights.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="question" onclick="toggleFaq(this)">
+                    <span>How do I set up an IPTV account?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="answer">Start by checking the requirements of your television, streaming stick or other
+                    device. The setup guide explains the account and device information you should have to hand. For an
+                    authorised subscription, use a compatible player from a recognised app store or the verified
+                    publisher website. Follow the publisher’s instructions, and enter only the account details supplied
+                    to you for your own subscription. Keep passwords private and do not share them in public messages.
+                    If sign-in fails, check for typing errors and confirm that the account is active. Contact support
+                    with your device model and the error message, rather than sending your password.</div>
+            </div>
+            <div class="faq-item">
+                <div class="question" onclick="toggleFaq(this)">
+                    <span>Which devices can I use for IPTV?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="answer">Compatibility depends on the operating system, software version and player available
+                    for your particular model. A smart television, Android device, iPhone, iPad, Fire TV device or
+                    computer may support IPTV, but the same app is not necessarily available on every platform. Check
+                    the manufacturer’s app store and the publisher’s current compatibility information before making any
+                    purchase. For an older television, a compatible external streaming device may be an option. Screen
+                    resolution is another consideration: a 4K television does not turn a lower-resolution source into
+                    native 4K video. Confirm the device and player combination with support if you are unsure.</div>
+            </div>
+            <div class="faq-item">
+                <div class="question" onclick="toggleFaq(this)">
+                    <span>Can I use one account on more than one device?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="answer">The plan cards on this page state that one connection is included, with login on two
+                    devices and one active at a time. Logging in on another device is not the same as being able to
+                    watch on both screens simultaneously. For a household with several viewers, work out how many
+                    screens are likely to be in use at the same time. Ask support to confirm the connection limit and
+                    any additional costs before relying on access from a second device. Do not share login credentials
+                    outside the account conditions. Check the written terms if you need to change devices later.</div>
+            </div>
+            <div class="faq-item">
+                <div class="question" onclick="toggleFaq(this)">
+                    <span>What affects IPTV playback quality?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="answer">Streaming quality depends on several factors, including the source video, network
+                    congestion, the speed of your home connection, the player and the device itself. A wired network
+                    connection may be more consistent than a weak Wi-Fi signal, especially when several people are using
+                    the internet. If playback repeatedly pauses, test another authorised stream on the same device and
+                    restart the player. Check for software updates and see whether the issue occurs at a particular time
+                    of day. No online streaming provider can reasonably promise that buffering will never occur. Ask for
+                    supported resolution and performance details before making a decision.</div>
+            </div>
+            <div class="faq-item">
+                <div class="question" onclick="toggleFaq(this)">
+                    <span>How does the refund policy work?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="answer">The published refund policy describes a seven-day refund request window from the
+                    purchase date. Eligibility depends on the conditions set out in that policy, including account
+                    standing and compliance with the terms of service. Contact support with the account email and order
+                    information if you need to request a refund. Keep a record of your payment and correspondence so
+                    that the request can be identified. The policy states that approved refunds are returned to the
+                    original payment method, with requests processed within three to five business days. Read the
+                    complete refund policy for exclusions and details before purchasing any subscription.</div>
+            </div>
+            <div class="faq-item">
+                <div class="question" onclick="toggleFaq(this)">
+                    <span>What should I check about films and TV series?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="answer">On-demand video allows a viewer to select an individual title instead of waiting for
+                    a scheduled television broadcast. Catalogues can change when rights agreements expire, so the
+                    appearance of a film or series in an illustration is not a guarantee that it is available to watch.
+                    Ask the provider to confirm which titles are authorised and currently available in your region.
+                    Check whether subtitles, accessibility options and the required audio language are supported. If a
+                    particular series is important to you, verify its availability directly rather than relying on an
+                    advertised library size. Availability and picture quality can vary by title.</div>
+            </div>
+            <div class="faq-item">
+                <div class="question" onclick="toggleFaq(this)">
+                    <span>Is IPTV legal and safe to use in the UK?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="answer">IPTV is a method of delivering television and is not inherently unlawful. Legality
+                    depends on whether the service has the relevant permissions to distribute the content it offers and
+                    whether you are entitled to access it. Ask for clear information about distribution rights,
+                    particularly for subscription sports, films and premium channels. A player application, an encrypted
+                    website or a payment receipt does not establish that those permissions exist. Use trusted software,
+                    protect your account details and check the privacy policy before sharing personal information.
+                    Distribution rights and security claims for this service have not been independently verified in
+                    this review.</div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer-section" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a class="logo" href="./">
+                        <img alt="Royal British IPTV logo" src="./royal-tv-uk-transparent.webp" loading="lazy">
+                    </a>
+                    <p>Royal British IPTV UK provides information about internet television subscription terms,
+                        compatible devices and account support. Review the plan conditions, refund policy and privacy
+                        information before sharing personal details. Check which programmes are authorised for your
+                        region, confirm the connection limit and use software from a recognised publisher.</p>
+                    <p style="margin-top:12px;font-weight:600;">For account questions, use the contact details and setup
+                        information provided on this website.</p>
+                    <a class="btn-primary btn-small" href="#pricing" style="margin-top:14px;display:inline-block;">Get
+                        Free Trial Here</a>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <a href="./">Home</a>
+                    <a href="#features">Features</a>
+                    <a href="#sports">Sports</a>
+                    <a href="#channels">Channels</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="./how-to-setup-iptv-uk/">setup-guide</a>
+                    <a href="./uk-iptv-free-trial/">Free-trial</a>
+                    <a href="./contact/">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h3>Support</h3>
+                    <a href="tel:+447418378240"><i class="fas fa-phone" style="color:var(--red-bright);margin-right:8px;width:18px;"></i>+44-7418-378240</a>
+                    <a href="mailto:info@royalbritishiptvuk.com"><i class="fas fa-envelope" style="color:var(--red-bright);margin-right:8px;width:18px;"></i>info@royalbritishiptvuk.com</a>
+                    <a href="https://wa.me/+447418378240" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" style="color:var(--red-bright);margin-right:8px;width:18px;"></i>WhatsApp</a>
+                    <a href="https://wa.me/+447418378240" target="_blank" rel="noopener noreferrer"><i class="fas fa-comment" style="color:var(--red-bright);margin-right:8px;width:18px;"></i>Live Chat</a>
+                </div>
+                <div class="footer-col">
+                    <h3>Legal</h3>
+                    <a href="./privacy-policy/">Privacy Policy</a>
+                    <a href="./terms-of-service/">Terms of Service</a>
+                    <a href="./refund-policy/">Refund Policy</a>
+                    <a href="./cookie-policy/">Cookie Policy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Royal British IPTV UK. All rights reserved. Please review the applicable terms of service and
+                    privacy information.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- ===== WHATSAPP WIDGET ===== -->
+    <div class="whatsapp-widget">
+        <a aria-label="Chat on WhatsApp" href="https://wa.me/+447418378240" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+    <!-- ===== TAWK.TO CHAT ===== -->
+    <script type="text/javascript">
+        var Tawk_API = Tawk_API || {},
+            Tawk_LoadStart = new Date();
+        (function () {
+            var s1 = document.createElement("script"),
+                s0 = document.getElementsByTagName("script")[0];
+            s1.async = true;
+            s1.src = 'https://embed.tawk.to/6a6cf6ef8f64871d42090bbb/1jusq96bq';
+            s1.charset = 'UTF-8';
+            s1.setAttribute('crossorigin', '*');
+            s0.parentNode.insertBefore(s1, s0);
+        })();
+    </script>
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        /* =========================================================
+           ROYAL IPTV - MOBILE MENU
+           CLEAN VANILLA JAVASCRIPT
+           ========================================================= */
+
+        (function () {
+
+            "use strict";
+
+
+            /* =======================================================
+               INITIALIZE
+               ======================================================= */
+
+            function initRoyalMenu() {
+
+                const menuButton = document.getElementById("rbMenuButton");
+                const closeButton = document.getElementById("rbCloseButton");
+                const overlay = document.getElementById("rbMenuOverlay");
+                const mobileMenu = document.getElementById("rbMobileMenu");
+
+                /* -----------------------------------------------
+                   Check required elements
+                ----------------------------------------------- */
+
+                if (
+                    !menuButton ||
+                    !closeButton ||
+                    !overlay ||
+                    !mobileMenu
+                ) {
+                    console.warn(
+                        "Royal IPTV Menu: Required elements not found."
+                    );
+
+                    return;
+                }
+
+
+                /* =================================================
+                   OPEN MENU
+                   ================================================= */
+
+                function openMenu() {
+
+                    mobileMenu.classList.add("is-active");
+
+                    overlay.classList.add("is-active");
+
+                    menuButton.classList.add("is-active");
+
+
+                    /* Accessibility */
+                    menuButton.setAttribute(
+                        "aria-expanded",
+                        "true"
+                    );
+
+                    menuButton.setAttribute(
+                        "aria-label",
+                        "Close navigation menu"
+                    );
+
+                    mobileMenu.setAttribute(
+                        "aria-hidden",
+                        "false"
+                    );
+
+                    overlay.setAttribute(
+                        "aria-hidden",
+                        "false"
+                    );
+
+
+                    /* Prevent background scrolling */
+                    document.documentElement.classList.add(
+                        "rb-menu-open"
+                    );
+
+                    document.body.classList.add(
+                        "rb-menu-open"
+                    );
+                }
+
+
+                /* =================================================
+                   CLOSE MENU
+                   ================================================= */
+
+                function closeMenu() {
+
+                    mobileMenu.classList.remove("is-active");
+
+                    overlay.classList.remove("is-active");
+
+                    menuButton.classList.remove("is-active");
+
+
+                    /* Accessibility */
+                    menuButton.setAttribute(
+                        "aria-expanded",
+                        "false"
+                    );
+
+                    menuButton.setAttribute(
+                        "aria-label",
+                        "Open navigation menu"
+                    );
+
+                    mobileMenu.setAttribute(
+                        "aria-hidden",
+                        "true"
+                    );
+
+                    overlay.setAttribute(
+                        "aria-hidden",
+                        "true"
+                    );
+
+
+                    /* Enable background scrolling */
+                    document.documentElement.classList.remove(
+                        "rb-menu-open"
+                    );
+
+                    document.body.classList.remove(
+                        "rb-menu-open"
+                    );
+                }
+
+
+                /* =================================================
+                   TOGGLE MENU
+                   ================================================= */
+
+                function toggleMenu() {
+
+                    const isOpen =
+                        mobileMenu.classList.contains(
+                            "is-active"
+                        );
+
+                    if (isOpen) {
+                        closeMenu();
+                    } else {
+                        openMenu();
+                    }
+                }
+
+
+                /* =================================================
+                   BURGER BUTTON
+                   ================================================= */
+
+                menuButton.addEventListener(
+                    "click",
+                    function (event) {
+
+                        event.preventDefault();
+
+                        event.stopPropagation();
+
+                        toggleMenu();
+                    }
+                );
+
+
+                /* =================================================
+                   CLOSE BUTTON
+                   ================================================= */
+
+                closeButton.addEventListener(
+                    "click",
+                    function (event) {
+
+                        event.preventDefault();
+
+                        event.stopPropagation();
+
+                        closeMenu();
+                    }
+                );
+
+
+                /* =================================================
+                   OVERLAY CLICK
+                   ================================================= */
+
+                overlay.addEventListener(
+                    "click",
+                    function () {
+
+                        closeMenu();
+                    }
+                );
+
+
+                /* =================================================
+                   MOBILE MENU LINKS
+                   ================================================= */
+
+                const menuLinks =
+                    mobileMenu.querySelectorAll(
+                        ".rb-mobile-link"
+                    );
+
+                menuLinks.forEach(
+                    function (link) {
+
+                        link.addEventListener(
+                            "click",
+                            function () {
+
+                                closeMenu();
+                            }
+                        );
+                    }
+                );
+
+
+                /* =================================================
+                   MOBILE LOGO
+                   ================================================= */
+
+                const mobileLogo =
+                    mobileMenu.querySelector(
+                        ".rb-mobile-logo"
+                    );
+
+                if (mobileLogo) {
+
+                    mobileLogo.addEventListener(
+                        "click",
+                        function () {
+
+                            closeMenu();
+                        }
+                    );
+                }
+
+
+                /* =================================================
+                   ESCAPE KEY
+                   ================================================= */
+
+                document.addEventListener(
+                    "keydown",
+                    function (event) {
+
+                        if (
+                            event.key === "Escape" &&
+                            mobileMenu.classList.contains(
+                                "is-active"
+                            )
+                        ) {
+
+                            closeMenu();
+
+                            menuButton.focus();
+                        }
+                    }
+                );
+
+
+                /* =================================================
+                   RESIZE
+                   ================================================= */
+
+                let resizeTimer;
+
+                window.addEventListener(
+                    "resize",
+                    function () {
+
+                        clearTimeout(resizeTimer);
+
+                        resizeTimer = setTimeout(
+                            function () {
+
+                                /*
+                                 * If the user rotates the phone
+                                 * or moves back to desktop,
+                                 * automatically close menu.
+                                 */
+
+                                if (
+                                    window.innerWidth > 768 &&
+                                    mobileMenu.classList.contains(
+                                        "is-active"
+                                    )
+                                ) {
+
+                                    closeMenu();
+                                }
+
+                            },
+                            100
+                        );
+                    }
+                );
+
+
+                /* =================================================
+                   INITIAL STATE
+                   ================================================= */
+
+                closeMenu();
+
+
+                console.log(
+                    "Royal IPTV responsive menu initialized."
+                );
+            }
+
+
+            /* =======================================================
+               DOM READY
+               ======================================================= */
+
+            if (
+                document.readyState === "loading"
+            ) {
+
+                document.addEventListener(
+                    "DOMContentLoaded",
+                    initRoyalMenu
+                );
+
+            } else {
+
+                initRoyalMenu();
+            }
+
+        })();
+
+
+        // ============================================================
+        // FAQ TOGGLE - FIXED & IMPROVED
+        // ============================================================
+
+        (function () {
+            'use strict';
+
+            // Get all FAQ items
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            // ============================================================
+            // MAIN TOGGLE FUNCTION
+            // ============================================================
+            function toggleFaq(element) {
+                // Get the parent FAQ item
+                const item = element.closest('.faq-item');
+                if (!item) return;
+
+                // Check if this item is already active
+                const isActive = item.classList.contains('active');
+
+                // CLOSE ALL other FAQ items
+                faqItems.forEach(el => {
+                    if (el !== item && el.classList.contains('active')) {
+                        // Remove active class - CSS transition will handle the animation
+                        el.classList.remove('active');
+
+                        // Reset inline styles after transition
+                        const answer = el.querySelector('.answer');
+                        if (answer) {
+                            setTimeout(() => {
+                                answer.style.maxHeight = '';
+                                answer.style.paddingTop = '';
+                                answer.style.paddingBottom = '';
+                                answer.style.opacity = '';
+                            }, 400);
+                        }
+                    }
+                });
+
+                // TOGGLE the clicked item
+                if (isActive) {
+                    // If active, close it
+                    item.classList.remove('active');
+                } else {
+                    // If not active, open it
+                    item.classList.add('active');
+                }
+            }
+
+            // ============================================================
+            // ADD CLICK EVENT LISTENERS
+            // ============================================================
+            faqItems.forEach(item => {
+                const question = item.querySelector('.question');
+                if (question) {
+                    // Remove any existing listeners to avoid duplicates
+                    question.removeEventListener('click', handleFaqClick);
+                    question.addEventListener('click', handleFaqClick);
+
+                    // Keyboard accessibility
+                    question.setAttribute('role', 'button');
+                    question.setAttribute('tabindex', '0');
+                    question.addEventListener('keydown', function (e) {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            handleFaqClick.call(this);
+                        }
+                    });
+                }
+            });
+
+            // Handler function
+            function handleFaqClick() {
+                toggleFaq(this);
+            }
+
+            // ============================================================
+            // INITIALIZE - Set first FAQ as active by default
+            // ============================================================
+            function initFaq() {
+                // Check if any FAQ is active, if not, open the first one
+                const hasActive = document.querySelector('.faq-item.active');
+                if (!hasActive && faqItems.length > 0) {
+                    faqItems[0].classList.add('active');
+                }
+            }
+
+            // Run initialization
+            initFaq();
+
+            console.log('✅ FAQ Toggle initialized successfully!');
+            console.log(`📋 ${faqItems.length} FAQ items loaded`);
+
+        })();
+
+
+        // ===== Scroll Reveal =====
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                const revealPoint = 120;
+                if (elementTop < windowHeight - revealPoint) {
+                    el.classList.add('active');
+                }
+            });
+        }
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+
+        // ===== Swiper Carousels =====
+        document.addEventListener('DOMContentLoaded', function () {
+            const channelsSwiper = new Swiper('.channelsSwiper', {
+                slidesPerView: 2,
+                spaceBetween: 16,
+                loop: true,
+                autoplay: { delay: 3000, disableOnInteraction: false },
+                navigation: {
+                    nextEl: '.channelsSwiper .swiper-button-next',
+                    prevEl: '.channelsSwiper .swiper-button-prev',
+                },
+                breakpoints: {
+                    640: { slidesPerView: 3, spaceBetween: 16 },
+                    768: { slidesPerView: 4, spaceBetween: 20 },
+                    1024: { slidesPerView: 6, spaceBetween: 24 },
+                }
+            });
+
+            const moviesSwiper = new Swiper('.moviesSwiper', {
+                slidesPerView: 2,
+                spaceBetween: 16,
+                loop: true,
+                autoplay: { delay: 4000, disableOnInteraction: false },
+                navigation: {
+                    nextEl: '.moviesSwiper .swiper-button-next',
+                    prevEl: '.moviesSwiper .swiper-button-prev',
+                },
+                breakpoints: {
+                    640: { slidesPerView: 2, spaceBetween: 16 },
+                    768: { slidesPerView: 3, spaceBetween: 20 },
+                    1024: { slidesPerView: 4, spaceBetween: 24 },
+                }
+            });
+        });
+
+        // ===== Smooth Scroll =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        // ============================================================
+        // DESKTOP: VERTICAL MARQUEE LOOP
+        // ============================================================
+        (function () {
+            'use strict';
+
+            const configs = [
+                { id: 'marquee-left-1', speed: 22, direction: 'up' },
+                { id: 'marquee-left-2', speed: 18, direction: 'down' },
+                { id: 'marquee-left-3', speed: 20, direction: 'up' },
+                { id: 'marquee-right-4', speed: 19, direction: 'down' },
+                { id: 'marquee-right-5', speed: 21, direction: 'up' },
+                { id: 'marquee-right-6', speed: 17, direction: 'down' }
+            ];
+
+            const marquees = {};
+
+            function duplicateItems(container) {
+                const items = container.querySelectorAll('.smart-chip');
+                const itemsArray = Array.from(items);
+                const containerHeight = container.parentElement.offsetHeight || 400;
+                let totalHeight = 0;
+                itemsArray.forEach(item => {
+                    totalHeight += item.offsetHeight + 12;
+                });
+                while (totalHeight * (container.children.length / itemsArray.length) < containerHeight * 2.5) {
+                    itemsArray.forEach(item => {
+                        const clone = item.cloneNode(true);
+                        container.appendChild(clone);
+                    });
+                }
+                return container.children.length;
+            }
+
+            configs.forEach(config => {
+                const container = document.getElementById(config.id);
+                if (!container) return;
+
+                duplicateItems(container);
+
+                const items = container.querySelectorAll('.smart-chip');
+                let totalHeight = 0;
+                items.forEach(item => {
+                    totalHeight += item.offsetHeight + 12;
+                });
+
+                const direction = config.direction === 'up' ? -1 : 1;
+                const state = {
+                    container: container,
+                    items: items,
+                    totalHeight: totalHeight,
+                    currentPosition: direction === -1 ? 0 : -totalHeight / 2,
+                    speed: config.speed,
+                    direction: direction,
+                    lastTime: 0,
+                    running: true
+                };
+
+                marquees[config.id] = state;
+                container.style.transform = 'translateY(' + state.currentPosition + 'px)';
+
+                function animateMarquee(timestamp) {
+                    const s = marquees[config.id];
+                    if (!s || !s.running) return;
+
+                    if (s.lastTime === 0) {
+                        s.lastTime = timestamp;
+                        requestAnimationFrame(animateMarquee);
+                        return;
+                    }
+
+                    const delta = (timestamp - s.lastTime) / 1000;
+                    s.lastTime = timestamp;
+
+                    const pixelsPerSecond = (s.totalHeight / 2) / s.speed;
+                    s.currentPosition += pixelsPerSecond * delta * s.direction;
+
+                    if (s.direction === -1 && s.currentPosition <= -s.totalHeight / 2) {
+                        s.currentPosition = 0;
+                    } else if (s.direction === 1 && s.currentPosition >= 0) {
+                        s.currentPosition = -s.totalHeight / 2;
+                    }
+
+                    s.container.style.transform = 'translateY(' + s.currentPosition + 'px)';
+                    requestAnimationFrame(animateMarquee);
+                }
+
+                requestAnimationFrame(animateMarquee);
+            });
+
+            // ============================================================
+            // MOBILE: Ensure marquee animation works
+            // ============================================================
+            function checkMobileMarquee() {
+                const topMarquee = document.getElementById('mobile-marquee-top');
+                const bottomMarquee = document.getElementById('mobile-marquee-bottom');
+
+                if (topMarquee) {
+                    topMarquee.style.animation = 'none';
+                    void topMarquee.offsetWidth;
+                    topMarquee.style.animation = 'marqueeLeftToRight 30s linear infinite';
+                }
+
+                if (bottomMarquee) {
+                    bottomMarquee.style.animation = 'none';
+                    void bottomMarquee.offsetWidth;
+                    bottomMarquee.style.animation = 'marqueeRightToLeft 30s linear infinite';
+                }
+            }
+
+            // Run on load and resize
+            window.addEventListener('load', function () {
+                setTimeout(checkMobileMarquee, 100);
+            });
+
+            window.addEventListener('resize', function () {
+                if (window.innerWidth <= 768) {
+                    setTimeout(checkMobileMarquee, 200);
+                }
+            });
+
+            console.log('✅ Infinite Marquee Loops initialized successfully!');
+
+        })();
+
+    </script>
+
+
+</body></html>

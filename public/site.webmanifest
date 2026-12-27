@@ -1,0 +1,23 @@
+{
+  "name": "Royal British IPTV UK",
+  "short_name": "Royal IPTV",
+  "description": "United Kingdom IPTV & British IPTV Subscription Plans with 30,235 live channels across 232 countries, 4K UK sports, and 15,739 movies & series.",
+  "start_url": "/iptv-uk-1/",
+  "scope": "/iptv-uk-1/",
+  "display": "standalone",
+  "background_color": "#242424",
+  "theme_color": "#242424",
+  "icons": [
+    {
+      "src": "/iptv-uk-1/assets/aistudio/FavIcon_11d6a9b1.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/iptv-uk-1/assets/aistudio/App_Icon_5c137d99.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,8103 @@
+// server.ts
+import "dotenv/config";
+import express from "express";
+import fs6 from "fs";
+import http from "http";
+import path6 from "path";
+import { fileURLToPath } from "url";
+
+// server/blogEngine.ts
+import fs from "fs";
+import path from "path";
+
+// src/data/initialBlogs.ts
+var INITIAL_BLOG_POSTS = [
+  {
+    id: "blog-uk-sports-pl-injury-womens-fa-cup-dec-2026",
+    slug: "premier-league-injury-watch-womens-fa-cup-third-round-uk-tv-guide",
+    title: "Premier League Injury Watch & Women\u2019s FA Cup Third Round: UK Weekend Football TV Guide",
+    subtitle: "Fulham juggle the division\u2019s joint-worst injury list before meeting Brentford, Arteta and Amorim hunt winter momentum, and Mancunian Unity host WSL 2 leaders Newcastle United.",
+    category: "Premier League",
+    excerpt: "From West London derby fitness headaches and title-race pressure on Arsenal and Manchester United to giant-killing drama in the Women\u2019s FA Cup Third Round Proper, here is every UK matchday storyline and 4K broadcast channel.",
+    metaDescription: "UK weekend football guide: Premier League injury watch (Fulham v Brentford, Arsenal, Man Utd) and Women\u2019s FA Cup Third Round Proper live 4K streaming channels.",
+    targetKeyword: "Premier League weekend UK sports news 4K guide",
+    secondaryKeywords: [
+      "Fulham vs Brentford Premier League injuries",
+      "Womens FA Cup Third Round Proper TV UK",
+      "Arsenal Mikel Arteta Man Utd Ruben Amorim",
+      "watch UK live football 4K 60fps"
+    ],
+    tags: ["UK Sports News", "Premier League", "Womens FA Cup", "Arsenal", "Man Utd"],
+    author: "Royal British IPTV Editorial Desk",
+    publishedAt: "2026-12-12T08:30:00.000Z",
+    readingTimeMinutes: 5,
+    imageUrl: "/assets/images/hero_premier_league_1792306503169.jpg",
+    imageAlt: "Premier League floodlit stadium pitch ready for a packed UK winter weekend matchday",
+    imageCredit: "Royal British IPTV UK Editorial Studio",
+    imageSourceUrl: "https://royalbritishiptv.com/iptv-uk-1/blog",
+    sections: [
+      {
+        heading: "Premier League Winter Fitness Crisis & Consistency Chase",
+        paragraphs: [
+          "December squad depth is already deciding points across England\u2019s top flight. Fulham head into their West London meeting with Brentford nursing the joint-highest injury toll in the Premier League, forcing tactical reshuffles right as the festive fixture congestion ramps up.",
+          "At the sharp end of the table, Mikel Arteta is demanding ruthless consistency from Arsenal to protect their momentum, while Ruben Amorim\u2019s Manchester United face another stern test of squad resilience under the winter floodlights."
+        ],
+        bullets: [
+          "Sky Sports Premier League UHD and TNT Sports Ultimate 4K carry the headline UK weekend fixtures",
+          "Saturday 3:00 PM kick-offs available in crisp 50/60fps across international English-commentary feeds",
+          "Full 7-day EPG and Catch-Up so you can review post-match analysis and Match of the Day highlights"
+        ]
+      },
+      {
+        heading: "Women\u2019s FA Cup Third Round Proper: Cup Magic Across England",
+        paragraphs: [
+          "Away from Premier League drama, the Women\u2019s FA Cup Third Round Proper takes centre stage this weekend. Fifth-tier underdogs Mancunian Unity welcome WSL 2 leaders Newcastle United in one of the tie-of-the-round storylines, while Nottingham Forest host Sunderland in an all-second-tier showdown.",
+          "British football fans using Royal British IPTV UK can switch seamlessly between BBC Sport, Sky Sports, TNT Sports, and dedicated cup match channels from a single remote."
+        ],
+        bullets: [
+          "Dedicated UK & European sports bouquets with instant sub-second channel zapping",
+          "Stream on up to 4 household devices simultaneously (20% off every extra device added)",
+          "Try live matchday streams risk-free with our 6-hour free UK test pass via WhatsApp"
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "Fulham\u2019s injury list shapes a pivotal West London clash against Brentford this weekend.",
+      "Arsenal and Manchester United headline winter consistency talking points across UK sports media.",
+      "Women\u2019s FA Cup Third Round Proper spotlights Mancunian Unity v Newcastle United and Forest v Sunderland."
+    ],
+    faqs: [
+      {
+        question: "Can I watch both Premier League and Women\u2019s FA Cup coverage on one plan?",
+        answer: "Yes \u2014 every Royal British IPTV UK subscription includes Sky Sports, TNT Sports, BBC Sport, ITV, and 2,484 global sports channels on one unified TV guide."
+      },
+      {
+        question: "How do I add a second TV or Firestick for simultaneous weekend matches?",
+        answer: "You can select up to 4 devices directly on our Pricing page and automatically receive 20% off every additional device added."
+      }
+    ],
+    isAutoGenerated: false,
+    sourceType: "editorial"
+  },
+  {
+    id: "blog-uk-sports-news-rugby-mancity-cricket-dec-2026",
+    slug: "uk-sports-headlines-rugby-concussion-ruling-man-city-audit-probe-england-cricket",
+    title: "UK Sports News Round-Up: London Rugby Concussion Ruling, Man City Audit Probe & England Cricket Reset",
+    subtitle: "A landmark High Court decision in rugby, fresh UK financial regulator scrutiny around Manchester City, and Joe Root scrapping England cricket curfews dominate British headlines.",
+    category: "UK Trending",
+    excerpt: "From a major London court ruling dismissing rugby concussion claims and regulators probing Manchester City\u2019s audits to Joe Root\u2019s England cricket reset and Rocky Flintoff\u2019s maiden century \u2014 catch up on today\u2019s top UK sports stories.",
+    metaDescription: "Today\u2019s top UK sports news: London court throws out rugby concussion lawsuits, Man City audit probe, Coventry City dossier, Joe Root England cricket curfew reset, and 24/7 UK sports channels.",
+    targetKeyword: "UK sports news today rugby Man City cricket",
+    secondaryKeywords: [
+      "London court rugby concussion lawsuit ruling",
+      "Manchester City UK audit regulator probe",
+      "Joe Root England cricket curfews Rocky Flintoff",
+      "Sky Sports News live stream UK IPTV"
+    ],
+    tags: ["UK Trending", "UK Sports News", "Rugby", "Cricket", "Football Governance"],
+    author: "Royal British IPTV Editorial Desk",
+    publishedAt: "2026-12-11T19:45:00.000Z",
+    readingTimeMinutes: 6,
+    imageUrl: "/assets/images/friends_sports_viewing_1792306503581.jpg",
+    imageAlt: "British sports fans watching breaking UK sports news and live match coverage on a 4K living room TV",
+    imageCredit: "Royal British IPTV UK Editorial Studio",
+    imageSourceUrl: "https://royalbritishiptv.com/iptv-uk-1/blog",
+    sections: [
+      {
+        heading: "London High Court Dismisses Rugby Concussion Group Claims",
+        paragraphs: [
+          "British rugby has been gripped by a landmark London High Court ruling that threw out concussion lawsuits brought by more than 500 former rugby union and rugby league players against World Rugby and four British governing bodies after repeated failures to disclose medical records.",
+          "Debate across UK sports broadcast panels\u2014including Sky Sports News, BBC Radio 5 Live, and TNT Sports Rugby\u2014continues to examine player welfare standards, head-injury protocols, and the long-term future of British rugby governance."
+        ]
+      },
+      {
+        heading: "Football Governance & Club Headlines: Man City Probe, Coventry & Norwich",
+        paragraphs: [
+          "In English football news, UK financial reporting regulators have opened a fresh probe examining audits linked to Manchester City\u2019s accounts, while Championship club Coventry City are preparing a dossier over a match delay involving Manchester United.",
+          "Elsewhere across the English Football League, warm messages of support have poured in from across British football for Norwich City manager Philippe Clement after he revealed a pancreatic cancer diagnosis and returned home to Belgium for treatment."
+        ]
+      },
+      {
+        heading: "England Cricket: Curfews Scrapped & Rocky Flintoff\u2019s Milestone Century",
+        paragraphs: [
+          "On the cricket front, Joe Root has sparked lively discussion across British sports media by scrapping formal England team curfews and challenging players to \u201Cbe adults\u201D on tour. Meanwhile, young batter Rocky Flintoff\u2014son of England legend Andrew Flintoff\u2014captured headlines after hitting his first career century, and West Indies great Courtney Walsh was appointed Zimbabwe men\u2019s head coach."
+        ],
+        bullets: [
+          "Follow breaking UK sports news 24/7 on Sky Sports News HD, BBC News, and TNT Sports channels",
+          "Watch live Gallagher Premiership Rugby, Champions Cup, and England Cricket on Sky Sports & TNT Sports",
+          "All 617 UK live channels included alongside 30,235 global channels in Full HD & 4K"
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "A London court dismissed concussion lawsuits from 500+ former rugby players over medical disclosure failures.",
+      "UK financial regulators opened an audit probe linked to Manchester City while football rallied behind Philippe Clement.",
+      "Joe Root ended formal England cricket curfews as Rocky Flintoff celebrated his maiden career century."
+    ],
+    faqs: [
+      {
+        question: "Is Sky Sports News included for 24/7 UK breaking sports updates?",
+        answer: "Yes \u2014 Sky Sports News, BBC Sport streams, Sky Sports Cricket, Sky Sports Action, and TNT Sports are all included in our UK live channel lineup."
+      },
+      {
+        question: "Can I watch UK sports news and live matches on my phone while commuting?",
+        answer: "Absolutely. Royal British IPTV UK works on iOS, Android, Firestick, Apple TV, Samsung/LG Smart TVs, and laptops."
+      }
+    ],
+    isAutoGenerated: false,
+    sourceType: "editorial"
+  },
+  {
+    id: "blog-uk-google-year-in-search-2026-streaming",
+    slug: "google-uk-year-in-search-world-cup-jude-bellingham-celebrity-traitors-tv-guide",
+    title: "Google\u2019s UK Year in Search: World Cup Fever, Jude Bellingham & Celebrity Traitors Dominate Britain\u2019s Screens",
+    subtitle: "From football\u2019s biggest global searches to BBC\u2019s hit reality phenomenon and winter boxsets \u2014 see what the United Kingdom searched most and how to stream it all in 4K.",
+    category: "UK Entertainment",
+    excerpt: "Google\u2019s UK Year in Search reveals Britain\u2019s top cultural obsessions: FIFA World Cup topped overall searches, Jude Bellingham led UK athletes, and Celebrity Traitors pushed James Blunt to the top of trending music searches.",
+    metaDescription: "Google UK Year in Search highlights: FIFA World Cup, Jude Bellingham, Celebrity Traitors & James Blunt\u2014plus how UK households watch live TV and 15,739 movies & series in 4K.",
+    targetKeyword: "Google UK Year in Search 2026 trending TV sports",
+    secondaryKeywords: [
+      "Jude Bellingham top searched UK athlete",
+      "Celebrity Traitors UK BBC streaming",
+      "FIFA World Cup UK search trends",
+      "watch UK entertainment boxsets 4K IPTV"
+    ],
+    tags: ["UK Trending", "Google Trends UK", "Jude Bellingham", "Celebrity Traitors", "UK TV"],
+    author: "Royal British IPTV Editorial Desk",
+    publishedAt: "2026-12-11T15:10:00.000Z",
+    readingTimeMinutes: 5,
+    imageUrl: "/assets/images/family_movie_night_1792306504453.jpg",
+    imageAlt: "British family enjoying trending UK entertainment shows and cinema in 4K on a living room OLED television",
+    imageCredit: "Royal British IPTV UK Editorial Studio",
+    imageSourceUrl: "https://royalbritishiptv.com/iptv-uk-1/blog",
+    sections: [
+      {
+        heading: "Football Still Rules Britain\u2019s Search Charts",
+        paragraphs: [
+          "Google\u2019s annual UK Year in Search list confirms once again that live football sits at the heart of British screen culture. FIFA World Cup topped overall UK search queries, while England midfielder Jude Bellingham ranked as the United Kingdom\u2019s number-one trending athlete across the year.",
+          "Whether supporters are tracking Bellingham in La Liga and UEFA Champions League nights or tuning in for England internationals and Premier League derbies, fans increasingly want every European and domestic football channel organised in one place."
+        ],
+        bullets: [
+          "Stream England internationals, Premier League, La Liga, and UEFA Champions League in 4K 60fps",
+          "Includes Sky Sports, TNT Sports, BBC One, ITV1, and international sports networks",
+          "Zero extra pay-per-view fees for major boxing and global tournament nights"
+        ]
+      },
+      {
+        heading: "Celebrity Traitors & British Reality TV Take Over Primetime",
+        paragraphs: [
+          "In UK entertainment searches, BBC\u2019s blockbuster format Celebrity Traitors dominated water-cooler conversation\u2014even vaulting contestant James Blunt to the top of Britain\u2019s trending music artists chart.",
+          "With Royal British IPTV UK, British households pair live BBC, ITV, Channel 4, Sky Atlantic, and 7-day UK Catch-Up with an on-demand library of 15,739 movies & series so nobody misses a twist or festive finale."
+        ],
+        bullets: [
+          "617 UK live channels with full 7-day EPG and catch-up for primetime reality & drama",
+          "15,739 movies & series on demand, updated weekly in Full HD and 4K UHD",
+          "Instant WhatsApp ordering and 24/7 UK customer support for 3-minute Smart TV or Firestick setup"
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "FIFA World Cup topped Google\u2019s overall UK Year in Search while Jude Bellingham led trending UK athletes.",
+      "Celebrity Traitors drove massive primetime buzz and sent James Blunt to #1 in UK trending music searches.",
+      "One Royal British IPTV UK plan unifies UK terrestrial TV, 4K sports, and 15,739 on-demand movies & series."
+    ],
+    faqs: [
+      {
+        question: "Can I watch BBC, ITV, Channel 4, and Sky Entertainment catch-up shows?",
+        answer: "Yes \u2014 our UK bouquet includes 617 British live channels with 7-day EPG and catch-up alongside 15,739 on-demand movies and series."
+      },
+      {
+        question: "Can I test the channels before buying a 6, 12, or 24-month plan?",
+        answer: "Yes! Message our UK team on WhatsApp (+44-7418-378240) to activate a free 6-hour 4K trial with no card required."
+      }
+    ],
+    isAutoGenerated: false,
+    sourceType: "editorial"
+  },
+  {
+    id: "blog-uk-trend-darts-ally-pally-2026",
+    slug: "world-darts-championship-2026-ally-pally-luke-littler-4k-uk-guide",
+    title: "PDC World Darts Championship 2026/27 at Ally Pally: Luke Littler\u2019s Treble Bid & UK 4K TV Guide",
+    subtitle: "The tournament opens Friday 11 December in Alexandra Palace\u2019s bigger Great Hall \u2014 here is how UK fans watch every afternoon and evening session live in crisp 4K UHD.",
+    category: "UK Trending",
+    excerpt: "Alexandra Palace roars back to life this week as defending champion Luke Littler chases a historic treble of world titles against Luke Humphries and Michael van Gerwen on Sky Sports Darts.",
+    metaDescription: "Watch the 2026/27 PDC World Darts Championship at Alexandra Palace live in 4K UK. Session schedule, Sky Sports Darts channels, and Firestick setup guide.",
+    targetKeyword: "World Darts Championship 2026 live stream UK",
+    secondaryKeywords: [
+      "Ally Pally darts 2026 TV schedule",
+      "Luke Littler World Darts Championship",
+      "Sky Sports Darts 4K IPTV UK",
+      "watch PDC darts Firestick"
+    ],
+    tags: ["UK Trending", "World Darts", "Ally Pally", "Luke Littler", "Sky Sports Darts"],
+    author: "Royal British IPTV Editorial Desk",
+    publishedAt: "2026-12-10T11:30:00.000Z",
+    readingTimeMinutes: 5,
+    imageUrl: "/assets/blog/uk-world-darts-ally-pally-2026.jpg",
+    imageAlt: "Packed Alexandra Palace darts arena under championship spotlights in London",
+    imageCredit: "Royal British IPTV UK Editorial Studio",
+    imageSourceUrl: "https://royalbritishiptv.com/blog",
+    sections: [
+      {
+        heading: "A Historic Move to Alexandra Palace\u2019s Great Hall",
+        paragraphs: [
+          "The 2026/27 PDC World Darts Championship launches on Friday, 11 December in London with its biggest atmosphere yet, stepping up into Alexandra Palace\u2019s larger Great Hall to meet soaring British demand.",
+          "All eyes are on Luke Littler as he bids for an unprecedented treble of back-to-back world crowns, while Luke Humphries, Michael van Gerwen, and a packed field of UK and European contenders look to spoil the party before the New Year final."
+        ],
+        bullets: [
+          "Live UK coverage across Sky Sports Darts, Sky Sports Main Event, and Sky Sports Ultra HDR",
+          "Afternoon (12:30 PM GMT) and Evening (7:00 PM GMT) sessions throughout December",
+          "7-day EPG & UK Catch-Up so you can replay nine-darters and late-night thrillers anytime"
+        ]
+      },
+      {
+        heading: "Best 4K Settings for Watching Darts on Smart TV & Firestick",
+        paragraphs: [
+          "Because darts broadcasts cut rapidly from the oche to razor-tight treble-20 board zooms, low-bitrate streams quickly blur the dart flights and wire beds. Selecting a 50fps UK FHD or 4K UHD Sky Sports Darts channel on TiviMate or IPTV Smarters keeps every treble bed sharp on 55-inch and 65-inch living room screens."
+        ],
+        bullets: [
+          "Use 5GHz Wi-Fi or Ethernet on Firestick 4K Max and Samsung/LG Smart TVs",
+          "Bookmark Sky Sports Darts & Sky Sports Main Event UHD in your Favourites list before Friday night",
+          "Test the stream quality on your own television with our free 6-hour UK trial before opening night"
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "The 2026/27 PDC World Darts Championship starts Friday 11 December at Ally Pally\u2019s Great Hall.",
+      "Sky Sports Darts and Sky Sports Main Event UHD carry every session live across the UK.",
+      "True 50/60fps streaming preserves razor-sharp clarity on treble-20 close-ups and 170 checkouts."
+    ],
+    faqs: [
+      {
+        question: "Which UK channel shows the World Darts Championship 2026/27?",
+        answer: "Every session is broadcast live on Sky Sports Darts and Sky Sports Main Event, both included in our 30,235-channel Royal British IPTV UK lineup."
+      },
+      {
+        question: "Can I catch up on afternoon sessions after work?",
+        answer: "Yes. Our UK Catch-Up and 7-day EPG guide make it simple to jump straight into missed afternoon matches when you get home."
+      }
+    ],
+    isAutoGenerated: false,
+    sourceType: "editorial"
+  },
+  {
+    id: "blog-uk-trend-festive-pl-boxing-day-2026",
+    slug: "premier-league-festive-boxing-day-2026-tv-schedule-uk-guide",
+    title: "Premier League Festive Fixtures & Boxing Day 2026: Man City vs Chelsea, Man Utd & Full UK TV Guide",
+    subtitle: "Arsenal sit top heading into a blockbuster December slate featuring Man City v Chelsea, Crystal Palace v Man Utd, and a restored seven-match Boxing Day programme.",
+    category: "Premier League",
+    excerpt: "December is peak British football season. From this weekend\u2019s Sky Sports and TNT Sports clashes to the return of a packed seven-match Boxing Day 2026 fixture list, plan every kick-off in 4K 60fps.",
+    metaDescription: "Complete December & Boxing Day 2026 Premier League UK TV guide: Man City v Chelsea, Crystal Palace v Man Utd, Arsenal title race, and 4K 60fps streaming tips.",
+    targetKeyword: "Premier League Boxing Day 2026 TV schedule UK",
+    secondaryKeywords: [
+      "Man City vs Chelsea live stream UK",
+      "Crystal Palace vs Man Utd TNT Sports",
+      "Premier League festive fixtures 2026",
+      "watch Boxing Day football 4K UK"
+    ],
+    tags: ["UK Trending", "Premier League", "Boxing Day", "Sky Sports", "TNT Sports"],
+    author: "Royal British IPTV Editorial Desk",
+    publishedAt: "2026-12-10T09:15:00.000Z",
+    readingTimeMinutes: 6,
+    imageUrl: "/assets/blog/uk-premier-league-boxing-day-2026.jpg",
+    imageAlt: "Packed English Premier League stadium under winter floodlights in December",
+    imageCredit: "Royal British IPTV UK Editorial Studio",
+    imageSourceUrl: "https://royalbritishiptv.com/blog",
+    sections: [
+      {
+        heading: "Headline Mid-December Clashes Across Sky Sports & TNT Sports",
+        paragraphs: [
+          "With Arsenal leading the Premier League table into mid-December, every dropped point over the next three weeks carries title-race weight. This weekend\u2019s television schedule alone spans both major UK broadcasters: Saturday night\u2019s showdown between Manchester City and Chelsea on Sky Sports, followed by Sunday\u2019s packed slate culminating in Crystal Palace vs Manchester United on TNT Sports.",
+          "Rather than bouncing between multiple expensive monthly passes, British supporters using Royal British IPTV UK have Sky Sports Premier League UHD, TNT Sports Ultimate 4K, and dedicated English-commentary international backup channels side by side on one EPG."
+        ],
+        bullets: [
+          "Man City vs Chelsea (Saturday evening on Sky Sports UHD & Main Event)",
+          "Sunday Super Slate featuring Arsenal, Brighton & Crystal Palace vs Man Utd (TNT Sports)",
+          "Full 7-match traditional Boxing Day 2026 programme restored, opening with Aston Villa vs Leeds"
+        ]
+      },
+      {
+        heading: "How to Stream Multiple Boxing Day Kick-Offs Without Buffering",
+        paragraphs: [
+          "Boxing Day afternoon sees the highest simultaneous UK football streaming traffic of the entire year. Pairing TiviMate\u2019s Multi-View feature on an Amazon Firestick 4K Max with our anti-freeze UK/EU server nodes lets you keep two or four simultaneous matches open on one Smart TV screen without frame drops."
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "Mid-December brings heavyweight fixtures split across Sky Sports and TNT Sports.",
+      "Boxing Day 2026 restores a full seven-match Premier League slate on December 26.",
+      "Using 60fps UK UHD feeds and Multi-View keeps every festive fixture under one subscription."
+    ],
+    faqs: [
+      {
+        question: "Are both Sky Sports and TNT Sports festive fixtures included?",
+        answer: "Yes \u2014 every Royal British IPTV UK plan includes Sky Sports, TNT Sports, plus 2,484 global sports channels with full 7-day EPG."
+      },
+      {
+        question: "Will streams hold up during peak Boxing Day traffic?",
+        answer: "Our load-balanced UK and European anti-freeze infrastructure is specifically scaled for Saturday 3PM and Boxing Day matchday peaks."
+      }
+    ],
+    isAutoGenerated: false,
+    sourceType: "editorial"
+  },
+  {
+    id: "blog-uk-trend-tv-costs-firestick-4k-2026",
+    slug: "uk-tv-streaming-costs-split-subscriptions-firestick-4k-guide-2026",
+    title: "UK Streaming Costs in December 2026: Why Households Are Rethinking Split Sports Bundles",
+    subtitle: "With live football, cinema, and entertainment split across Sky, TNT, Prime, and NOW, here is what British viewers are searching for when upgrading their Firestick & Smart TV setup.",
+    category: "IPTV Guides",
+    excerpt: "Google Trends across the UK shows record search interest around rising multi-provider TV bills, Saturday 3PM blackouts, and reliable 4K Firestick streaming setups. We break down the numbers and best practices.",
+    metaDescription: "Compare rising UK TV subscription bundles in December 2026 and learn how to configure Firestick 4K Max, Samsung Tizen, and LG OLED for smooth, private 4K streaming.",
+    targetKeyword: "UK TV streaming costs 2026 Firestick guide",
+    secondaryKeywords: [
+      "Sky Sports TNT Sports bundle cost UK",
+      "Saturday 3pm blackout UK football",
+      "best Firestick 4K streaming setup UK",
+      "Smart TV 4K IPTV guide UK"
+    ],
+    tags: ["UK Trending", "Firestick 4K", "Smart TV", "UK Broadband", "Setup Guide"],
+    author: "Royal British IPTV Editorial Desk",
+    publishedAt: "2026-12-09T17:00:00.000Z",
+    readingTimeMinutes: 6,
+    imageUrl: "/assets/blog/uk-tv-streaming-firestick-4k-2026.jpg",
+    imageAlt: "Modern British townhouse living room with 65-inch 4K OLED TV streaming live football",
+    imageCredit: "Royal British IPTV UK Editorial Studio",
+    imageSourceUrl: "https://royalbritishiptv.com/blog",
+    sections: [
+      {
+        heading: "The Real Cost of Split UK Sports & Cinema Packages",
+        paragraphs: [
+          "Across Britain this winter, households trying to watch Premier League football, Champions League nights, PDC World Darts, and new cinema releases find themselves paying for four separate subscriptions simultaneously\u2014often crossing \xA3110 to \xA3135 per month before broadband is even counted.",
+          "That sharp cost-of-living squeeze\u2014paired with ongoing frustration over the traditional Saturday 3:00 PM football blackout\u2014explains why UK search interest in streamlined Smart TV and Firestick streaming setups has surged across England, Scotland, Wales, and Northern Ireland."
+        ],
+        bullets: [
+          "Transparent all-in-one UK plans from \xA340 (6 months), \xA360 (12 months), or \xA3100 (24 months)",
+          "Verified catalog of 30,235 live channels across 232 countries plus 15,739 movies & series",
+          "Works seamlessly across Firestick 4K Max, Samsung Tizen, LG webOS, Apple TV, and mobile"
+        ]
+      },
+      {
+        heading: "Smart Privacy, Stability & Hardware Checklist for UK Homes",
+        paragraphs: [
+          "Whenever UK streaming traffic spikes on weekends, choosing reliable hardware and clean network configuration makes the difference between frustrating buffering and cinema-grade 4K clarity."
+        ],
+        bullets: [
+          "Always test a provider with a no-card Free 6-Hour Trial on your own broadband first",
+          "Use reputable players like TiviMate, IPTV Smarters Pro, or IBO Player Pro on official app stores",
+          "Keep an optional UK/EU VPN handy if your broadband ISP throttles evening sports streams"
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "Split UK sports and entertainment bundles frequently exceed \xA31,200 per year per household.",
+      "Testing stream stability on your own TV via a 6-hour free trial eliminates guesswork.",
+      "5GHz Wi-Fi or Ethernet on Firestick 4K Max and modern Smart TVs delivers sub-second channel zapping."
+    ],
+    faqs: [
+      {
+        question: "Do I need a satellite dish or engineer visit?",
+        answer: "No. Everything runs over your existing UK home broadband on your Smart TV, Firestick, Apple TV, Android box, or phone in under 3 minutes."
+      },
+      {
+        question: "Which payment options are supported?",
+        answer: "We support PayPal, UK Bank Transfer, and crypto payments (Bitcoin, USDT, and Ethereum) with 24/7 WhatsApp and Live Chat assistance."
+      }
+    ],
+    isAutoGenerated: false,
+    sourceType: "editorial"
+  },
+  {
+    id: "blog-uk-trend-christmas-winter-tv-boxing-2026",
+    slug: "christmas-new-year-2026-uk-tv-movies-winter-boxing-streaming-guide",
+    title: "Christmas & New Year 2026 UK TV, Cinema & Winter Boxing Guide: One Screen for the Whole Family",
+    subtitle: "From festive BBC and ITV specials and 1,743 movie channels to winter heavyweight boxing talk and holiday sports marathons \u2014 your December living room playbook.",
+    category: "UK Entertainment",
+    excerpt: "Whether the family wants classic Christmas films in 4K or you are staying up for winter heavyweight boxing cards and festive football, here is how to organise favourites and catch-up across UK households.",
+    metaDescription: "Christmas & New Year 2026 UK TV guide: BBC, ITV, Sky Cinema festive films, winter boxing cards, and 7-day UK catch-up on Smart TV and Firestick.",
+    targetKeyword: "Christmas TV guide 2026 UK streaming",
+    secondaryKeywords: [
+      "UK festive movies 4K streaming",
+      "winter heavyweight boxing UK TV",
+      "BBC ITV Christmas specials catch up",
+      "family Smart TV IPTV UK"
+    ],
+    tags: ["UK Trending", "Christmas TV", "Movies & Cinema", "Boxing", "UK Catch-Up"],
+    author: "Royal British IPTV Editorial Desk",
+    publishedAt: "2026-12-08T14:20:00.000Z",
+    readingTimeMinutes: 5,
+    imageUrl: "/assets/blog/uk-christmas-new-year-tv-2026.jpg",
+    imageAlt: "Cozy British living room home cinema in December winter with 4K movie on screen",
+    imageCredit: "Royal British IPTV UK Editorial Studio",
+    imageSourceUrl: "https://royalbritishiptv.com/blog",
+    sections: [
+      {
+        heading: "Festive British Television & 1,743 Dedicated Movie Channels",
+        paragraphs: [
+          "December television in Britain is a national ritual: BBC One and ITV Christmas specials, Sky Cinema festive marathons, and cosy winter drama boxsets. With 617 dedicated UK live broadcasts, 1,743 movie channels, and 15,739 on-demand movies & series, every member of the household finds something to watch without arguing over remotes."
+        ],
+        bullets: [
+          "Full BBC, ITV, Channel 4, Channel 5, Sky Atlantic, and Sky Cinema UK bouquets in Full HD & 4K",
+          "1,160 dedicated Kids & Family channels to keep younger viewers entertained over school holidays",
+          "Add up to 4 devices on one plan with 20% OFF every extra device inclusion for the whole house"
+        ]
+      },
+      {
+        heading: "Winter Boxing Debate & Late-Night Combat Sports",
+        paragraphs: [
+          "Winter fight cards and heavyweight title talk dominate UK sports podcasts every December. Having Sky Sports Box Office, TNT Sports Box Office, and international combat sports channels pre-loaded in your EPG means you are always ready for ring-walk time without last-minute PPV surcharges."
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "Organise Kids, Cinema, UK Entertainment, and Sports into Favourites folders before Christmas week.",
+      "7-day UK Catch-Up lets you replay holiday specials whenever guests have gone home.",
+      "24/7 Live Chat and WhatsApp support stay open throughout the festive holidays for quick setup help."
+    ],
+    faqs: [
+      {
+        question: "Is customer support open over Christmas and Boxing Day?",
+        answer: "Yes \u2014 our UK support team stays active 24/7 via WhatsApp (+44-7418-378240) and Live Chat throughout December and New Year."
+      }
+    ],
+    isAutoGenerated: false,
+    sourceType: "editorial"
+  },
+  {
+    id: "blog-pl-4k-2026",
+    slug: "watch-premier-league-2026-4k-60fps-streaming-guide",
+    title: "How to Watch Every Premier League 2026 Fixture in 4K 60fps \u2014 Including 3:00 PM Kick-Offs",
+    subtitle: "A complete UK supporter guide to crystal-clear Ultra HD football streams on Firestick, Smart TV, and mobile with zero matchday buffering.",
+    category: "Premier League",
+    excerpt: "From Old Trafford and Anfield to the Emirates, discover how British football fans stream every Premier League matchday in true 4K 60fps without paying \xA3100+ a month across multiple cable subscriptions.",
+    metaDescription: "Watch every Premier League 2026 match in 4K 60fps including 3pm fixtures on Firestick, Samsung Smart TV, and mobile with Royal British IPTV UK.",
+    targetKeyword: "Premier League 4K IPTV UK",
+    secondaryKeywords: [
+      "watch 3pm Premier League UK",
+      "Sky Sports 4K streaming",
+      "Firestick football IPTV",
+      "anti-freeze sports streams"
+    ],
+    tags: ["Premier League", "4K 60fps", "Sky Sports", "TNT Sports", "Firestick"],
+    author: "Royal British IPTV Editorial Desk",
+    publishedAt: "2026-12-06T10:00:00.000Z",
+    readingTimeMinutes: 6,
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Free_kick_to_Peterborough_at_Old_Trafford_football_stadium_-_geograph.org.uk_-_2433402.jpg/1280px-Free_kick_to_Peterborough_at_Old_Trafford_football_stadium_-_geograph.org.uk_-_2433402.jpg",
+    imageAlt: "Live football match action at Old Trafford stadium in Manchester",
+    imageCredit: "Richard Humphrey \xB7 Wikimedia Commons (CC BY-SA 2.0)",
+    imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Free_kick_to_Peterborough_at_Old_Trafford_football_stadium_-_geograph.org.uk_-_2433402.jpg",
+    sections: [
+      {
+        heading: "Why Traditional UK Football Subscriptions Cost Over \xA31,200 Per Year",
+        paragraphs: [
+          "Following your Premier League club legally across a full 38-match campaign in the United Kingdom now requires juggling multiple broadcast packages. Between Sky Sports, TNT Sports, and Amazon Prime matchweeks, households routinely pay \xA385 to \xA3120 every month\u2014and still miss Saturday 3:00 PM fixtures.",
+          "Modern 4K sports IPTV consolidates UK broadcast channels alongside international English-commentary feeds such as NBC Peacock, Optus Sport, and Astro SuperSport into a single high-bitrate directory."
+        ],
+        bullets: [
+          "Every Premier League fixture covered, including Saturday 3:00 PM kick-offs",
+          "Dedicated 50fps and 60fps sports channels built for fast-moving football action",
+          "Full 7-day EPG TV Guide so you can see kick-off times and pre-match build-up instantly"
+        ]
+      },
+      {
+        heading: "Best Hardware & Player Apps for Smooth 60fps Matchday Playback",
+        paragraphs: [
+          "Not all streaming setups handle high-bitrate 4K HEVC sports streams equally. For the sharpest picture and lowest stream delay, pair an Amazon Fire TV Stick 4K Max, Nvidia Shield, or modern Samsung/LG Smart TV with TiviMate or IPTV Smarters Pro.",
+          "Always connect via 5GHz Wi-Fi or an inexpensive Ethernet adapter during major derbies like Manchester United vs Liverpool or Arsenal vs Tottenham to eliminate local Wi-Fi interference."
+        ],
+        bullets: [
+          "TiviMate IPTV Player: Best on Firestick & Android TV with split-screen Multi-View for simultaneous kick-offs",
+          "IBO Player Pro: Fastest channel zapping on Samsung Tizen and LG webOS Smart TVs",
+          "Hardware Decoding enabled in player settings prevents frame drops during rapid camera pans"
+        ]
+      },
+      {
+        heading: "Preventing Saturday Afternoon ISP Throttling",
+        paragraphs: [
+          "During peak Premier League weekends between 2:45 PM and 5:00 PM GMT, certain UK broadband providers dynamically shape video streaming traffic. While Royal British IPTV UK routes through dedicated anti-freeze UK and European edge nodes, keeping a lightweight VPN ready guarantees consistent speeds on every ISP."
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "True 50/60fps feeds are essential for smooth ball motion in Premier League football.",
+      "Combining UK Sky/TNT channels with international English feeds ensures 100% fixture coverage.",
+      "Using 5GHz Wi-Fi or Ethernet plus Xtream Codes login cuts channel-switching delay under 1 second.",
+      "Always test a 6-hour free pass on your own TV before choosing a 6M, 12M, or Lifetime plan."
+    ],
+    faqs: [
+      {
+        question: "Can I watch two Premier League games at the same time?",
+        answer: "Yes. With TiviMate Multi-View on Firestick or Android TV and multi-connection plans, you can watch up to four live matches side-by-side on one screen."
+      },
+      {
+        question: "What internet speed do I need for 4K Premier League streams?",
+        answer: "We recommend at least 25 Mbps stable download speed for smooth 4K UHD playback, and 15 Mbps for Full HD 1080p 60fps feeds."
+      }
+    ],
+    isAutoGenerated: false,
+    sourceType: "editorial"
+  },
+  {
+    id: "blog-f1-silverstone-2026",
+    slug: "formula-1-british-grand-prix-silverstone-4k-streaming-guide",
+    title: "British Grand Prix at Silverstone 2026: Complete 4K Broadcast & Onboard Camera Guide",
+    subtitle: "Experience every qualifying lap, pit strategy call, and high-speed sweep through Maggotts and Becketts in Ultra HD HDR.",
+    category: "Formula 1",
+    excerpt: "Silverstone delivers some of the fastest corners in motorsport. Learn how UK Formula 1 fans watch Practice, Qualifying, Sprint, and Race Day live in 4K with Sky Sports F1 and F1 TV Pit Lane feeds.",
+    metaDescription: "Stream the 2026 Formula 1 British Grand Prix at Silverstone in 4K UHD with Sky Sports F1, onboard driver cams, and zero buffering.",
+    targetKeyword: "Watch Formula 1 4K UK",
+    secondaryKeywords: [
+      "Silverstone British Grand Prix live stream",
+      "Sky Sports F1 4K IPTV",
+      "F1 onboard cameras live",
+      "motorsport IPTV UK"
+    ],
+    tags: ["Formula 1", "Silverstone", "Sky Sports F1", "4K HDR", "Motorsport"],
+    author: "Royal British IPTV Editorial Desk",
+    publishedAt: "2026-12-05T14:30:00.000Z",
+    readingTimeMinutes: 5,
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Lewis_Hamilton_2013_Britain_Race.jpg/1280px-Lewis_Hamilton_2013_Britain_Race.jpg",
+    imageAlt: "Lewis Hamilton racing at Silverstone during the British Grand Prix",
+    imageCredit: "Tim Carey \xB7 Wikimedia Commons (CC BY 2.0)",
+    imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Lewis_Hamilton_2013_Britain_Race.jpg",
+    sections: [
+      {
+        heading: "Full Weekend Coverage: FP1 to Chequered Flag",
+        paragraphs: [
+          "The British Grand Prix at Silverstone is a four-day festival of motorsport that demands uninterrupted high-frame-rate coverage. From Friday Free Practice telemetry breakdowns to Saturday Qualifying drama and Sunday Lights Out, every tenth of a second matters.",
+          "With dedicated Sky Sports F1 UHD feeds plus international motorsport backup channels, fans get Martin Brundle grid walks, live timing towers, and post-race paddock interviews without missing a lap."
+        ],
+        bullets: [
+          "Sky Sports F1 UHD (4K) primary broadcast with 5.1 surround sound",
+          "Dedicated Pit Lane & Driver Tracker supplementary channels on race weekends",
+          "Full replay & catch-up support for early morning Asia-Pacific Grand Prix races"
+        ]
+      },
+      {
+        heading: "Why 60fps Frame Rates Transform Formula 1 Viewing",
+        paragraphs: [
+          "At 200 mph through Copse Corner, standard 25fps compressed streams blur trackside kerbs and car liveries. True 50fps/60fps high-bitrate streams preserve razor-sharp motion clarity, letting you read tyre compounds and front-wing flexing in real time."
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "Sky Sports F1 4K UHD delivers the sharpest Silverstone weekend coverage for UK fans.",
+      "Catch-up VOD lets you watch Australian, Japanese, and Las Vegas races on your own schedule.",
+      "Dual-screen setups allow keeping live timing or driver onboard cameras alongside the main feed."
+    ],
+    faqs: [
+      {
+        question: "Are F2, F3, and Porsche Supercup support races included?",
+        answer: "Yes, Sky Sports F1 broadcasts all official Formula 2 and Formula 3 sprint and feature races live across Grand Prix weekends."
+      },
+      {
+        question: "Does the service work while travelling outside the UK?",
+        answer: "Yes. Royal British IPTV UK works globally on phones, tablets, laptops, and travel Firesticks with no UK geo-locks."
+      }
+    ],
+    isAutoGenerated: false,
+    sourceType: "editorial"
+  },
+  {
+    id: "blog-ucl-nights-2026",
+    slug: "uefa-champions-league-knockout-nights-4k-uk-guide",
+    title: "Champions League Knockout Nights in Ultra HD: Watch Every European Tie Live",
+    subtitle: "How British supporters follow Arsenal, Liverpool, Man City, Aston Villa & Europe\u2019s elite across Tuesday and Wednesday 8:00 PM fixtures.",
+    category: "Champions League",
+    excerpt: "With the expanded UEFA Champions League format delivering heavyweight clashes every matchweek, discover how to stream every English and European tie simultaneously in crisp 4K UHD.",
+    metaDescription: "Stream UEFA Champions League 2026 matches live in 4K UHD across TNT Sports and European feeds with zero buffering.",
+    targetKeyword: "Champions League IPTV 4K UK",
+    secondaryKeywords: [
+      "TNT Sports 4K streaming",
+      "watch UEFA Champions League UK",
+      "European football live streams"
+    ],
+    tags: ["Champions League", "TNT Sports", "UEFA", "Football", "4K UHD"],
+    author: "Royal British IPTV Editorial Desk",
+    publishedAt: "2026-12-04T18:15:00.000Z",
+    readingTimeMinutes: 5,
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/2019-05-17_Fu%C3%9Fball%2C_Frauen%2C_UEFA_Women%27s_Champions_League%2C_Olympique_Lyonnais_-_FC_Barcelona_StP_0912_LR10_by_Stepro.jpg/1280px-2019-05-17_Fu%C3%9Fball%2C_Frauen%2C_UEFA_Women%27s_Champions_League%2C_Olympique_Lyonnais_-_FC_Barcelona_StP_0912_LR10_by_Stepro.jpg",
+    imageAlt: "Floodlit UEFA Champions League match action inside a packed stadium",
+    imageCredit: "Steffen Pr\xF6\xDFdorf \xB7 Wikimedia Commons (CC BY-SA 4.0)",
+    imageSourceUrl: "https://commons.wikimedia.org/wiki/File:2019-05-17_Fu%C3%9Fball,_Frauen,_UEFA_Women%27s_Champions_League,_Olympique_Lyonnais_-_FC_Barcelona_StP_0912_LR10_by_Stepro.jpg",
+    sections: [
+      {
+        heading: "Every Kick-Off Under the Floodlights \u2014 All on One EPG",
+        paragraphs: [
+          "The revamped UEFA Champions League brings more simultaneous Tuesday and Wednesday blockbusters than ever before. Instead of switching between separate apps and paid add-ons, an organized IPTV sports bouquet puts TNT Sports 1\u20134, TNT Sports Ultimate 4K, and European Golazo/Goals Show feeds right next to each other."
+        ],
+        bullets: [
+          "TNT Sports Ultimate 4K HDR for headline British club fixtures",
+          "Simultaneous individual match feeds for every 5:45 PM and 8:00 PM kick-off",
+          "Europa League and Europa Conference League Thursday nights included"
+        ]
+      },
+      {
+        heading: "Zero-Lag Tips for High-Traffic European Nights",
+        paragraphs: [
+          "Quarter-final and semi-final nights generate peak European internet traffic. Setting your IPTV app buffer size to Small/Normal and selecting primary UK HEVC streams gives you near-satellite latency so neighbours never spoil a late winner before you see it."
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "TNT Sports Ultimate 4K and all Red Button match feeds are included without add-on fees.",
+      "Multi-view lets you track simultaneous final-matchday group permutations live.",
+      "Low-latency UK servers keep you in sync with live commentary and match threads."
+    ],
+    faqs: [
+      {
+        question: "Are Champions League and Europa League both included?",
+        answer: "Yes, all UEFA club competitions including Champions League, Europa League, and Conference League are included in every plan."
+      }
+    ],
+    isAutoGenerated: false,
+    sourceType: "editorial"
+  },
+  {
+    id: "blog-uk-boxing-ufc-ppv-2026",
+    slug: "british-boxing-ufc-ppv-fight-nights-live-4k-guide",
+    title: "British Heavyweight Boxing & UFC Fight Nights 2026: Stream Every PPV Card Live",
+    subtitle: "From Wembley Stadium title bouts to Las Vegas UFC main events \u2014 watch every undercard, ring walk, and championship round in 4K.",
+    category: "Boxing & UFC",
+    excerpt: "Tired of paying \xA324.99 every single Saturday for boxing and MMA pay-per-views? Here is how fight fans across Britain watch Sky Sports Box Office, DAZN PPV, TNT Sports Box Office, and UFC Main Cards in one place.",
+    metaDescription: "Watch UK Boxing PPV, Sky Sports Box Office, DAZN Boxing, and UFC Fight Nights live in 4K Ultra HD without extra pay-per-view fees.",
+    targetKeyword: "UK Boxing PPV IPTV",
+    secondaryKeywords: [
+      "watch UFC live UK 4K",
+      "Sky Sports Box Office stream",
+      "DAZN PPV boxing UK",
+      "MMA fight night IPTV"
+    ],
+    tags: ["Boxing", "UFC", "PPV", "Sky Box Office", "DAZN"],
+    author: "Royal British IPTV Editorial Desk",
+    publishedAt: "2026-12-03T16:45:00.000Z",
+    readingTimeMinutes: 5,
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/KSI_vs_Fury_during_their_boxing_match.jpg/1280px-KSI_vs_Fury_during_their_boxing_match.jpg",
+    imageAlt: "Live British arena boxing fight night under bright ring spotlights",
+    imageCredit: "GhaziTwaissi \xB7 Wikimedia Commons (CC BY-SA 4.0)",
+    imageSourceUrl: "https://commons.wikimedia.org/wiki/File:KSI_vs_Fury_during_their_boxing_match.jpg",
+    sections: [
+      {
+        heading: "All Major Fight Promotions Under One Subscription",
+        paragraphs: [
+          "British boxing has never been bigger, with Riyadh Season mega-cards, Matchroom London fight nights, Queensberry heavyweight clashes, and UFC numbered events packed across the calendar. Purchasing every PPV separately easily adds \xA3300+ per year on top of regular subscriptions.",
+          "Our dedicated PPV & Live Events category automatically refreshes before every Saturday fight card with multiple redundant 4K and FHD backup feeds so the screen never freezes during the championship rounds."
+        ],
+        bullets: [
+          "Sky Sports Box Office & TNT Sports Box Office live event channels",
+          "DAZN Boxing & global PPV feeds with English ring-side commentary",
+          "UFC Early Prelims, Prelims, and Main Card live in 60fps"
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "Zero extra PPV charges \u2014 major boxing and UFC main events are included in every plan.",
+      "Dedicated PPV Events category updates hours before ring walks with backup feeds.",
+      "Works seamlessly on living room Smart TVs, Firesticks, and mobile phones."
+    ],
+    faqs: [
+      {
+        question: "Where do I find PPV boxing events inside my IPTV app?",
+        answer: 'Simply open the "UK | PPV & Live Events" or "Sports Events" category in IPTV Smarters or TiviMate; active fight cards appear automatically on event day.'
+      }
+    ],
+    isAutoGenerated: false,
+    sourceType: "editorial"
+  },
+  {
+    id: "blog-six-nations-rugby-twickenham",
+    slug: "six-nations-rugby-twickenham-uk-live-streaming-guide",
+    title: "Six Nations Rugby at Twickenham: Full Broadcast Guide & 4K Smart TV Setup",
+    subtitle: "Follow England, Ireland, Scotland, Wales, France & Italy across every Calcutta Cup and Super Saturday thriller.",
+    category: "Rugby",
+    excerpt: "Nothing matches the roar of 82,000 fans at Twickenham Stadium. Explore how to watch every Six Nations, Premiership Rugby, and Champions Cup clash in Ultra HD with crisp stadium audio.",
+    metaDescription: "Watch Six Nations Rugby, Premiership Rugby, and European Champions Cup live in 4K UHD on Smart TV and Firestick.",
+    targetKeyword: "Six Nations Rugby 4K stream UK",
+    secondaryKeywords: [
+      "watch Premiership Rugby IPTV",
+      "Twickenham rugby live channels",
+      "UK rugby streaming guide"
+    ],
+    tags: ["Six Nations", "Rugby", "Twickenham", "Premiership Rugby", "4K TV"],
+    author: "Royal British IPTV Editorial Desk",
+    publishedAt: "2026-12-02T12:00:00.000Z",
+    readingTimeMinutes: 4,
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Twickehnam_Pitch.jpg/1280px-Twickehnam_Pitch.jpg",
+    imageAlt: "Twickenham Stadium rugby pitch in London ready for matchday",
+    imageCredit: "Pete Baugh \xB7 Wikimedia Commons (CC BY 2.0)",
+    imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Twickehnam_Pitch.jpg",
+    sections: [
+      {
+        heading: "From Six Nations to Gallagher Premiership & URC",
+        paragraphs: [
+          "While Six Nations fixtures air across terrestrial UK channels, full domestic and southern-hemisphere rugby\u2014including Gallagher Premiership Rugby, Investec Champions Cup, United Rugby Championship, and The Rugby Championship\u2014is spread across TNT Sports, Premier Sports, and Sky Sports.",
+          "Bringing all UK, Irish, French, and New Zealand sports channels into one clean EPG lets rugby supporters jump straight from a Twickenham international to Super Rugby Pacific without missing a kick."
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "Covers Six Nations, Premiership Rugby, Champions Cup, URC, and Southern Hemisphere tests.",
+      "Includes UK BBC, ITV, TNT Sports, Premier Sports, and international rugby feeds.",
+      "High-definition 50fps streams keep every scrum, lineout, and try replay razor sharp."
+    ],
+    faqs: [
+      {
+        question: "Can I watch Super Rugby and Autumn Internationals too?",
+        answer: "Yes, Sky Sports Action, TNT Sports, and international NZ/AU sports networks are all included."
+      }
+    ],
+    isAutoGenerated: false,
+    sourceType: "editorial"
+  },
+  {
+    id: "blog-cricket-lords-wimbledon-summer",
+    slug: "england-test-cricket-lords-and-wimbledon-4k-streaming-guide",
+    title: "Summer of British Sport: Streaming England Test Cricket at Lord\u2019s & Wimbledon in 4K HDR",
+    subtitle: "Ball-by-ball Test cricket, The Hundred, IPL, and Centre Court tennis \u2014 all in crystal-clear Ultra HD on every screen.",
+    category: "Cricket & Tennis",
+    excerpt: "British summers are defined by five-day Test matches at Lord\u2019s and fortnight-long Wimbledon drama. Learn how to watch every over and every set in 4K with Sky Sports Cricket and global sports feeds.",
+    metaDescription: "Watch England Test Cricket at Lords, Sky Sports Cricket, IPL, and Wimbledon tennis live in 4K Ultra HD across all devices.",
+    targetKeyword: "Sky Sports Cricket 4K IPTV",
+    secondaryKeywords: [
+      "watch England Test Cricket live",
+      "Wimbledon 4K HDR streaming",
+      "cricket IPTV UK Pakistan India"
+    ],
+    tags: ["Cricket", "Lords", "Sky Sports Cricket", "Wimbledon", "Tennis"],
+    author: "Royal British IPTV Editorial Desk",
+    publishedAt: "2026-12-01T09:30:00.000Z",
+    readingTimeMinutes: 5,
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Lords_Test_Match%2C_England_v_NZ_Score_Board.jpg/1280px-Lords_Test_Match%2C_England_v_NZ_Score_Board.jpg",
+    imageAlt: "England Test Match cricket at Lords Cricket Ground in London",
+    imageCredit: "Francium12 \xB7 Wikimedia Commons (CC BY-SA 3.0)",
+    imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Lords_Test_Match,_England_v_NZ_Score_Board.jpg",
+    sections: [
+      {
+        heading: "Every Format of Cricket: Tests, ODIs, T20 World Cups & Franchise Leagues",
+        paragraphs: [
+          "Whether you follow England\u2019s Bazball Test summers at Lord\u2019s, Edgbaston, and The Oval or global franchise tournaments like the IPL, PSL, BBL, and The Hundred, having Sky Sports Cricket alongside PTV Sports, Ten Sports, Willow Cricket, and Star Sports in one playlist means you never miss a single delivery."
+        ],
+        bullets: [
+          "Sky Sports Cricket UHD & Main Event for all England home Tests and Ashes series",
+          "Global cricket bouquet including Willow HD, Star Sports, PTV Sports, and SuperSport Cricket",
+          "Wimbledon BBC UHD plus Eurosport & Sky Sports Tennis for Grand Slams and ATP/WTA Tours"
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "Complete UK and international cricket coverage from Test matches to T20 franchise leagues.",
+      "All four tennis Grand Slams covered across BBC, Eurosport, and Sky Sports Tennis.",
+      "Mobile-friendly streaming lets you follow Test sessions from work or while travelling."
+    ],
+    faqs: [
+      {
+        question: "Are Pakistani and Indian cricket channels included alongside UK Sky Sports Cricket?",
+        answer: "Yes! Our global catalog includes UK Sky Sports Cricket plus Pakistan, India, Australia, and South Africa sports channels."
+      }
+    ],
+    isAutoGenerated: false,
+    sourceType: "editorial"
+  },
+  {
+    id: "blog-lowkd-saturday-3pm-blackout-firestick-uk",
+    slug: "watch-saturday-3pm-premier-league-blackout-games-firestick-4k-max-uk",
+    title: "How to Watch Saturday 3pm Premier League Blackout Games on Firestick 4K Max",
+    subtitle: "Access international English-commentary 3pm kick-offs in smooth 50fps/60fps without lag on Amazon Fire TV.",
+    category: "Premier League",
+    excerpt: "UK broadcasters cannot air Saturday 3pm Premier League fixtures live due to the Article 48 blackout rule. Learn how UK fans tune into international English-commentary feeds on Firestick 4K Max with clean EPG schedules.",
+    metaDescription: "Step-by-step guide to watching Saturday 3pm Premier League blackout matches on Firestick 4K Max in the UK with 50fps English commentary and zero buffering.",
+    targetKeyword: "watch Saturday 3pm Premier League Firestick 4K UK",
+    secondaryKeywords: [
+      "Premier League 3pm blackout channels UK",
+      "Firestick 4K Max 50fps football settings",
+      "Peacock Optus Sport Supersport UK IPTV"
+    ],
+    tags: ["Premier League", "Saturday 3pm", "Firestick 4K Max", "UK Sports", "Low-KD Guide"],
+    author: "Royal British IPTV Editorial Desk",
+    publishedAt: "2026-12-11T15:30:00.000Z",
+    readingTimeMinutes: 5,
+    imageUrl: "/assets/images/hero_premier_league_1792306503169.jpg",
+    imageAlt: "Premier League Saturday 3pm football match broadcast in 4K UHD on Firestick",
+    imageCredit: "Royal British IPTV UK Editorial Photography",
+    imageSourceUrl: "https://royalbritishiptv.com/iptv-uk-1/blog",
+    sections: [
+      {
+        heading: "Why Saturday 3pm Matches Require International English Feeds",
+        paragraphs: [
+          "Under the longstanding UK Saturday afternoon television blackout (2:45pm to 5:15pm), Sky Sports and TNT Sports cannot televise traditional 3pm Premier League fixtures domestically\u2014even when four or five crucial matches kick off simultaneously.",
+          "International rights holders such as USA Network, Peacock, Optus Sport, Hub Premier, Astro SuperSport, and SuperSport Premier League broadcast every single 3pm match live with full English commentary and crisp 1080p/4K stadium feeds."
+        ],
+        bullets: [
+          "Dedicated Premier League Hub category groups every 3pm fixture by club name 30 minutes before kick-off",
+          "Backup English-commentary streams across US, Canadian, Australian, and South African sports bouquets",
+          "Full 7-day Electronic Programme Guide (EPG) showing exact kick-off times in UK GMT/BST"
+        ]
+      },
+      {
+        heading: "Best Firestick 4K Max Display & Player Settings for 3pm Kick-Offs",
+        paragraphs: [
+          "To eliminate motion judder when a goalkeeper launches a 60-yard pass, open Fire TV Settings > Display & Sounds > Display > Video Resolution and enable Match Original Frame Rate. Pair this with TiviMate or IPTV Smarters Pro hardware decoding enabled.",
+          "Connecting via a 5GHz Wi-Fi band or an inexpensive USB Ethernet adapter keeps your matchday bitrate steady even on busy Saturday afternoons across BT, Sky, or Virgin Media broadband."
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "Every Saturday 3pm Premier League fixture is available via international English-commentary channels.",
+      "Enabling Match Original Frame Rate on Firestick 4K Max prevents judder on 50fps/60fps football.",
+      "Start a free 6-hour trial via WhatsApp (+44-7418-378240) to test 3pm kick-offs live before subscribing."
+    ],
+    faqs: [
+      {
+        question: "Do the Saturday 3pm feeds have English commentary?",
+        answer: "Yes, international Premier League feeds from Peacock, Astro SuperSport, Hub Premier, and SuperSport carry official Premier League Productions English commentary."
+      },
+      {
+        question: "Can I test a Saturday 3pm fixture before buying a plan?",
+        answer: "Yes! Request a free 6-hour test pass on WhatsApp (+44-7418-378240) about 20 minutes before kick-off."
+      }
+    ],
+    isAutoGenerated: false,
+    sourceType: "editorial"
+  },
+  {
+    id: "blog-lowkd-tivimate-50fps-sky-sports-uhd-settings",
+    slug: "best-tivimate-50fps-buffer-settings-sky-sports-uhd-uk-broadband",
+    title: "Best TiviMate 50fps & Buffer Settings for Sky Sports UHD on UK Broadband",
+    subtitle: "Fix micro-stutters, audio sync drift, and peak-time ISP throttling on BT, Sky, Virgin Media, and TalkTalk.",
+    category: "IPTV Guides",
+    excerpt: "Fine-tuning TiviMate on Android TV, Nvidia Shield, or Firestick takes less than two minutes and transforms how 50fps Sky Sports Main Event UHD and TNT Sports Ultimate look on 4K televisions.",
+    metaDescription: "Copy our exact TiviMate buffer size, AFR frame-rate, and hardware decoder settings for smooth 50fps Sky Sports UHD streaming on UK broadband.",
+    targetKeyword: "TiviMate 50fps Sky Sports UHD settings UK",
+    secondaryKeywords: [
+      "best TiviMate buffer size UK IPTV",
+      "stop IPTV buffering BT Virgin Media",
+      "TiviMate hardware decoder audio passthrough"
+    ],
+    tags: ["TiviMate", "Sky Sports UHD", "50fps", "Anti-Buffering", "UK Broadband"],
+    author: "Royal British IPTV Editorial Desk",
+    publishedAt: "2026-12-11T14:45:00.000Z",
+    readingTimeMinutes: 6,
+    imageUrl: "/assets/images/devices_streaming_setup_1792306504547.jpg",
+    imageAlt: "Smart TV and streaming stick configured with TiviMate 50fps UHD settings",
+    imageCredit: "Royal British IPTV UK Editorial Photography",
+    imageSourceUrl: "https://royalbritishiptv.com/iptv-uk-1/blog",
+    sections: [
+      {
+        heading: "Optimal TiviMate Playback Configuration for UK 50Hz Sports",
+        paragraphs: [
+          "UK sports broadcasters transmit live football, rugby, and Formula 1 at 50 frames per second (50fps) rather than 60fps. If your streaming device stays locked at 60Hz, you will notice subtle pan-shot judder across the pitch.",
+          "Inside TiviMate, go to Settings > Playback > Auto Frame Rate (AFR) and toggle ON both AFR and Switch Screen Resolution. Set Buffer Size to Small or None on fibre lines above 50 Mbps for fastest zapping, or Medium on busy household Wi-Fi."
+        ],
+        bullets: [
+          "Video Decoder: Hardware (reduces CPU heat and dropped frames on 4K HEVC streams)",
+          "Audio Decoder: Hardware with Audio Passthrough enabled for Dolby Digital 5.1 soundbars",
+          "Output Format: MPEG-TS for live channels in Xtream Codes API settings for instant lock-on"
+        ]
+      },
+      {
+        heading: "Dealing with Peak Matchday UK ISP Throttling",
+        paragraphs: [
+          "During blockbuster Sunday 4:30pm Super Sunday matches, some UK broadband providers inspect traffic signatures or route connections through congested peering nodes. Switching DNS to Cloudflare (1.1.1.1) or using a UK-optimised WireGuard server resolves routing dips immediately.",
+          "Royal British IPTV UK also maintains redundant UK & EU edge nodes so our WhatsApp engineers can switch your routing profile within minutes if needed."
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "Turn on Auto Frame Rate (AFR) in TiviMate to match native UK 50fps sports broadcasts.",
+      "Use Hardware Video Decoding and Small/Medium buffer size for rapid channel switching.",
+      "Message our London WhatsApp team (+44-7418-378240) anytime for a personalised TiviMate setup check."
+    ],
+    faqs: [
+      {
+        question: "Should I set TiviMate buffer size to Very Large for 4K football?",
+        answer: "No\u2014Very Large delays channel switching and increases live score delay. Small or Medium works best on UK fibre broadband."
+      },
+      {
+        question: "Is Xtream Codes better than M3U inside TiviMate?",
+        answer: "Yes, Xtream Codes loads the 7-day EPG, live sports categories, and 15,739+ movies & series significantly faster than a single raw M3U file."
+      }
+    ],
+    isAutoGenerated: false,
+    sourceType: "editorial"
+  },
+  {
+    id: "blog-lowkd-efl-championship-sky-sports-plus-red-button",
+    slug: "stream-efl-championship-sky-sports-plus-midweek-red-button-matches-hd",
+    title: "How to Stream EFL Championship & Sky Sports+ Midweek Red Button Matches in HD",
+    subtitle: "Follow every Tuesday and Wednesday night Championship, League One, and League Two fixture across Britain.",
+    category: "Premier League",
+    excerpt: "With over 1,000 EFL matches broadcast on Sky Sports+ every season, finding your Championship, League One, or League Two club on midweek nights has never been easier when every Red Button stream is indexed clearly.",
+    metaDescription: "Watch every EFL Championship, League One, and League Two midweek Sky Sports+ Red Button match live in HD across Firestick, Smart TV, and mobile.",
+    targetKeyword: "stream EFL Championship Sky Sports Plus red button UK",
+    secondaryKeywords: [
+      "watch League One League Two live UK",
+      "Sky Sports Plus IPTV channels list",
+      "EFL Carabao Cup live stream HD"
+    ],
+    tags: ["EFL Championship", "Sky Sports+", "League One", "League Two", "Carabao Cup"],
+    author: "Royal British IPTV Editorial Desk",
+    publishedAt: "2026-12-11T13:50:00.000Z",
+    readingTimeMinutes: 5,
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/d/dc/Fans_at_Wembley_-_England_versus_Ghana.jpg",
+    imageAlt: "Packed British football stadium for EFL Championship and play-off matchday",
+    imageCredit: "philosophyfootball \xB7 Wikimedia Commons (CC BY 2.0)",
+    imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Fans_at_Wembley_-_England_versus_Ghana.jpg",
+    sections: [
+      {
+        heading: "How Sky Sports+ Replaced Traditional Red Button Feeds",
+        paragraphs: [
+          "Sky Sports+ expanded EFL coverage dramatically\u2014airing all 72 Football League clubs on opening weekend, midweek rounds, bank holiday fixtures, and every single Carabao Cup tie from Round One right through to Wembley.",
+          "Instead of hunting through clunky satellite menus, Royal British IPTV UK organises dedicated EFL Championship, League One, League Two, and Sky Sports+ numbered event channels with fixture titles updated ahead of every kick-off."
+        ],
+        bullets: [
+          "Dedicated EFL Club & Sky Sports+ Live Event bouquet updated before every matchday",
+          "Covers Championship promotion battles, League One derbies, League Two fixtures, and EFL Trophy",
+          "Crystal-clear 1080p 50fps feeds compatible with Firestick, Samsung/LG TVs, and Apple TV"
+        ]
+      },
+      {
+        heading: "Never Miss Play-Off Semi-Finals or Midweek Promotion Deciders",
+        paragraphs: [
+          "Supporters of Leeds, Sheffield United, Sunderland, Middlesbrough, Coventry, Birmingham, Wrexham, and every Football League side can favourite the EFL Live Events folder in TiviMate or Smarters Pro to pull up their club in two remote clicks."
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "Every Sky Sports+ EFL Championship, League One, League Two, and Carabao Cup stream is included.",
+      "Channel titles display the exact match pairing on matchdays so you never have to guess stream numbers.",
+      "Ask on WhatsApp (+44-7418-378240) for a free 6-hour trial on Tuesday or Wednesday match nights."
+    ],
+    faqs: [
+      {
+        question: "Are League One and League Two midweek Sky Sports+ fixtures included?",
+        answer: "Yes, all televised EFL Championship, League One, League Two, and Carabao Cup fixtures appear in our dedicated EFL / Sky Sports+ live event section."
+      },
+      {
+        question: "Can I watch EFL matches on two TVs in the same house?",
+        answer: "Yes! Add up to 4 devices to any subscription plan with 20% off every extra device automatically."
+      }
+    ],
+    isAutoGenerated: false,
+    sourceType: "editorial"
+  },
+  {
+    id: "blog-lowkd-formula-1-sprint-onboard-driver-cameras-4k",
+    slug: "watch-formula-1-sprint-weekends-sky-f1-onboard-driver-cameras-4k-uk",
+    title: "Watch Formula 1 Sprint Weekends & Sky F1 Onboard Driver Cameras in 4K UHD",
+    subtitle: "Track Lewis Hamilton, Lando Norris, and George Russell from FP1 through Sprint Shootout and Grand Prix Sunday.",
+    category: "Formula 1",
+    excerpt: "Formula 1 Sprint weekends pack qualifying and wheel-to-wheel racing into every single day from Friday to Sunday. Discover how UK motorsport fans stream Sky Sports F1 UHD plus Pit Lane and driver onboard cams.",
+    metaDescription: "Watch Formula 1 Sprint weekends, Sky Sports F1 4K UHD, and F1 TV onboard driver cameras live in the UK at 50fps on Smart TV and Firestick.",
+    targetKeyword: "watch Formula 1 onboard driver cameras 4K UK",
+    secondaryKeywords: [
+      "Sky Sports F1 4K UHD live UK",
+      "F1 Sprint weekend schedule streaming",
+      "Formula 1 50fps IPTV Firestick"
+    ],
+    tags: ["Formula 1", "Sky Sports F1", "4K UHD", "Sprint Weekend", "Onboard Cams"],
+    author: "Royal British IPTV Editorial Desk",
+    publishedAt: "2026-12-11T12:40:00.000Z",
+    readingTimeMinutes: 5,
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Lewis_Hamilton_2013_Britain_Race.jpg/1280px-Lewis_Hamilton_2013_Britain_Race.jpg",
+    imageAlt: "Formula 1 race car speeding through corner during British Grand Prix",
+    imageCredit: "Tim Carey \xB7 Wikimedia Commons (CC BY 2.0)",
+    imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Lewis_Hamilton_2013_Britain_Race.jpg",
+    sections: [
+      {
+        heading: "Full Sky Sports F1 UHD Plus Multi-Angle Motorsport Coverage",
+        paragraphs: [
+          "Modern Formula 1 coverage is about far more than the main world feed. British motorsport fans love watching Ted\u2019s Notebook, Martin Brundle\u2019s grid walk, live pit-wall timing, and onboard helmet cameras through Eau Rouge, Maggotts & Becketts, and Monaco.",
+          "Our UK & Motorsport bouquet delivers Sky Sports F1 HD/4K UHD alongside F1 Live alternate feeds, MotoGP on TNT Sports, IndyCar, and British Touring Car Championship (BTCC) coverage all in one place."
+        ],
+        bullets: [
+          "Sky Sports F1 UHD (3840x2160) & Main Event UHD for every Grand Prix and Sprint race",
+          "Full weekend schedule: FP1, Sprint Qualifying, Sprint Race, Grand Prix Qualifying, and Race Day",
+          "50fps high-bitrate video keeps 200mph kerbs, DRS zones, and timing towers razor sharp"
+        ]
+      },
+      {
+        heading: "Pairing Main Race Feed with Multi-Device Onboard Viewing",
+        paragraphs: [
+          "With our multi-device discount (20% off every extra connection up to 4 devices), you can run Sky Sports F1 UHD on your living-room 4K TV while keeping live driver onboards or timing feeds open on an iPad beside you."
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "Includes Sky Sports F1 UHD, F1 alternate feeds, MotoGP, BTCC, and IndyCar.",
+      "Ideal for multi-screen Grand Prix Sundays with 20% off every additional device.",
+      "Claim a free 6-hour test on WhatsApp (+44-7418-378240) during any qualifying or race session."
+    ],
+    faqs: [
+      {
+        question: "Does Sky Sports F1 include pre-race grid walks and post-race analysis?",
+        answer: "Yes, it is the complete 24/7 Sky Sports F1 UK channel including every practice, qualifying, grid walk, and post-race show."
+      },
+      {
+        question: "Are MotoGP and World Superbikes included too?",
+        answer: "Yes, TNT Sports 1\u20134 and Eurosport UK cover every MotoGP, Moto2, Moto3, and WSBK race weekend."
+      }
+    ],
+    isAutoGenerated: false,
+    sourceType: "editorial"
+  },
+  {
+    id: "blog-lowkd-six-nations-premiership-rugby-samsung-lg-tv",
+    slug: "watch-six-nations-premiership-rugby-live-samsung-lg-smart-tv-uk",
+    title: "How to Watch Six Nations & Premiership Rugby Live on Samsung & LG Smart TVs",
+    subtitle: "Set up IBO Player or IPTV Smarters directly on Tizen and webOS TVs with zero extra boxes required.",
+    category: "Rugby",
+    excerpt: "You do not need an extra set-top box to enjoy Gallagher Premiership Rugby, Investec Champions Cup, URC, and Six Nations rugby on your living-room Samsung or LG Smart TV. Follow our 3-minute native app setup.",
+    metaDescription: "Watch Six Nations, Gallagher Premiership Rugby, URC, and Champions Cup live in HD & 4K directly on Samsung Tizen and LG webOS Smart TVs.",
+    targetKeyword: "watch Six Nations rugby Samsung LG Smart TV UK",
+    secondaryKeywords: [
+      "Gallagher Premiership Rugby TNT Sports Smart TV",
+      "Premier Sports URC Champions Cup LG TV",
+      "IBO Player UK rugby setup"
+    ],
+    tags: ["Rugby", "Six Nations", "Premiership Rugby", "Samsung TV", "LG Smart TV"],
+    author: "Royal British IPTV Editorial Desk",
+    publishedAt: "2026-12-11T11:30:00.000Z",
+    readingTimeMinutes: 4,
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Twickehnam_Pitch.jpg/1280px-Twickehnam_Pitch.jpg",
+    imageAlt: "Twickenham rugby stadium ready for Six Nations and Premiership clash",
+    imageCredit: "Pete Baugh \xB7 Wikimedia Commons (CC BY 2.0)",
+    imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Twickehnam_Pitch.jpg",
+    sections: [
+      {
+        heading: "Every UK & European Rugby Broadcaster Inside One Smart TV App",
+        paragraphs: [
+          "Rugby union rights in Britain are split across BBC and ITV (Six Nations), TNT Sports (Gallagher Premiership Rugby & Autumn Nations Series), and Premier Sports (Investec Champions Cup, Challenge Cup, URC, and Top 14).",
+          "By installing IBO Player Pro, SmartOne IPTV, or IPTV Smarters directly from the Samsung Smart Hub or LG Content Store, you can flick between Twickenham, Murrayfield, Thomond Park, and Allianz Stadium with your regular TV remote."
+        ],
+        bullets: [
+          "BBC One, ITV1, S4C, TNT Sports 1\u20134, Premier Sports 1\u20132, and Sky Sports Action included",
+          "No external Firestick required\u2014runs natively on Samsung Tizen (2018+) and LG webOS (4.0+)",
+          "Includes southern-hemisphere Super Rugby Pacific and Rugby Championship via Sky Sport NZ feeds"
+        ]
+      },
+      {
+        heading: "Quick 3-Step Samsung & LG Smart TV Activation",
+        paragraphs: [
+          "Download IBO Player Pro or IPTV Smarters from your TV app store, note the MAC address or open Xtream Codes login, and message our WhatsApp support desk (+44-7418-378240). Our UK technicians load your playlist remotely or send your instant credentials in under 3 minutes."
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "Watch Six Nations, Premiership Rugby, URC, Champions Cup, and Super Rugby in one TV app.",
+      "Works directly on Samsung Tizen and LG webOS without buying extra hardware.",
+      "Free 6-hour Smart TV test pass available anytime via WhatsApp (+44-7418-378240)."
+    ],
+    faqs: [
+      {
+        question: "Does Premier Sports cover both URC and Investec Champions Cup?",
+        answer: "Yes, Premier Sports 1, Premier Sports 2, and Premier Sports Rugby carry live URC, Champions Cup, and French Top 14 matches."
+      },
+      {
+        question: "Can you help upload the playlist to my Samsung or LG TV?",
+        answer: "Yes! Send your app MAC address or device key on WhatsApp (+44-7418-378240) and our engineer will configure it for you."
+      }
+    ],
+    isAutoGenerated: false,
+    sourceType: "editorial"
+  },
+  {
+    id: "blog-lowkd-cheltenham-grand-national-racing-tv-uk",
+    slug: "watch-cheltenham-festival-grand-national-racing-tv-sky-sports-racing-4k",
+    title: "Watch Cheltenham Festival, Grand National & Racing TV Live in 4K Across the UK",
+    subtitle: "Follow every UK & Irish racecourse on ITV Racing, Racing TV, and Sky Sports Racing with ultra-low delay.",
+    category: "UK Trending",
+    excerpt: "From the Cheltenham Roar and Aintree Grand National to Royal Ascot and daily jumps & flat cards across Britain and Ireland, learn how horse racing fans stream every furlong live with minimal broadcast latency.",
+    metaDescription: "Stream Cheltenham Festival, Aintree Grand National, Royal Ascot, Racing TV, and Sky Sports Racing live in HD/4K across all UK devices.",
+    targetKeyword: "watch Racing TV Sky Sports Racing live UK IPTV",
+    secondaryKeywords: [
+      "Cheltenham Festival live stream 4K UK",
+      "Grand National Aintree IPTV channels",
+      "low latency UK horse racing streams"
+    ],
+    tags: ["Horse Racing", "Cheltenham Festival", "Grand National", "Racing TV", "Sky Sports Racing"],
+    author: "Royal British IPTV Editorial Desk",
+    publishedAt: "2026-12-11T10:15:00.000Z",
+    readingTimeMinutes: 4,
+    imageUrl: "/assets/images/friends_sports_viewing_1792306503581.jpg",
+    imageAlt: "British sports fans watching live UK racing and matchday broadcast on 4K TV",
+    imageCredit: "Royal British IPTV UK Editorial Photography",
+    imageSourceUrl: "https://royalbritishiptv.com/iptv-uk-1/blog",
+    sections: [
+      {
+        heading: "Every British & Irish Racecourse in One Dedicated Bouquet",
+        paragraphs: [
+          "Serious horse racing followers in the UK know that terrestrial ITV Racing only covers selected feature cards. Watching every daily meeting at Newmarket, York, Sandown, Leopardstown, Punchestown, Ascot, and Doncaster requires both Racing TV and Sky Sports Racing.",
+          "Our UK Sports section includes Racing TV HD, Sky Sports Racing HD, ITV1 & ITV4 HD, plus dedicated low-latency feeds so you watch the final fence and photo-finish results without frustrating lag."
+        ],
+        bullets: [
+          "Full 365-day coverage of all 59 British racecourses and all 26 Irish racecourses",
+          "Major festivals: Cheltenham Gold Cup, Aintree Grand National, Royal Ascot, Glorious Goodwood & York Ebor",
+          "Watch seamlessly on iPhone, iPad, Android mobile, Firestick, or living-room Smart TV"
+        ]
+      },
+      {
+        heading: "Reducing Stream Latency on Race Day",
+        paragraphs: [
+          "In TiviMate or IPTV Smarters Pro, select MPEG-TS stream format and set your buffer size to None or Small to shave several seconds off live stream delay during major jumps and flat races."
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "Includes Racing TV HD, Sky Sports Racing HD, ITV1, and ITV4 for complete UK & Irish racing.",
+      "Low-latency UK servers keep photo finishes crisp and smooth on mobile or TV.",
+      "Message WhatsApp (+44-7418-378240) to activate a free 6-hour trial before the first race of the card."
+    ],
+    faqs: [
+      {
+        question: "Are Irish racing meetings from Leopardstown and Punchestown included?",
+        answer: "Yes! Racing TV covers all 26 Irish racecourses alongside its 34 British tracks."
+      },
+      {
+        question: "Can I watch Racing TV on my mobile while away from home?",
+        answer: "Yes, our Xtream Codes login works on iOS, Android, laptops, and Smart TVs over Wi-Fi, 4G, or 5G."
+      }
+    ],
+    isAutoGenerated: false,
+    sourceType: "editorial"
+  },
+  {
+    id: "blog-lowkd-ufc-fight-night-prelims-uk-firestick",
+    slug: "watch-ufc-fight-night-prelims-main-cards-uk-no-buffering-firestick",
+    title: "How to Watch UFC Fight Night Prelims & Main Cards in the UK Without Buffering",
+    subtitle: "Catch early prelims, numbered UFC PPV cards, and UK boxing nights at 3am GMT in rock-solid 60fps.",
+    category: "Boxing & UFC",
+    excerpt: "Staying up until 3am UK time for a Las Vegas UFC main event only to suffer a frozen stream is every fight fan\u2019s nightmare. Here is how to get rock-solid 60fps UFC & boxing fight night reliability on Firestick and Smart TV.",
+    metaDescription: "Watch UFC Fight Night early prelims, TNT Sports UFC main cards, and UK boxing PPV events live on Firestick with zero buffering.",
+    targetKeyword: "watch UFC Fight Night UK no buffering Firestick",
+    secondaryKeywords: [
+      "UFC prelims TNT Sports UK stream",
+      "watch UFC PPV events 60fps UK",
+      "British boxing DAZN Sky Sports Box Office"
+    ],
+    tags: ["UFC", "Fight Night", "TNT Sports", "Boxing PPV", "60fps"],
+    author: "Royal British IPTV Editorial Desk",
+    publishedAt: "2026-12-11T09:10:00.000Z",
+    readingTimeMinutes: 5,
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/KSI_vs_Fury_during_their_boxing_match.jpg/1280px-KSI_vs_Fury_during_their_boxing_match.jpg",
+    imageAlt: "Packed British arena during live boxing and UFC fight night main event",
+    imageCredit: "GhaziTwaissi \xB7 Wikimedia Commons (CC BY-SA 4.0)",
+    imageSourceUrl: "https://commons.wikimedia.org/wiki/File:KSI_vs_Fury_during_their_boxing_match.jpg",
+    sections: [
+      {
+        heading: "Early Prelims, Main Card & Dedicated Fight Night Backup Streams",
+        paragraphs: [
+          "UFC broadcasts split across UFC Fight Pass (early prelims), TNT Sports 1/2 in the UK, and ESPN+ / PPV in North America. When a huge title fight starts, lower-tier servers collapse under sudden viewer spikes.",
+          "Royal British IPTV UK runs dedicated UK Fight Night & PPV event channels alongside TNT Sports 1\u20134, Sky Sports Box Office, and DAZN UK\u2014giving you at least three independent HD/4K 60fps backups for every major card."
+        ],
+        bullets: [
+          "Dedicated PPV & Fight Night category updated 24 hours ahead of every Saturday UFC and boxing event",
+          "Includes UFC Early Prelims, Main Prelims, Main Card, and post-fight press conference",
+          "60fps high-motion encoding keeps fast jabs, takedowns, and knockout replays crystal clear"
+        ]
+      },
+      {
+        heading: "Simple Pre-Fight Checklist for Zero-Freeze Main Events",
+        paragraphs: [
+          "Restart your Firestick or TV box 30 minutes before the main card, clear app cache in Settings > Applications, and bookmark both the TNT Sports UK channel and the PPV Backup channel in your Favourites list."
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "Covers every UFC Fight Night, numbered PPV, DAZN UK boxing card, and Sky Sports Box Office event.",
+      "Multiple independent 60fps backup streams prevent peak-hour freezes during title fights.",
+      "Request a free 6-hour trial via WhatsApp (+44-7418-378240) to test fight night quality firsthand."
+    ],
+    faqs: [
+      {
+        question: "Are numbered UFC PPV events and UK boxing PPVs included at no extra charge?",
+        answer: "Yes! Every subscription includes our live PPV & Fight Night bouquet with zero extra per-event fees."
+      },
+      {
+        question: "Can I watch the early prelims before TNT Sports coverage starts?",
+        answer: "Yes, our UFC Fight Night event streams carry early prelims right through to the main event."
+      }
+    ],
+    isAutoGenerated: false,
+    sourceType: "editorial"
+  },
+  {
+    id: "blog-lowkd-world-snooker-crucible-uk-championship-guide",
+    slug: "watch-world-snooker-championship-crucible-uk-championship-live-tv-guide",
+    title: "Watch World Snooker Crucible & UK Championship Live: Complete UK TV Guide",
+    subtitle: "Follow every frame across Table 1 and Table 2 from York Barbican, Alexandra Palace, and Sheffield.",
+    category: "Cricket & Tennis",
+    excerpt: "Snooker\u2019s Triple Crown\u2014the UK Championship, The Masters, and the World Snooker Championship at the Crucible\u2014splits sessions across BBC, Eurosport, and TNT Sports. Discover how to watch both tables seamlessly in HD.",
+    metaDescription: "Complete UK guide to watching World Snooker Championship at the Crucible, UK Championship, and Masters live across BBC, Eurosport, and TNT Sports.",
+    targetKeyword: "watch World Snooker Championship Crucible live UK",
+    secondaryKeywords: [
+      "UK Championship snooker live channels",
+      "Eurosport TNT Sports snooker Table 1 Table 2",
+      "snooker Masters Alexandra Palace stream"
+    ],
+    tags: ["Snooker", "Crucible", "UK Championship", "Eurosport", "BBC Sport"],
+    author: "Royal British IPTV Editorial Desk",
+    publishedAt: "2026-12-10T18:20:00.000Z",
+    readingTimeMinutes: 4,
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Centre_Court_Scoreboard.JPG/1280px-Centre_Court_Scoreboard.JPG",
+    imageAlt: "Classic British championship arena scoreboard during live televised tournament",
+    imageCredit: "Clavecin \xB7 Wikimedia Commons (Public domain)",
+    imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Centre_Court_Scoreboard.JPG",
+    sections: [
+      {
+        heading: "How to Follow Both Tables During Triple Crown & Home Nations Events",
+        paragraphs: [
+          "British snooker fans often run into a familiar annoyance: BBC switches away from a tense deciding frame for the evening news, or your favourite player is competing on Table 2 while only Table 1 is on free-to-air TV.",
+          "Having BBC One, BBC Two, BBC Red Button, Eurosport 1 & 2, TNT Sports, and ITV4 in a single EPG lets you follow every session from morning break-off to midnight deciders without interruption."
+        ],
+        bullets: [
+          "Complete Triple Crown: World Snooker Championship (Crucible), UK Championship (York), and The Masters",
+          "All Home Nations Series (English, Scottish, Welsh & Northern Ireland Open) plus Champion of Champions on ITV4",
+          "Sharp 1080p/4K colour accuracy makes subtle baize angles and red clusters easy to read on large screens"
+        ]
+      },
+      {
+        heading: "Split-Screen Table 1 & Table 2 Viewing on Smart TV & Firestick",
+        paragraphs: [
+          "Using TiviMate\u2019s Multi-View feature, snooker fans can open BBC Two on the left and Eurosport 2 on the right during the opening week of the Crucible so you never miss a maximum 147 break on the neighbouring table."
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "Covers every Triple Crown, Home Nations, and World Snooker Tour ranking event live.",
+      "Includes BBC One/Two, BBC Red Button, Eurosport 1 & 2, TNT Sports, and ITV4.",
+      "Test live snooker coverage free for 6 hours via WhatsApp (+44-7418-378240)."
+    ],
+    faqs: [
+      {
+        question: "Are ITV4 tournaments like the Champion of Champions and Players Championship included?",
+        answer: "Yes, ITV1, ITV4 HD, BBC Red Button, Eurosport, and TNT Sports are all part of our UK channel lineup."
+      },
+      {
+        question: "Does the 7-day EPG show exact snooker session times?",
+        answer: "Yes, our UK EPG displays full afternoon and evening session listings across all UK sports channels."
+      }
+    ],
+    isAutoGenerated: false,
+    sourceType: "editorial"
+  },
+  {
+    id: "blog-lowkd-england-test-cricket-t20-multi-device-4k",
+    slug: "watch-england-test-cricket-t20-world-cup-4k-multi-device-uk",
+    title: "How to Watch England Test Cricket & T20 World Cup in 4K Across Multiple Devices",
+    subtitle: "Follow every session on Sky Sports Cricket UHD on your living-room TV and iPad simultaneously with 20% off extra screens.",
+    category: "Cricket & Tennis",
+    excerpt: "Five-day Test matches and international T20 tournaments rarely fit around a single sofa. Learn how UK cricket fans combine Sky Sports Cricket UHD, Willow HD, and Star Sports across up to 4 devices with 20% off every extra screen.",
+    metaDescription: "Watch England Test Cricket, The Ashes, IPL, and T20 World Cup live in 4K across up to 4 devices with 20% off each extra screen.",
+    targetKeyword: "watch England Test cricket 4K multi device UK",
+    secondaryKeywords: [
+      "Sky Sports Cricket UHD multi room IPTV",
+      "watch Ashes Test cricket on iPad Firestick",
+      "Willow Cricket PTV Sports Star Sports UK"
+    ],
+    tags: ["England Cricket", "Sky Sports Cricket", "Multi-Device", "T20 World Cup", "4K UHD"],
+    author: "Royal British IPTV Editorial Desk",
+    publishedAt: "2026-12-10T15:00:00.000Z",
+    readingTimeMinutes: 5,
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Lords_Test_Match%2C_England_v_NZ_Score_Board.jpg/1280px-Lords_Test_Match%2C_England_v_NZ_Score_Board.jpg",
+    imageAlt: "England Test cricket match scoreboard at Lords Cricket Ground in London",
+    imageCredit: "Francium12 \xB7 Wikimedia Commons (CC BY-SA 3.0)",
+    imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Lords_Test_Match,_England_v_NZ_Score_Board.jpg",
+    sections: [
+      {
+        heading: "From Lord\u2019s Morning Sessions to Overseas Winter Tours",
+        paragraphs: [
+          "England\u2019s cricket calendar runs twelve months a year\u2014from home Test series and The Hundred on Sky Sports Cricket to winter tours in Australia, India, Pakistan, South Africa, and the Caribbean on TNT Sports and international cricket networks.",
+          "Having Sky Sports Cricket UHD, TNT Sports, Willow Cricket, Star Sports, PTV Sports, and SuperSport Cricket inside a single subscription guarantees ball-by-ball coverage regardless of which broadcaster holds rights for a given tour."
+        ],
+        bullets: [
+          "Add 2, 3, or 4 simultaneous devices with an automatic 20% discount on every additional device",
+          "Watch Test sessions on the living-room 4K TV while a family member follows IPL or PSL on a tablet",
+          "Zero extra satellite boxes or multi-room cabling required\u2014just sign in via Xtream Codes"
+        ]
+      },
+      {
+        heading: "How Our 20% Multi-Device Discount Works",
+        paragraphs: [
+          "On any 6-month, 12-month, or 24-month plan, your first device is standard price and every extra device (up to 4 total) automatically receives 20% off. Select your device count on the Pricing section and send your order directly to our UK WhatsApp desk (+44-7418-378240)."
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "Complete coverage of England Tests, The Ashes, T20 World Cup, IPL, PSL, and The Hundred.",
+      "Save 20% automatically on every extra device (up to 4 simultaneous screens per household).",
+      "Try Sky Sports Cricket UHD free for 6 hours via WhatsApp (+44-7418-378240)."
+    ],
+    faqs: [
+      {
+        question: "Can two people watch different matches at the exact same time?",
+        answer: "Yes! With a 2-, 3-, or 4-device subscription, each screen streams independently\u2014for example, cricket on one TV and Premier League football on another."
+      },
+      {
+        question: "Does the 20% extra-device discount apply to the 12-month and 24-month plans?",
+        answer: "Yes, the 20% discount on each added device applies across all 6-month, 12-month, and 24-month packages."
+      }
+    ],
+    isAutoGenerated: false,
+    sourceType: "editorial"
+  },
+  {
+    id: "blog-lowkd-champions-league-multiview-tivimate-4-matches",
+    slug: "champions-league-europa-league-multiview-watch-4-matches-tivimate-uk",
+    title: "Champions League & Europa League Multi-View: Watch 4 Live Matches at Once on TiviMate",
+    subtitle: "Follow Arsenal, Liverpool, Man City, Aston Villa, and Celtic simultaneously on Tuesday, Wednesday & Thursday European nights.",
+    category: "Champions League",
+    excerpt: "Under the expanded UEFA league-phase format, up to 18 Champions League matches can kick off at 8pm on the final matchday. Learn how to configure 4-screen Multi-View on TiviMate with multi-device connections.",
+    metaDescription: "Step-by-step guide to watching 4 UEFA Champions League and Europa League live matches at once on TiviMate Multi-View in the UK.",
+    targetKeyword: "Champions League multiview 4 matches TiviMate UK",
+    secondaryKeywords: [
+      "watch multiple Champions League games at once",
+      "TNT Sports Amazon Prime UCL IPTV UK",
+      "TiviMate split screen Firestick 4K Max"
+    ],
+    tags: ["Champions League", "Europa League", "TiviMate Multi-View", "TNT Sports", "4K Football"],
+    author: "Royal British IPTV Editorial Desk",
+    publishedAt: "2026-12-10T12:15:00.000Z",
+    readingTimeMinutes: 5,
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Liverpool_Football_Club_-_geograph.org.uk_-_2662943.jpg/1280px-Liverpool_Football_Club_-_geograph.org.uk_-_2662943.jpg",
+    imageAlt: "Floodlit European Champions League night inside famous English football stadium",
+    imageCredit: "Peter Barr \xB7 Wikimedia Commons (CC BY-SA 2.0)",
+    imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Liverpool_Football_Club_-_geograph.org.uk_-_2662943.jpg",
+    sections: [
+      {
+        heading: "How to Launch 4-Screen Multi-View for European Nights",
+        paragraphs: [
+          "Tuesday, Wednesday, and Thursday European football nights feature simultaneous kick-offs across TNT Sports 1\u201310, Amazon Prime UK Tuesday top-pick feeds, and European broadcasters. Instead of flicking back and forth when a goal alert pings on your phone, TiviMate Multi-View lets you watch up to four matches on one screen.",
+          "Hold the OK/Select button while watching any Champions League channel, choose Multi-View > Add Screen, and pick your second, third, or fourth match. Use your remote arrows to highlight whichever match you want active audio from\u2014or press OK to expand a penalty shootout to full screen instantly."
+        ],
+        bullets: [
+          "Requires one active device connection per simultaneous Multi-View stream (add up to 4 devices at 20% off each)",
+          "Works smoothly on Firestick 4K Max, Nvidia Shield TV Pro, and modern Android TV boxes",
+          "Includes TNT Sports Ultimate 4K, TNT Sports 1\u201310, and Amazon Prime Video UK UCL event feeds"
+        ]
+      },
+      {
+        heading: "Recommended Broadband Speed for 2-Screen & 4-Screen European Nights",
+        paragraphs: [
+          "A single Full HD 50fps stream uses roughly 8\u201312 Mbps. For two simultaneous HD streams, any 35 Mbps+ fibre line is plenty; for full 4-screen Multi-View, we recommend at least 60\u201380 Mbps broadband and an Ethernet or 5GHz Wi-Fi connection."
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "Watch up to 4 Champions League, Europa League, or Conference League games simultaneously in TiviMate.",
+      "Switch live audio between matches in one click and expand key moments to full screen.",
+      "Order a 2- to 4-device plan on WhatsApp (+44-7418-378240) with 20% off every extra connection."
+    ],
+    faqs: [
+      {
+        question: "Do I need more than 1 device connection to use TiviMate Multi-View?",
+        answer: "Yes\u2014each simultaneous live channel inside Multi-View uses one connection, so a 2-device plan powers 2-screen split view and a 4-device plan powers full 4-screen Multi-View."
+      },
+      {
+        question: "Are Tuesday Amazon Prime UK Champions League games included alongside TNT Sports?",
+        answer: "Yes! Both TNT Sports 1\u201310 and Amazon Prime UK Champions League live event streams are included in our UK Sports lineup."
+      }
+    ],
+    isAutoGenerated: false,
+    sourceType: "editorial"
+  }
+];
+
+// server/geminiKeyPool.ts
+import { GoogleGenAI } from "@google/genai";
+var QUOTA_COOLDOWN_MS = 60 * 60 * 1e3;
+var INVALID_KEY_COOLDOWN_MS = 24 * 60 * 60 * 1e3;
+var activeIndex = 0;
+var exhaustedUntil = /* @__PURE__ */ new Map();
+function parseGeminiApiKeys(env = process.env) {
+  const ordered = [];
+  const seen = /* @__PURE__ */ new Set();
+  const addKey = (raw) => {
+    if (!raw) return;
+    const trimmed = raw.trim().replace(/^["']|["']$/g, "");
+    if (!trimmed || seen.has(trimmed)) return;
+    seen.add(trimmed);
+    ordered.push(trimmed);
+  };
+  if (env.GEMINI_API_KEYS) {
+    for (const part of env.GEMINI_API_KEYS.split(/[\s,;]+/)) {
+      addKey(part);
+    }
+  }
+  addKey(env.GEMINI_API_KEY);
+  const numberedEntries = [];
+  for (const [key, value] of Object.entries(env)) {
+    const match = /^GEMINI_API_KEY_(\d+)$/.exec(key);
+    if (match && value) {
+      numberedEntries.push({ num: Number.parseInt(match[1], 10), value });
+    }
+  }
+  numberedEntries.sort((a, b) => a.num - b.num);
+  for (const entry of numberedEntries) {
+    addKey(entry.value);
+  }
+  return ordered;
+}
+function hasConfiguredGeminiKeys(env = process.env) {
+  return parseGeminiApiKeys(env).length > 0;
+}
+function classifyRotatableGeminiError(err) {
+  const anyErr = err;
+  const statusCode = Number(anyErr?.status ?? anyErr?.code ?? anyErr?.error?.code ?? 0);
+  const message = [
+    anyErr?.message,
+    anyErr?.error?.message,
+    anyErr?.error?.status,
+    typeof err === "string" ? err : ""
+  ].filter(Boolean).join(" ").toLowerCase();
+  if (statusCode === 401 || statusCode === 403 || message.includes("api_key_invalid") || message.includes("api key not valid") || message.includes("invalid api key") || message.includes("permission_denied") || message.includes("billing") || message.includes("unauthorized")) {
+    return {
+      rotatable: true,
+      cooldownMs: INVALID_KEY_COOLDOWN_MS,
+      reason: "invalid_or_unauthorized_key"
+    };
+  }
+  if (statusCode === 429 || message.includes("resource_exhausted") || message.includes("quota") || message.includes("credit") || message.includes("rate limit") || message.includes("too many requests") || message.includes("limit exceeded") || message.includes("exhausted")) {
+    return {
+      rotatable: true,
+      cooldownMs: QUOTA_COOLDOWN_MS,
+      reason: "quota_or_credits_exhausted"
+    };
+  }
+  return { rotatable: false, cooldownMs: 0, reason: "non_rotatable" };
+}
+function getGeminiKeyPoolStatus(env = process.env, now = Date.now()) {
+  const keys = parseGeminiApiKeys(env);
+  if (keys.length === 0) {
+    return {
+      totalKeys: 0,
+      availableKeys: 0,
+      exhaustedKeys: 0,
+      activeSlot: 0,
+      rotationEnabled: true
+    };
+  }
+  let exhaustedCount = 0;
+  for (const key of keys) {
+    const until = exhaustedUntil.get(key) ?? 0;
+    if (until > now) {
+      exhaustedCount += 1;
+    } else if (until > 0) {
+      exhaustedUntil.delete(key);
+    }
+  }
+  const normalizedActive = (activeIndex % keys.length + keys.length) % keys.length;
+  let displaySlot = normalizedActive + 1;
+  for (let offset = 0; offset < keys.length; offset++) {
+    const idx = (normalizedActive + offset) % keys.length;
+    if ((exhaustedUntil.get(keys[idx]) ?? 0) <= now) {
+      displaySlot = idx + 1;
+      break;
+    }
+  }
+  return {
+    totalKeys: keys.length,
+    availableKeys: Math.max(0, keys.length - exhaustedCount),
+    exhaustedKeys: exhaustedCount,
+    activeSlot: displaySlot,
+    rotationEnabled: true
+  };
+}
+function defaultClientFactory(apiKey) {
+  return new GoogleGenAI({
+    apiKey,
+    httpOptions: {
+      headers: { "User-Agent": "aistudio-build" }
+    }
+  });
+}
+async function executeWithKeyRotation(fn, options) {
+  const env = options?.env ?? process.env;
+  const nowFn = options?.now ?? Date.now;
+  const createClient = options?.clientFactory ?? defaultClientFactory;
+  const keys = parseGeminiApiKeys(env);
+  if (keys.length === 0) {
+    throw new Error(
+      "No Gemini API keys are configured. Add GEMINI_API_KEYS (comma-separated) or GEMINI_API_KEY in Settings > Secrets."
+    );
+  }
+  const now = nowFn();
+  const startIdx = (activeIndex % keys.length + keys.length) % keys.length;
+  const availableIndices = [];
+  const cooldownIndices = [];
+  for (let offset = 0; offset < keys.length; offset++) {
+    const idx = (startIdx + offset) % keys.length;
+    const until = exhaustedUntil.get(keys[idx]) ?? 0;
+    if (until <= now) {
+      if (until > 0) exhaustedUntil.delete(keys[idx]);
+      availableIndices.push(idx);
+    } else {
+      cooldownIndices.push(idx);
+    }
+  }
+  cooldownIndices.sort(
+    (a, b) => (exhaustedUntil.get(keys[a]) ?? 0) - (exhaustedUntil.get(keys[b]) ?? 0)
+  );
+  const candidateIndices = availableIndices.length > 0 ? availableIndices : cooldownIndices;
+  let lastRotatableError = null;
+  for (const idx of candidateIndices) {
+    const key = keys[idx];
+    const slot = idx + 1;
+    const client = createClient(key);
+    try {
+      const result = await fn(client, slot);
+      exhaustedUntil.delete(key);
+      activeIndex = idx;
+      return result;
+    } catch (err) {
+      const classification = classifyRotatableGeminiError(err);
+      if (!classification.rotatable) {
+        throw err;
+      }
+      lastRotatableError = err;
+      exhaustedUntil.set(key, nowFn() + classification.cooldownMs);
+      activeIndex = (idx + 1) % keys.length;
+      console.warn(
+        `[GeminiKeyPool] Key slot #${slot}/${keys.length} unavailable (${classification.reason}); rotating to next key.`
+      );
+    }
+  }
+  const detail = lastRotatableError instanceof Error ? lastRotatableError.message : "Quota or credits exhausted";
+  throw new Error(
+    `All ${keys.length} configured Gemini API key(s) are currently exhausted or rejected (${detail}). Add additional keys to GEMINI_API_KEYS in Settings > Secrets.`
+  );
+}
+
+// server/blogEngine.ts
+var DATA_DIR = process.env.PERSISTENT_DATA_DIR ? path.resolve(process.env.PERSISTENT_DATA_DIR) : path.resolve(process.cwd(), "data");
+var STORE_PATH = path.join(DATA_DIR, "auto-blog-store.json");
+var DEFAULT_FALLBACK_IMAGES = {
+  "Premier League": {
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Liverpool_Football_Club_-_geograph.org.uk_-_2662943.jpg/1280px-Liverpool_Football_Club_-_geograph.org.uk_-_2662943.jpg",
+    imageCredit: "Peter Barr \xB7 Wikimedia Commons (CC BY-SA 2.0)",
+    imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Liverpool_Football_Club_-_geograph.org.uk_-_2662943.jpg",
+    imageAlt: "Anfield stadium pitch in Liverpool during matchday"
+  },
+  "Formula 1": {
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Lewis_Hamilton_2013_Britain_Race.jpg/1280px-Lewis_Hamilton_2013_Britain_Race.jpg",
+    imageCredit: "Tim Carey \xB7 Wikimedia Commons (CC BY 2.0)",
+    imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Lewis_Hamilton_2013_Britain_Race.jpg",
+    imageAlt: "Formula 1 racing at Silverstone British Grand Prix"
+  },
+  "Champions League": {
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/d/dc/Fans_at_Wembley_-_England_versus_Ghana.jpg",
+    imageCredit: "philosophyfootball \xB7 Wikimedia Commons (CC BY 2.0)",
+    imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Fans_at_Wembley_-_England_versus_Ghana.jpg",
+    imageAlt: "Packed football crowd at Wembley Stadium in London"
+  },
+  "Boxing & UFC": {
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/KSI_vs_Fury_during_their_boxing_match.jpg/1280px-KSI_vs_Fury_during_their_boxing_match.jpg",
+    imageCredit: "GhaziTwaissi \xB7 Wikimedia Commons (CC BY-SA 4.0)",
+    imageSourceUrl: "https://commons.wikimedia.org/wiki/File:KSI_vs_Fury_during_their_boxing_match.jpg",
+    imageAlt: "Live boxing fight night inside a British arena"
+  },
+  Rugby: {
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Twickehnam_Pitch.jpg/1280px-Twickehnam_Pitch.jpg",
+    imageCredit: "Pete Baugh \xB7 Wikimedia Commons (CC BY 2.0)",
+    imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Twickehnam_Pitch.jpg",
+    imageAlt: "Twickenham Stadium rugby pitch in London"
+  },
+  "Cricket & Tennis": {
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Centre_Court_Scoreboard.JPG/1280px-Centre_Court_Scoreboard.JPG",
+    imageCredit: "Clavecin \xB7 Wikimedia Commons (Public domain)",
+    imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Centre_Court_Scoreboard.JPG",
+    imageAlt: "Wimbledon Centre Court grass tennis stadium in London"
+  }
+};
+var AUTO_PILOT_SEED_TOPICS = [
+  {
+    title: "FA Cup & Carabao Cup Wembley Finals 2026: Complete UK 4K Live Streaming Guide",
+    targetKeyword: "FA Cup Wembley live stream 4K UK",
+    secondaryKeywords: ["Carabao Cup IPTV UK", "Wembley football 4K", "watch English cup finals"],
+    category: "Premier League",
+    imageSearchQuery: "Wembley Stadium football match London crowd"
+  },
+  {
+    title: "Wimbledon Championships 2026: Watch Every Centre Court Match Live in 4K HDR",
+    targetKeyword: "Wimbledon 2026 4K live stream UK",
+    secondaryKeywords: ["Centre Court tennis UHD", "BBC iPlayer 4K Wimbledon", "tennis IPTV UK"],
+    category: "Cricket & Tennis",
+    imageSearchQuery: "Wimbledon Centre Court grass tennis match"
+  },
+  {
+    title: "Anfield & Emirates Stadium Derby Nights: How to Get Zero-Buffering 60fps Football",
+    targetKeyword: "Zero buffering Premier League IPTV UK",
+    secondaryKeywords: ["TiviMate 60fps football settings", "Liverpool Arsenal 4K stream", "UK sports IPTV"],
+    category: "Premier League",
+    imageSearchQuery: "Anfield stadium Liverpool football pitch"
+  },
+  {
+    title: "Premier League Multi-View on Firestick 4K Max: Watch 4 Live Matches Simultaneously",
+    targetKeyword: "Firestick 4K IPTV multiview Premier League",
+    secondaryKeywords: ["TiviMate multiview setup", "watch 4 football matches", "Best IPTV Firestick UK"],
+    category: "IPTV Guides",
+    imageSearchQuery: "football stadium match England Premier League"
+  },
+  {
+    title: "The Ashes & England Test Cricket Abroad: Never Miss a Session on Sky Sports Cricket",
+    targetKeyword: "Watch England Test Cricket live 4K",
+    secondaryKeywords: ["Sky Sports Cricket IPTV", "Ashes live stream UK", "cricket IPTV channels"],
+    category: "Cricket & Tennis",
+    imageSearchQuery: "England cricket test match stadium pitch"
+  },
+  {
+    title: "Formula 1 Night Races & Sprint Weekends: Best 4K IPTV Settings for Motorsport Fans",
+    targetKeyword: "Formula 1 4K HDR streaming IPTV UK",
+    secondaryKeywords: ["Sky Sports F1 live stream", "F1 sprint race UK", "motorsport 60fps IPTV"],
+    category: "Formula 1",
+    imageSearchQuery: "Formula One racing car track Grand Prix"
+  }
+];
+var schedulerTimer = null;
+var isAutoJobRunning = false;
+function slugify(input) {
+  return input.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 82);
+}
+function stripHtml(value) {
+  return value.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+}
+function ensureStore() {
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    if (fs.existsSync(STORE_PATH)) {
+      const raw = fs.readFileSync(STORE_PATH, "utf8");
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.posts) && parsed.posts.length > 0) {
+        const deletedIds = Array.isArray(parsed.deletedIds) ? parsed.deletedIds : [];
+        const deletedSet = new Set(deletedIds);
+        const existingIds = new Set(parsed.posts.map((p) => p.id));
+        const missingSeedPosts = INITIAL_BLOG_POSTS.filter(
+          (seed) => !existingIds.has(seed.id) && !deletedSet.has(seed.id)
+        );
+        const mergedPosts = missingSeedPosts.length > 0 ? [...missingSeedPosts, ...parsed.posts].sort(
+          (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+        ) : parsed.posts;
+        const hydrated = {
+          posts: mergedPosts,
+          deletedIds,
+          keywordQueue: Array.isArray(parsed.keywordQueue) ? parsed.keywordQueue : [],
+          uploadedBatches: Array.isArray(parsed.uploadedBatches) ? parsed.uploadedBatches : [],
+          scheduler: parsed.scheduler || {
+            enabled: true,
+            intervalMinutes: 60,
+            lastRunAt: null,
+            nextRunAt: new Date(Date.now() + 60 * 60 * 1e3).toISOString(),
+            totalAutoPublished: 0
+          }
+        };
+        if (missingSeedPosts.length > 0) {
+          saveStore(hydrated);
+        }
+        return hydrated;
+      }
+    }
+  } catch (err) {
+    console.error("Failed to read blog store, re-seeding:", err);
+  }
+  const initial = {
+    posts: [...INITIAL_BLOG_POSTS],
+    deletedIds: [],
+    keywordQueue: [],
+    uploadedBatches: [],
+    scheduler: {
+      enabled: true,
+      intervalMinutes: 60,
+      lastRunAt: null,
+      nextRunAt: new Date(Date.now() + 60 * 60 * 1e3).toISOString(),
+      totalAutoPublished: 0
+    }
+  };
+  saveStore(initial);
+  return initial;
+}
+function saveStore(store) {
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    fs.writeFileSync(STORE_PATH, JSON.stringify(store, null, 2), "utf8");
+  } catch (err) {
+    console.error("Failed to persist blog store:", err);
+  }
+}
+function getBlogDashboard() {
+  const store = ensureStore();
+  return {
+    posts: store.posts,
+    keywordQueue: store.keywordQueue,
+    uploadedBatches: store.uploadedBatches,
+    scheduler: store.scheduler,
+    keyPool: getGeminiKeyPoolStatus()
+  };
+}
+function getBlogBySlug(slug) {
+  const store = ensureStore();
+  return store.posts.find((p) => p.slug === slug) || null;
+}
+function deleteBlogById(id) {
+  const store = ensureStore();
+  const prevLen = store.posts.length;
+  store.posts = store.posts.filter((p) => p.id !== id);
+  if (store.posts.length !== prevLen) {
+    const deleted = new Set(store.deletedIds || []);
+    deleted.add(id);
+    store.deletedIds = Array.from(deleted);
+    saveStore(store);
+    return true;
+  }
+  return false;
+}
+function deleteQueuedTopic(topicId) {
+  const store = ensureStore();
+  const prevLen = store.keywordQueue.length;
+  store.keywordQueue = store.keywordQueue.filter((t) => t.id !== topicId);
+  if (store.keywordQueue.length !== prevLen) {
+    saveStore(store);
+    return true;
+  }
+  return false;
+}
+function parseKeywordsFromFile(filename, rawContent) {
+  const trimmed = (rawContent || "").trim();
+  if (!trimmed) return [];
+  const ext = path.extname(filename || "").toLowerCase();
+  const rawTerms = [];
+  if (ext === ".json" || trimmed.startsWith("[") || trimmed.startsWith("{")) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      const list = Array.isArray(parsed) ? parsed : Array.isArray(parsed.keywords) ? parsed.keywords : Array.isArray(parsed.topics) ? parsed.topics : [];
+      for (const item of list) {
+        if (typeof item === "string") {
+          rawTerms.push(item);
+        } else if (item && typeof item === "object") {
+          const val = item.keyword || item.term || item.query || item.topic || item.title;
+          if (typeof val === "string") rawTerms.push(val);
+        }
+      }
+    } catch {
+    }
+  }
+  if (rawTerms.length === 0) {
+    const lines = trimmed.split(/\r?\n/);
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].trim();
+      if (!line) continue;
+      if (ext === ".csv" || line.includes(",") && lines.length > 2) {
+        const match = line.match(/^"([^"]+)"|^([^,;\t]+)/);
+        const cell = (match?.[1] || match?.[2] || "").trim();
+        if (i === 0 && /^(keyword|keywords|search.?term|query|topic|title|phrase)$/i.test(cell)) {
+          continue;
+        }
+        if (cell) rawTerms.push(cell);
+      } else {
+        const parts = line.includes(";") ? line.split(";") : line.split(",").length > 3 ? line.split(",") : [line];
+        for (const p of parts) {
+          const clean = p.replace(/^[-*•\d.)\s]+/, "").trim();
+          if (clean) rawTerms.push(clean);
+        }
+      }
+    }
+  }
+  const seen = /* @__PURE__ */ new Set();
+  const deduped = [];
+  for (const term of rawTerms) {
+    const normalized = term.replace(/\s+/g, " ").trim();
+    const key = normalized.toLowerCase();
+    if (normalized.length >= 2 && normalized.length <= 120 && !seen.has(key)) {
+      seen.add(key);
+      deduped.push(normalized);
+      if (deduped.length >= 400) break;
+    }
+  }
+  return deduped;
+}
+async function fetchAuthenticInternetImage(primaryQuery, category, excludeUrls = /* @__PURE__ */ new Set()) {
+  const categoryQueries = {
+    "Premier League": [
+      "Premier League stadium football match England",
+      "Wembley Stadium football match pitch",
+      "Anfield Old Trafford football match"
+    ],
+    "Formula 1": [
+      "Formula One Grand Prix race car circuit",
+      "Silverstone Formula 1 British Grand Prix"
+    ],
+    "Champions League": [
+      "UEFA Champions League football stadium night",
+      "European football stadium match floodlights"
+    ],
+    "Boxing & UFC": [
+      "boxing match ring arena fight night",
+      "mixed martial arts MMA octagon fight"
+    ],
+    Rugby: [
+      "Twickenham Stadium rugby union match",
+      "Six Nations rugby match stadium"
+    ],
+    "Cricket & Tennis": [
+      "England cricket test match Lords stadium",
+      "Wimbledon tennis court grass match"
+    ],
+    "IPTV Guides": [
+      "football stadium match night crowd England",
+      "Wembley Stadium matchday England"
+    ]
+  };
+  const candidates = [
+    primaryQuery,
+    ...categoryQueries[category] || ["British sports stadium match England"]
+  ].filter(Boolean);
+  for (const query of candidates) {
+    try {
+      const apiUrl = "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=18&gsrsearch=" + encodeURIComponent(query) + "&prop=imageinfo&iiprop=url|extmetadata|size|mime&iiurlwidth=1280&format=json&origin=*";
+      const response = await fetch(apiUrl, {
+        headers: {
+          "User-Agent": "RoyalBritishIPTVBlogBot/1.0 (https://royalbritishiptv.com)"
+        },
+        signal: AbortSignal.timeout(8e3)
+      });
+      if (!response.ok) continue;
+      const data = await response.json();
+      const pages = Object.values(data.query?.pages || {});
+      for (const page of pages) {
+        const info = page.imageinfo?.[0];
+        if (!info) continue;
+        const mime = (info.mime || "").toLowerCase();
+        if (!["image/jpeg", "image/jpg", "image/webp"].includes(mime)) continue;
+        if (!info.width || !info.height || info.width < 900) continue;
+        const ratio = info.width / info.height;
+        if (ratio < 1.2 || ratio > 2.35) continue;
+        const lowerTitle = (page.title || "").toLowerCase();
+        if (/logo|icon|map|diagram|flag|coat|svg|seal|emblem|19\d\d|18\d\d|painting|drawing|poster|ticket|statue|portrait|headshot|signature|autograph/.test(
+          lowerTitle
+        )) {
+          continue;
+        }
+        const rawUrl = (info.thumburl || info.url || "").split("?")[0];
+        if (!rawUrl) continue;
+        const normalizedUrl = rawUrl.replace(
+          "https://thumb.wikimedia.org/",
+          "https://upload.wikimedia.org/"
+        );
+        if (excludeUrls.has(normalizedUrl)) continue;
+        const artist = stripHtml(info.extmetadata?.Artist?.value || "Wikimedia Commons").slice(
+          0,
+          70
+        );
+        const license = stripHtml(
+          info.extmetadata?.LicenseShortName?.value || "Creative Commons"
+        ).slice(0, 30);
+        const desc = stripHtml(
+          info.extmetadata?.ImageDescription?.value || (page.title || "").replace(/^File:/i, "").replace(/\.[^.]+$/, "").replace(/_/g, " ")
+        ).slice(0, 140);
+        return {
+          imageUrl: normalizedUrl,
+          imageAlt: desc || primaryQuery,
+          imageCredit: `${artist} \xB7 Wikimedia Commons (${license})`,
+          imageSourceUrl: info.descriptionurl || "https://commons.wikimedia.org"
+        };
+      }
+    } catch {
+    }
+  }
+  return DEFAULT_FALLBACK_IMAGES[category] || DEFAULT_FALLBACK_IMAGES["Premier League"];
+}
+async function analyzeUploadedKeywords(filename, rawContent, maxTopics = 8) {
+  const keywords = parseKeywordsFromFile(filename, rawContent);
+  if (keywords.length === 0) {
+    throw new Error("No valid keywords were found in the uploaded file. Please upload a .txt, .csv, or .json file with one keyword per line.");
+  }
+  const targetTopicCount = Math.min(Math.max(1, maxTopics), Math.min(12, Math.max(3, keywords.length)));
+  const prompt = `You are a senior UK Sports & IPTV SEO Editor for Royal British IPTV UK (royalbritishiptv.com), specializing in United Kingdom IPTV & British IPTV Subscription Plans.
+Analyze the following uploaded keywords and organize them into the ${targetTopicCount} BEST, highest-converting blog article topics for British sports fans (Premier League, Champions League, Formula 1, Boxing & UFC, Rugby, Cricket & Tennis, or IPTV Guides).
+
+Uploaded Keywords (${keywords.length} total):
+${keywords.slice(0, 200).join("\n")}
+
+Rules:
+- Pick the best distinct topics so there is NO cannibalization between articles.
+- Each topic must use one primary targetKeyword from (or closely matching) the uploaded list and 2-4 secondaryKeywords.
+- Category must be one of: "Premier League", "Formula 1", "Champions League", "Boxing & UFC", "Rugby", "Cricket & Tennis", "IPTV Guides".
+- "imageSearchQuery" must be a concise 4-7 word English search query for Wikimedia Commons that will return a real-world landscape photograph of a stadium, match, race car, boxing ring, tennis court, or cricket ground (never logos or people's portraits).`;
+  const interaction = await executeWithKeyRotation(
+    (ai) => ai.interactions.create({
+      model: "gemini-4-hydrogen",
+      input: prompt,
+      store: false,
+      response_format: {
+        type: "text",
+        mime_type: "application/json",
+        schema: {
+          type: "array",
+          items: {
+            type: "object",
+            properties: {
+              title: { type: "string" },
+              targetKeyword: { type: "string" },
+              secondaryKeywords: {
+                type: "array",
+                items: { type: "string" }
+              },
+              category: { type: "string" },
+              searchIntent: { type: "string" },
+              angle: { type: "string" },
+              imageSearchQuery: { type: "string" }
+            },
+            required: [
+              "title",
+              "targetKeyword",
+              "secondaryKeywords",
+              "category",
+              "searchIntent",
+              "angle",
+              "imageSearchQuery"
+            ]
+          }
+        }
+      }
+    })
+  );
+  const parsed = JSON.parse((interaction.output_text || "[]").trim());
+  const now = (/* @__PURE__ */ new Date()).toISOString();
+  const safeFilename = filename || "uploaded-keywords.txt";
+  const topics = parsed.map((item, idx) => ({
+    id: `topic-${Date.now()}-${idx}`,
+    title: item.title,
+    targetKeyword: item.targetKeyword,
+    secondaryKeywords: Array.isArray(item.secondaryKeywords) ? item.secondaryKeywords.slice(0, 5) : [],
+    category: item.category || "Premier League",
+    searchIntent: item.searchIntent || "Informational / Commercial",
+    angle: item.angle || "In-depth UK sports streaming guide",
+    imageSearchQuery: item.imageSearchQuery || `${item.category} stadium match England`,
+    sourceFile: safeFilename,
+    createdAt: now,
+    status: "pending"
+  }));
+  const batch = {
+    id: `batch-${Date.now()}`,
+    filename: safeFilename,
+    uploadedAt: now,
+    keywordCount: keywords.length,
+    sampleKeywords: keywords.slice(0, 12),
+    topicsGenerated: topics.length
+  };
+  const store = ensureStore();
+  store.keywordQueue = [...topics, ...store.keywordQueue].slice(0, 120);
+  store.uploadedBatches = [batch, ...store.uploadedBatches].slice(0, 20);
+  saveStore(store);
+  return {
+    extractedCount: keywords.length,
+    topics,
+    batch
+  };
+}
+async function generateAndPublishArticle(options) {
+  const store = ensureStore();
+  let queuedTopic;
+  if (options.topicId) {
+    queuedTopic = store.keywordQueue.find((t) => t.id === options.topicId);
+  }
+  let topicTitle = options.title || queuedTopic?.title;
+  let targetKeyword = options.targetKeyword || queuedTopic?.targetKeyword;
+  let secondaryKeywords = options.secondaryKeywords || queuedTopic?.secondaryKeywords || [];
+  let category = options.category || queuedTopic?.category || "Premier League";
+  let angle = options.angle || queuedTopic?.angle || "Comprehensive UK sports viewing guide";
+  let imageSearchQuery = options.imageSearchQuery || queuedTopic?.imageSearchQuery || "";
+  const sourceType = options.sourceType || (queuedTopic ? "keyword-file" : "auto-pilot");
+  if (!topicTitle) {
+    const nextPending = store.keywordQueue.find((t) => t.status === "pending");
+    if (nextPending) {
+      queuedTopic = nextPending;
+      topicTitle = nextPending.title;
+      targetKeyword = nextPending.targetKeyword;
+      secondaryKeywords = nextPending.secondaryKeywords;
+      category = nextPending.category;
+      angle = nextPending.angle;
+      imageSearchQuery = nextPending.imageSearchQuery;
+    } else {
+      const existingTitles = new Set(store.posts.map((p) => p.title.toLowerCase()));
+      const freshSeed = AUTO_PILOT_SEED_TOPICS.find((s) => !existingTitles.has(s.title.toLowerCase())) || AUTO_PILOT_SEED_TOPICS[store.posts.length % AUTO_PILOT_SEED_TOPICS.length];
+      topicTitle = freshSeed.title;
+      targetKeyword = freshSeed.targetKeyword;
+      secondaryKeywords = freshSeed.secondaryKeywords;
+      category = freshSeed.category;
+      imageSearchQuery = freshSeed.imageSearchQuery;
+    }
+  }
+  const existingHeadlines = store.posts.slice(0, 12).map((p) => `- ${p.title}`).join("\n");
+  const prompt = `Write a rich, authoritative, human-sounding UK sports & streaming blog article for Royal British IPTV UK (royalbritishiptv.com).
+
+Topic Direction: ${topicTitle}
+Primary Target SEO Keyword: ${targetKeyword || topicTitle}
+Secondary Keywords: ${secondaryKeywords.join(", ") || "United Kingdom IPTV & British IPTV Subscription Plans, Royal British IPTV UK, 4K sports streaming UK, Firestick IPTV"}
+Category: ${category}
+Editorial Angle: ${angle}
+
+Existing published articles (make sure this new article has a unique headline and fresh perspective):
+${existingHeadlines}
+
+Requirements:
+- Write in crisp, engaging British English (matchday, fixtures, kick-off, Ultra HD, Firestick, Smart TV).
+- Produce 4 detailed sections, each with a clear H2 heading, 2 well-written paragraphs, and 2-4 practical bullet points where helpful.
+- Include 4 crisp keyTakeaways and 3 helpful FAQs with realistic answers.
+- Naturally incorporate the target keyword, secondary keywords, and "United Kingdom IPTV & British IPTV Subscription Plans" without stuffing.
+- Mention Royal British IPTV UK naturally as a helpful 4K 60fps streaming solution with instant WhatsApp activation and a free 6-hour trial.
+- Provide a clean 4-7 word "imageSearchQuery" for Wikimedia Commons that returns a real, authentic landscape sports photograph (stadium, match pitch, F1 race car, boxing ring, rugby pitch, cricket ground, or tennis court \u2014 never logos or portraits).`;
+  const interaction = await executeWithKeyRotation(
+    (ai) => ai.interactions.create({
+      model: "gemini-4-hydrogen",
+      input: prompt,
+      store: false,
+      response_format: {
+        type: "text",
+        mime_type: "application/json",
+        schema: {
+          type: "object",
+          properties: {
+            title: { type: "string" },
+            subtitle: { type: "string" },
+            category: { type: "string" },
+            excerpt: { type: "string" },
+            metaDescription: { type: "string" },
+            tags: {
+              type: "array",
+              items: { type: "string" }
+            },
+            readingTimeMinutes: { type: "integer" },
+            imageSearchQuery: { type: "string" },
+            sections: {
+              type: "array",
+              items: {
+                type: "object",
+                properties: {
+                  heading: { type: "string" },
+                  paragraphs: {
+                    type: "array",
+                    items: { type: "string" }
+                  },
+                  bullets: {
+                    type: "array",
+                    items: { type: "string" }
+                  }
+                },
+                required: ["heading", "paragraphs"]
+              }
+            },
+            keyTakeaways: {
+              type: "array",
+              items: { type: "string" }
+            },
+            faqs: {
+              type: "array",
+              items: {
+                type: "object",
+                properties: {
+                  question: { type: "string" },
+                  answer: { type: "string" }
+                },
+                required: ["question", "answer"]
+              }
+            }
+          },
+          required: [
+            "title",
+            "subtitle",
+            "category",
+            "excerpt",
+            "metaDescription",
+            "tags",
+            "readingTimeMinutes",
+            "imageSearchQuery",
+            "sections",
+            "keyTakeaways",
+            "faqs"
+          ]
+        }
+      }
+    })
+  );
+  const generated = JSON.parse((interaction.output_text || "{}").trim());
+  if (!generated.title || !Array.isArray(generated.sections) || generated.sections.length === 0) {
+    throw new Error("AI returned an incomplete article structure. Please try again.");
+  }
+  const usedImages = new Set(store.posts.slice(0, 10).map((p) => p.imageUrl));
+  const authenticImage = await fetchAuthenticInternetImage(
+    generated.imageSearchQuery || imageSearchQuery || `${category} stadium match England`,
+    generated.category || category,
+    usedImages
+  );
+  let baseSlug = slugify(generated.title);
+  if (store.posts.some((p) => p.slug === baseSlug)) {
+    baseSlug = `${baseSlug}-${Date.now().toString().slice(-4)}`;
+  }
+  const newPost = {
+    id: `blog-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    slug: baseSlug,
+    title: generated.title,
+    subtitle: generated.subtitle || generated.excerpt,
+    category: generated.category || category,
+    excerpt: generated.excerpt,
+    metaDescription: generated.metaDescription || generated.excerpt.slice(0, 155),
+    targetKeyword: targetKeyword || generated.title,
+    secondaryKeywords,
+    tags: Array.isArray(generated.tags) ? generated.tags.slice(0, 6) : [category, "4K IPTV"],
+    author: "British Sports Editorial Desk",
+    publishedAt: (/* @__PURE__ */ new Date()).toISOString(),
+    readingTimeMinutes: Math.max(3, Math.min(12, generated.readingTimeMinutes || 5)),
+    imageUrl: authenticImage.imageUrl,
+    imageAlt: authenticImage.imageAlt,
+    imageCredit: authenticImage.imageCredit,
+    imageSourceUrl: authenticImage.imageSourceUrl,
+    sections: generated.sections,
+    keyTakeaways: Array.isArray(generated.keyTakeaways) ? generated.keyTakeaways : [],
+    faqs: Array.isArray(generated.faqs) ? generated.faqs : [],
+    isAutoGenerated: true,
+    sourceType
+  };
+  const latestStore = ensureStore();
+  latestStore.posts = [newPost, ...latestStore.posts];
+  if (queuedTopic) {
+    latestStore.keywordQueue = latestStore.keywordQueue.map(
+      (item) => item.id === queuedTopic.id ? { ...item, status: "published", publishedSlug: newPost.slug } : item
+    );
+  }
+  if (sourceType === "auto-pilot") {
+    latestStore.scheduler.totalAutoPublished += 1;
+    latestStore.scheduler.lastRunAt = (/* @__PURE__ */ new Date()).toISOString();
+  }
+  saveStore(latestStore);
+  return newPost;
+}
+async function runAutoPublishBatch(count = 1, useKeywordQueue = true) {
+  const safeCount = Math.min(Math.max(1, Number(count) || 1), 3);
+  const published = [];
+  const errors = [];
+  for (let i = 0; i < safeCount; i++) {
+    try {
+      const store = ensureStore();
+      const pendingTopic = useKeywordQueue ? store.keywordQueue.find((t) => t.status === "pending") : void 0;
+      const post = await generateAndPublishArticle({
+        topicId: pendingTopic?.id,
+        sourceType: pendingTopic ? "keyword-file" : "auto-pilot"
+      });
+      published.push(post);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Failed to publish article";
+      errors.push(message);
+      break;
+    }
+  }
+  return { published, errors };
+}
+function updateAutoBlogScheduler(enabled, intervalMinutes) {
+  const safeInterval = [15, 60, 360, 1440].includes(intervalMinutes) ? intervalMinutes : 60;
+  const store = ensureStore();
+  store.scheduler.enabled = Boolean(enabled);
+  store.scheduler.intervalMinutes = safeInterval;
+  store.scheduler.nextRunAt = enabled ? new Date(Date.now() + safeInterval * 60 * 1e3).toISOString() : null;
+  saveStore(store);
+  syncSchedulerTimer();
+  return store.scheduler;
+}
+function syncSchedulerTimer() {
+  if (schedulerTimer) {
+    clearInterval(schedulerTimer);
+    schedulerTimer = null;
+  }
+  const store = ensureStore();
+  if (!store.scheduler.enabled) return;
+  const intervalMs = Math.max(15, store.scheduler.intervalMinutes || 60) * 60 * 1e3;
+  schedulerTimer = setInterval(async () => {
+    if (isAutoJobRunning) return;
+    if (!hasConfiguredGeminiKeys()) return;
+    isAutoJobRunning = true;
+    try {
+      const current = ensureStore();
+      if (!current.scheduler.enabled) return;
+      const pendingTopic = current.keywordQueue.find((t) => t.status === "pending");
+      await generateAndPublishArticle({
+        topicId: pendingTopic?.id,
+        sourceType: pendingTopic ? "keyword-file" : "auto-pilot"
+      });
+      const updated = ensureStore();
+      updated.scheduler.lastRunAt = (/* @__PURE__ */ new Date()).toISOString();
+      updated.scheduler.nextRunAt = new Date(Date.now() + intervalMs).toISOString();
+      saveStore(updated);
+    } catch (err) {
+      console.error("Auto-blog scheduler tick error:", err);
+    } finally {
+      isAutoJobRunning = false;
+    }
+  }, intervalMs);
+}
+
+// server/adminAuth.ts
+import crypto from "crypto";
+import fs2 from "fs";
+import path2 from "path";
+var DATA_DIR2 = path2.resolve(process.cwd(), "data");
+var AUTH_STORE_PATH = path2.join(DATA_DIR2, "admin-auth.json");
+var SESSION_SIGNING_SECRET = (process.env.ADMIN_SESSION_SECRET || "").trim() || crypto.randomBytes(32).toString("hex");
+var TOKEN_TTL_SECONDS = 60 * 60 * 12;
+var revokedTokens = /* @__PURE__ */ new Map();
+var loginAttempts = /* @__PURE__ */ new Map();
+var MAX_LOGIN_ATTEMPTS = 10;
+var RATE_LIMIT_WINDOW_MS = 15 * 60 * 1e3;
+function cleanupExpiredState() {
+  const nowSec = Math.floor(Date.now() / 1e3);
+  for (const [jti, exp] of revokedTokens.entries()) {
+    if (exp <= nowSec) revokedTokens.delete(jti);
+  }
+  const nowMs = Date.now();
+  for (const [ip, record] of loginAttempts.entries()) {
+    if (record.resetAt <= nowMs) loginAttempts.delete(ip);
+  }
+}
+function getEnvPasscode() {
+  return (process.env.ADMIN_PASSCODE || "").trim();
+}
+function readStoredCredential() {
+  try {
+    if (!fs2.existsSync(AUTH_STORE_PATH)) return null;
+    const raw = fs2.readFileSync(AUTH_STORE_PATH, "utf8");
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed.salt === "string" && typeof parsed.hash === "string" && parsed.salt.length >= 16 && parsed.hash.length >= 64) {
+      return {
+        salt: parsed.salt,
+        hash: parsed.hash,
+        createdAt: typeof parsed.createdAt === "string" ? parsed.createdAt : (/* @__PURE__ */ new Date()).toISOString()
+      };
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+function saveStoredCredential(passcode) {
+  if (!fs2.existsSync(DATA_DIR2)) {
+    fs2.mkdirSync(DATA_DIR2, { recursive: true });
+  }
+  const salt = crypto.randomBytes(16).toString("hex");
+  const hash = crypto.scryptSync(passcode, salt, 64).toString("hex");
+  const record = {
+    salt,
+    hash,
+    createdAt: (/* @__PURE__ */ new Date()).toISOString()
+  };
+  fs2.writeFileSync(AUTH_STORE_PATH, JSON.stringify(record, null, 2), { encoding: "utf8", mode: 384 });
+  return record;
+}
+function verifyAgainstEnvPasscode(submitted, envPasscode) {
+  const a = crypto.createHash("sha256").update(submitted).digest();
+  const b = crypto.createHash("sha256").update(envPasscode).digest();
+  return crypto.timingSafeEqual(a, b);
+}
+function verifyAgainstStoredCredential(submitted, stored) {
+  const derived = crypto.scryptSync(submitted, stored.salt, 64);
+  const expected = Buffer.from(stored.hash, "hex");
+  if (derived.length !== expected.length) return false;
+  return crypto.timingSafeEqual(derived, expected);
+}
+function getAdminAuthStatus() {
+  if (getEnvPasscode()) {
+    return { configured: true, source: "env" };
+  }
+  if (readStoredCredential()) {
+    return { configured: true, source: "claimed" };
+  }
+  return { configured: false, source: "unset" };
+}
+function claimInitialAdminPasscode(passcode) {
+  const status = getAdminAuthStatus();
+  if (status.configured) {
+    return {
+      ok: false,
+      error: "Admin password is already configured. Please sign in with your admin password."
+    };
+  }
+  const trimmed = passcode.trim();
+  if (trimmed.length < 8 || trimmed.length > 128) {
+    return {
+      ok: false,
+      error: "Admin password must be between 8 and 128 characters."
+    };
+  }
+  saveStoredCredential(trimmed);
+  return {
+    ok: true,
+    token: issueAdminToken()
+  };
+}
+function checkLoginRateLimit(ip) {
+  cleanupExpiredState();
+  const rec = loginAttempts.get(ip);
+  if (!rec) return { allowed: true };
+  if (rec.count >= MAX_LOGIN_ATTEMPTS && rec.resetAt > Date.now()) {
+    return {
+      allowed: false,
+      retryAfterSec: Math.ceil((rec.resetAt - Date.now()) / 1e3)
+    };
+  }
+  return { allowed: true };
+}
+function recordFailedLogin(ip) {
+  const now = Date.now();
+  const existing = loginAttempts.get(ip);
+  if (!existing || existing.resetAt <= now) {
+    loginAttempts.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+  } else {
+    existing.count += 1;
+  }
+}
+function clearFailedLogins(ip) {
+  loginAttempts.delete(ip);
+}
+function verifyAdminPasscode(submitted) {
+  const trimmed = (submitted || "").trim();
+  if (!trimmed) return false;
+  const envPasscode = getEnvPasscode();
+  if (envPasscode) {
+    return verifyAgainstEnvPasscode(trimmed, envPasscode);
+  }
+  const stored = readStoredCredential();
+  if (!stored) return false;
+  return verifyAgainstStoredCredential(trimmed, stored);
+}
+function base64UrlEncode(input) {
+  return Buffer.from(input).toString("base64").replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+}
+function base64UrlDecode(input) {
+  const padded = input.replace(/-/g, "+").replace(/_/g, "/");
+  const padLen = (4 - padded.length % 4) % 4;
+  return Buffer.from(padded + "=".repeat(padLen), "base64").toString("utf8");
+}
+function issueAdminToken() {
+  const nowSec = Math.floor(Date.now() / 1e3);
+  const payload = {
+    sub: "admin",
+    jti: crypto.randomBytes(16).toString("hex"),
+    iat: nowSec,
+    exp: nowSec + TOKEN_TTL_SECONDS
+  };
+  const encodedPayload = base64UrlEncode(JSON.stringify(payload));
+  const sig = crypto.createHmac("sha256", SESSION_SIGNING_SECRET).update(encodedPayload).digest();
+  return `${encodedPayload}.${base64UrlEncode(sig)}`;
+}
+function verifyAdminToken(token) {
+  if (!token || typeof token !== "string") return null;
+  const parts = token.split(".");
+  if (parts.length !== 2) return null;
+  const [encodedPayload, encodedSig] = parts;
+  const expectedSig = base64UrlEncode(
+    crypto.createHmac("sha256", SESSION_SIGNING_SECRET).update(encodedPayload).digest()
+  );
+  const a = Buffer.from(encodedSig);
+  const b = Buffer.from(expectedSig);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+    return null;
+  }
+  try {
+    const payload = JSON.parse(base64UrlDecode(encodedPayload));
+    const nowSec = Math.floor(Date.now() / 1e3);
+    if (payload.sub !== "admin" || typeof payload.jti !== "string" || typeof payload.exp !== "number" || payload.exp <= nowSec) {
+      return null;
+    }
+    if (revokedTokens.has(payload.jti)) {
+      return null;
+    }
+    return payload;
+  } catch {
+    return null;
+  }
+}
+function revokeAdminToken(token) {
+  const payload = verifyAdminToken(token);
+  if (payload) {
+    revokedTokens.set(payload.jti, payload.exp);
+  }
+}
+function extractBearerToken(req) {
+  const header = req.headers.authorization;
+  if (!header || typeof header !== "string") return null;
+  if (!header.startsWith("Bearer ")) return null;
+  return header.slice("Bearer ".length).trim() || null;
+}
+function requireAdminAuth(req, res, next) {
+  cleanupExpiredState();
+  const token = extractBearerToken(req);
+  const payload = verifyAdminToken(token);
+  if (!payload) {
+    res.status(401).json({
+      error: "Admin authentication required. Please sign in to the Admin Panel."
+    });
+    return;
+  }
+  next();
+}
+
+// src/data/catalogStats.ts
+var CATALOG_STATS = {
+  countries: 232,
+  liveChannels: 30235,
+  movies: 155,
+  series: 113,
+  moviesAndSeries: 15739,
+  vodTotal: 15739,
+  totalItems: 45974,
+  categories: 16,
+  ukLiveChannels: 617,
+  ukMovies: 20,
+  ukSeries: 16,
+  ukTotal: 653,
+  categoryCounts: {
+    sports: 2484,
+    news: 2468,
+    entertainment: 2045,
+    religious: 1979,
+    music: 1868,
+    movies: 1743,
+    documentary: 1280,
+    culture: 1212,
+    kids: 1160,
+    drama: 731,
+    comedy: 264,
+    classic: 110,
+    action: 50,
+    scifi: 22,
+    horror: 13,
+    general: 13074
+  },
+  formatted: {
+    countries: "232",
+    liveChannels: "30,235",
+    movies: "155",
+    series: "113",
+    moviesAndSeries: "15,739",
+    vodTotal: "15,739",
+    totalItems: "45,974",
+    categories: "16",
+    ukLiveChannels: "617",
+    sports: "2,484",
+    news: "2,468",
+    entertainment: "2,045",
+    moviesChannels: "1,743",
+    music: "1,868",
+    documentary: "1,280",
+    culture: "1,212",
+    kids: "1,160",
+    drama: "731",
+    comedy: "264"
+  }
+};
+
+// src/data/faqs.ts
+var FAQS = [
+  {
+    id: "what-is-royal-iptv",
+    category: "General",
+    question: "What is Royal British IPTV UK and how does it work?",
+    answer: "Royal British IPTV UK delivers 30,235 live UK and international television channels across 232 countries\u2014including 617 UK live channels, 2,484 sports feeds, and 15,739 movies & series on demand\u2014directly over your broadband connection in Full HD and 4K Ultra HD. Simply install a compatible IPTV app on your Smart TV, Firestick, phone, or streaming box and sign in with the credentials we send after activation."
+  },
+  {
+    id: "how-much-cost",
+    category: "Pricing & Trial",
+    question: "How much do Royal British IPTV subscription plans cost?",
+    answer: "We offer three transparent plans with zero hidden fees: \xA340.00 for 6 Months, \xA360.00 for 12 Months (Best Value at \xA35.00/month), and \xA3100.00 for 24 Months (lowest equivalent monthly rate at \xA34.17/month). Need multiple screens? Add up to 4 devices and receive 20% off every extra device inclusion! Every plan includes all 30,235 live channels, 15,739 movies & series, 7-day EPG, and 24/7 WhatsApp support. Pay easily via PayPal, UK Bank Transfer, or Crypto (BTC, USDT, ETH)."
+  },
+  {
+    id: "free-trial",
+    category: "Pricing & Trial",
+    question: "Can I test Royal British IPTV with a free trial before subscribing?",
+    answer: "Yes! We offer a free 6-hour trial with full access to live UK channels, 4K sports streams, and our 15,739 movies & series VOD library\u2014no credit card required. Request your trial directly through our Free Trial page or WhatsApp (+44-7418-378240) and receive credentials within minutes."
+  },
+  {
+    id: "compatible-devices",
+    category: "Setup & Technical",
+    question: "Which devices are compatible with Royal British IPTV UK?",
+    answer: "Royal British IPTV works on Amazon Fire TV Stick & Cube, Samsung Smart TV (Tizen), LG Smart TV (webOS), Android TV & Google TV, Nvidia Shield, Apple TV 4K, iPhone, iPad, Android phones/tablets, Windows PC, macOS, and MAG/Formuler boxes via IPTV Smarters Pro, TiviMate, IBO Player, or XCIPTV."
+  },
+  {
+    id: "how-many-devices",
+    category: "General",
+    question: "How many devices can I add to one subscription plan?",
+    answer: "You can configure your Royal British IPTV subscription for 1, 2, 3, or up to 4 simultaneous devices right from our pricing section. Every additional device you add (2nd, 3rd, and 4th screen) automatically receives 20% OFF the base plan price."
+  },
+  {
+    id: "how-to-start",
+    category: "Setup & Technical",
+    question: "How fast is activation after I order?",
+    answer: "Activation typically takes under 3\u20135 minutes. All subscription orders are placed directly via WhatsApp (+44-7418-378240), where our team immediately dispatches your payment options and Xtream Codes login (Server URL, Username, Password), M3U playlist URL, and step-by-step setup instructions."
+  },
+  {
+    id: "premier-league",
+    category: "Channels & Sports",
+    question: "Are Premier League, Champions League, F1, UFC & Boxing PPV included?",
+    answer: "Yes! All major UK and European football competitions (including 3:00 PM Saturday fixtures via English-commentary international feeds), Formula 1, MotoGP, UFC, Boxing PPV cards, Rugby, Cricket, Golf, and Tennis are included in HD and 4K 60fps at no extra PPV cost."
+  },
+  {
+    id: "anti-freeze",
+    category: "Setup & Technical",
+    question: "What internet speed do I need for buffer-free 4K streaming?",
+    answer: "We recommend at least 15 Mbps for Full HD (1080p) and 30\u201350 Mbps for 4K Ultra HD 60fps sports. Our load-balanced UK & European anti-freeze servers maintain smooth playback even during peak Premier League and Champions League matchdays."
+  },
+  {
+    id: "need-vpn",
+    category: "Setup & Technical",
+    question: "Do I need a VPN with Royal British IPTV in the UK?",
+    answer: "A VPN is optional for everyday viewing on UK broadband providers (BT, Virgin Media, Sky, TalkTalk, Vodafone). However, if your ISP throttles live sports streams on matchday weekends, enabling a reputable VPN instantly restores full bandwidth."
+  },
+  {
+    id: "customer-reviews",
+    category: "General",
+    question: "How do customer TV reviews work on the website?",
+    answer: "Verified subscribers can submit a review with their name, UK city, star rating, and a real photo of Royal British IPTV running on their TV. Every submission is reviewed and approved by our team before appearing publicly to keep our reviews genuine."
+  }
+];
+
+// src/data/pricing.ts
+var PLANS = [
+  {
+    id: "royal-6m",
+    duration: "6 Months",
+    durationMonths: 6,
+    name: "Royal 6 Months",
+    subtitle: "Ideal for testing a full UK football & sports season",
+    priceGBP: 40,
+    originalPriceLabel: "\xA363.99 / \xA389.99",
+    periodLabel: "every 6 months",
+    monthlyEquivalentGBP: 6.67,
+    connections: 1,
+    connectionNote: "Up to 4 devices \xB7 20% OFF every extra device",
+    features: [
+      { text: "Up to 4 Devices Supported (20% OFF Every Extra Device)", included: true, isHighlighted: true },
+      { text: "30,235 Live UK & Global Channels Across 232 Countries", included: true },
+      { text: "Full HD & 4K Ultra HD 60fps Streaming", included: true },
+      { text: "15,739 Movies & Series On-Demand Library", included: true },
+      { text: "7-Day EPG Guide & UK Catch-Up TV", included: true },
+      { text: "Anti-Freeze High-Bitrate UK & EU Servers", included: true },
+      { text: "Works on Firestick, Smart TV, Android, iOS & Apple TV", included: true },
+      { text: "Instant WhatsApp Ordering & 24/7 UK Support", included: true }
+    ]
+  },
+  {
+    id: "royal-12m",
+    duration: "12 Months",
+    durationMonths: 12,
+    name: "Royal 12 Months",
+    subtitle: "Our most popular British IPTV subscription for year-round viewing",
+    badge: "Best Value",
+    priceGBP: 60,
+    originalPriceLabel: "\xA3109.99 / \xA3154.99",
+    periodLabel: "every 12 months",
+    monthlyEquivalentGBP: 5,
+    connections: 1,
+    connectionNote: "Up to 4 devices \xB7 20% OFF every extra device",
+    isPopular: true,
+    features: [
+      { text: "Up to 4 Devices Supported (20% OFF Every Extra Device)", included: true, isHighlighted: true },
+      { text: "All 30,235 Live Channels (2,484 Sports + 617 UK Feeds)", included: true, isHighlighted: true },
+      { text: "Crystal-Clear 4K Ultra HD & 60fps Matchday Streams", included: true, isHighlighted: true },
+      { text: "15,739 Movies & Series On-Demand + 232 Countries", included: true, isHighlighted: true },
+      { text: "7-Day EPG TV Guide & UK Catch-Up Playback", included: true },
+      { text: "Anti-Freeze 99.9% Uptime Dedicated UK Backbone", included: true, isHighlighted: true },
+      { text: "Priority 24/7 WhatsApp Activation & Live Chat Support", included: true },
+      { text: "Instant 3-Minute Setup on Any Smart Device", included: true }
+    ]
+  },
+  {
+    id: "royal-24m",
+    duration: "24 Months",
+    durationMonths: 24,
+    name: "Royal 24 Months",
+    subtitle: "Lowest equivalent monthly price locked for two full years",
+    badge: "Lowest Monthly Price",
+    priceGBP: 100,
+    originalPriceLabel: "\xA3189.99 / \xA3299.99",
+    periodLabel: "every 24 months",
+    monthlyEquivalentGBP: 4.17,
+    connections: 1,
+    connectionNote: "Up to 4 devices \xB7 20% OFF every extra device",
+    features: [
+      { text: "Up to 4 Devices Supported (20% OFF Every Extra Device)", included: true, isHighlighted: true },
+      { text: "24 Full Months of 30,235 Live Channels Across 232 Countries", included: true, isHighlighted: true },
+      { text: "All 4K UHD Sports, Premier League, F1, UFC & Boxing PPV", included: true, isHighlighted: true },
+      { text: "Complete 15,739 Movies & Series On-Demand Library", included: true, isHighlighted: true },
+      { text: "Full EPG Electronic Programme Guide & Catch-Up", included: true },
+      { text: "VIP Anti-Freeze Load-Balanced UK/EU Servers", included: true },
+      { text: "Dedicated Priority WhatsApp & Live Chat Support", included: true },
+      { text: "Free Device Migration Assistance Anytime", included: true }
+    ]
+  }
+];
+var CONTACT_INFO = {
+  brandName: "Royal British IPTV UK",
+  shortName: "Royal British IPTV",
+  website: "https://royalbritishiptv.com/iptv-uk-1/",
+  whatsappNumber: "+447418378240",
+  whatsappDisplay: "+44-7418-378240",
+  whatsappUrl: "https://wa.me/447418378240",
+  email: "info@royalbritishiptvuk.com",
+  city: "London",
+  region: "Greater London",
+  country: "United Kingdom",
+  countryCode: "GB",
+  postalCode: "EC1A 1BB",
+  streetAddress: "71-75 Shelton Street, Covent Garden"
+};
+
+// src/data/trialFaqs.ts
+var FREE_TRIAL_UK_FAQS = [
+  {
+    question: "Is the Royal British IPTV UK free trial really 100% free with no credit card?",
+    answer: "Yes. Our 6-hour Free IPTV Trial UK costs \xA30 and requires no credit card, debit card, PayPal, or billing details. You simply choose your device, request your test credentials on WhatsApp (+44-7418-378240), and test the streams with zero obligation."
+  },
+  {
+    question: "How long does the free UK IPTV trial last and when does it start?",
+    answer: "The free test pass lasts for a full 6 consecutive hours from the moment our team activates your Xtream Codes or M3U credentials. You can request activation right before a live Premier League, Champions League, Formula 1, or boxing event to test real matchday performance."
+  },
+  {
+    question: "Can I watch Premier League 4K and Saturday 3:00 PM games during the free trial?",
+    answer: "Yes. Your 6-hour UK trial unlocks the exact same live server package as paid subscribers, including all 30,235 live channels across 232 countries (2,484 sports channels, 617 UK live channels), Sky Sports 4K, TNT Sports Ultimate, Premier League Saturday 3:00 PM fixtures, Formula 1, UFC, plus 15,739 movies & series on demand."
+  },
+  {
+    question: "Which devices are supported for the free IPTV trial in the UK?",
+    answer: "You can test our UK IPTV trial on Amazon Fire TV Stick (including Firestick 4K Max), Samsung Smart TV (Tizen), LG Smart TV (webOS), Android TV boxes, Nvidia Shield, Apple TV 4K, iPhone, iPad, Android phones, Windows PC, Mac, and MAG or Formuler boxes using TiviMate, IPTV Smarters Pro, or IBO Player."
+  },
+  {
+    question: "How fast will I receive my free IPTV trial login details?",
+    answer: "Most free UK trial credentials (Xtream Codes Server URL, Username, Password, and M3U + EPG link) are delivered within 2 to 3 minutes via WhatsApp, 24 hours a day including matchday evenings and weekends."
+  },
+  {
+    question: "What happens when my 6-hour free IPTV trial expires?",
+    answer: "Your trial line automatically expires after 6 hours with zero automatic charges or hidden renewals. If you are happy with the 4K picture quality and zero-buffering stability, you can upgrade to our 6 Months (\xA340.00), 12 Months (\xA360.00 Best Value), or 24 Months (\xA3100.00) plan at any time."
+  }
+];
+
+// src/data/eplFaqs.ts
+var EPL_12M_FAQS = [
+  {
+    id: "epl12-1",
+    question: "What is included in the IPTV Subscription 12 Months English Premier League plan?",
+    answer: "Our 12-month Royal British IPTV plan (\xA360/year for 1 device, with 20% off every extra screen up to 4 devices) includes all 380 English Premier League fixtures in 4K UHD & 60fps, Saturday 3pm English-commentary international feeds, Sky Sports UHD, TNT Sports Ultimate, FA Cup, Carabao Cup, UEFA Champions League, plus 30,235 live channels across 232 countries and 15,739 movies & series."
+  },
+  {
+    id: "epl12-2",
+    question: "Can I watch Saturday 3pm English Premier League matches without blackout issues?",
+    answer: "Yes. Alongside UK Sky Sports and TNT Sports channels, your 12-month English Premier League IPTV subscription includes dedicated English-commentary international Premier League bouquets (Peacock, USA Network, Optus Sport, Astro SuperSport, and SuperSport) so every Saturday 3pm kick-off is available live."
+  },
+  {
+    id: "epl12-3",
+    question: "How fast is activation when I order my 12-month EPL IPTV subscription?",
+    answer: "Orders are handled exclusively via our 24/7 UK WhatsApp desk (+44-7418-378240). Once confirmed, your Xtream Codes and M3U login credentials are delivered in 3 to 5 minutes for Amazon Firestick 4K, Samsung/LG Smart TV, Apple TV, Android TV, or TiviMate."
+  },
+  {
+    id: "epl12-4",
+    question: "Can I share my 12-month Premier League IPTV subscription across multiple TVs at home?",
+    answer: "Yes! You can add up to 4 simultaneous devices on one subscription and receive an automatic 20% discount on every additional device\u2014ideal for watching live football in the lounge and bedroom simultaneously."
+  }
+];
+var EPL_SUB_FAQS = [
+  {
+    id: "eplsub-1",
+    question: "Which Subscription EPL IPTV plan is best for the full English Premier League season?",
+    answer: "Our 12-Month Royal Plan (\xA360) is the #1 choice for UK supporters because it covers the entire August-to-May English Premier League campaign, pre-season friendlies, FA Cup, and Champions League knockout rounds at \xA35.00/month equivalent. We also offer 6-Month (\xA340) and 24-Month (\xA3100) United Kingdom IPTV & British IPTV Subscription Plans."
+  },
+  {
+    id: "eplsub-2",
+    question: "Does the EPL IPTV subscription buffer during big matches like Arsenal vs Man City or Liverpool vs Man Utd?",
+    answer: "No. Royal British IPTV UK uses multi-node UK and European anti-freeze server routing with backup 50fps/60fps feeds for every headline Premier League fixture, keeping streams locked and smooth even during peak Sunday Super Sunday kick-offs."
+  },
+  {
+    id: "eplsub-3",
+    question: "Can I test the Subscription EPL IPTV streams before paying?",
+    answer: "Yes. Request our Free 6-Hour 4K UK IPTV Trial via WhatsApp (+44-7418-378240) with zero credit card required to inspect Sky Sports 4K, TNT Sports, and live Premier League channels directly on your own TV."
+  },
+  {
+    id: "eplsub-4",
+    question: "Which apps work best for watching EPL IPTV in 4K 60fps?",
+    answer: "We recommend TiviMate on Amazon Firestick 4K Max / Android TV / Nvidia Shield, IBO Player Pro on Samsung Tizen & LG webOS Smart TVs, and IPTV Smarters Pro on iPhone, iPad, Mac, and Windows PC."
+  }
+];
+
+// src/utils/siteBase.ts
+var SITE_BASE_PATH = "/iptv-uk-1";
+var SITE_BASE_PREFIX = "/iptv-uk-1/";
+var LEGACY_SITE_BASE_PATH = "/iptv-uk";
+var LEGACY_SITE_BASE_PREFIX = "/iptv-uk/";
+var LEGACY_ROOT_EXACT_ROUTES = /* @__PURE__ */ new Set([
+  "/",
+  "/pricing",
+  "/channel-list",
+  "/channels",
+  "/movies",
+  "/series",
+  "/reviews",
+  "/community-reviews",
+  "/devices",
+  "/iptv-guide",
+  "/guide",
+  "/blog",
+  "/free-iptv-trial-uk",
+  "/free-trial",
+  "/trial",
+  "/iptv-subscription-12-months-english-premier-league",
+  "/subscription-epl-iptv",
+  "/faq",
+  "/contact",
+  "/admin",
+  "/sitemap.xml",
+  "/sitemap-pages.xml",
+  "/sitemap-blogs.xml",
+  "/sitemap-channels.xml",
+  "/sitemap-movies.xml",
+  "/sitemap-series.xml",
+  "/rss.xml",
+  "/reviews-feed.xml",
+  "/reviews-schema.json",
+  "/product-feed.json",
+  "/product-feed.xml",
+  "/site.webmanifest"
+]);
+var NON_REDIRECT_PREFIXES = [
+  "/iptv-uk-1/",
+  "/api/",
+  "/@vite",
+  "/@fs",
+  "/@id",
+  "/@react-refresh",
+  "/node_modules/",
+  "/src/"
+];
+var ROOT_ONLY_EXACT_PATHS = /* @__PURE__ */ new Set(["/robots.txt", "/favicon.ico"]);
+var OTHER_IPTV_DIR_REGEX = /^\/iptv-uk(?:-[^/]+)?(\/.*)?$/i;
+function isKnownAppSubpath(subpath) {
+  const normalized = subpath.replace(/\/+$/, "") || "/";
+  return LEGACY_ROOT_EXACT_ROUTES.has(normalized) || normalized.startsWith("/blog/") || normalized.startsWith("/channel-list/") || normalized.startsWith("/movies/") || normalized.startsWith("/series/");
+}
+function withBasePath(pathOrUrl) {
+  const raw = (pathOrUrl || "").trim();
+  if (!raw) return SITE_BASE_PREFIX;
+  if (/^(?:https?:|mailto:|tel:|data:|blob:|#)/i.test(raw) || raw.startsWith("//")) {
+    return raw;
+  }
+  let normalized = raw.startsWith("/src/assets/images/") ? `/assets/images/${raw.slice("/src/assets/images/".length)}` : raw;
+  if (!normalized.startsWith("/")) {
+    normalized = `/${normalized}`;
+  }
+  if (normalized === SITE_BASE_PATH || normalized.startsWith(SITE_BASE_PREFIX)) {
+    return normalized === SITE_BASE_PATH ? SITE_BASE_PREFIX : normalized;
+  }
+  const siblingMatch = normalized.match(OTHER_IPTV_DIR_REGEX);
+  if (siblingMatch) {
+    const tail = siblingMatch[1] || "/";
+    return tail === "/" ? SITE_BASE_PREFIX : `${SITE_BASE_PATH}${tail}`;
+  }
+  if (normalized === "/") {
+    return SITE_BASE_PREFIX;
+  }
+  return `${SITE_BASE_PATH}${normalized}`;
+}
+function stripBasePath(pathname) {
+  const raw = (pathname || "/").trim() || "/";
+  const [pathOnly] = raw.split(/[?#]/);
+  if (pathOnly === SITE_BASE_PATH || pathOnly === SITE_BASE_PREFIX || pathOnly === LEGACY_SITE_BASE_PATH || pathOnly === LEGACY_SITE_BASE_PREFIX) {
+    return "/";
+  }
+  if (pathOnly.startsWith(SITE_BASE_PREFIX)) {
+    const rest = pathOnly.slice(SITE_BASE_PATH.length).replace(/\/+$/, "");
+    return rest || "/";
+  }
+  const siblingMatch = pathOnly.match(OTHER_IPTV_DIR_REGEX);
+  if (siblingMatch) {
+    const rest = (siblingMatch[1] || "").replace(/\/+$/, "");
+    return rest || "/";
+  }
+  const clean = pathOnly.replace(/\/+$/, "");
+  return clean || "/";
+}
+function resolveRootRedirectTarget(pathname, search = "") {
+  const rawPath = (pathname || "/").trim() || "/";
+  const query = search && !search.startsWith("?") ? `?${search}` : search;
+  if (rawPath === SITE_BASE_PATH) {
+    return `${SITE_BASE_PREFIX}${query}`;
+  }
+  if (ROOT_ONLY_EXACT_PATHS.has(rawPath) || NON_REDIRECT_PREFIXES.some((prefix) => rawPath.startsWith(prefix))) {
+    return null;
+  }
+  const siblingMatch = rawPath.match(OTHER_IPTV_DIR_REGEX);
+  if (siblingMatch) {
+    const rawTail = siblingMatch[1] || "";
+    const normalizedTail = rawTail.replace(/\/+$/, "");
+    if (!normalizedTail || normalizedTail === "/") {
+      return `${SITE_BASE_PREFIX}${query}`;
+    }
+    if (isKnownAppSubpath(normalizedTail)) {
+      return `${SITE_BASE_PATH}${normalizedTail}${query}`;
+    }
+    return `${SITE_BASE_PREFIX}${query}`;
+  }
+  const normalized = rawPath.replace(/\/+$/, "") || "/";
+  if (normalized === "/") {
+    return `${SITE_BASE_PREFIX}${query}`;
+  }
+  if (isKnownAppSubpath(normalized)) {
+    return `${SITE_BASE_PATH}${normalized}${query}`;
+  }
+  return `${SITE_BASE_PREFIX}${query}`;
+}
+
+// src/seo/catalogSeo.ts
+function slugifyCatalogName(input) {
+  return String(input || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").replace(/-{2,}/g, "-");
+}
+function buildCountrySlug(country, allCountries) {
+  const base = slugifyCatalogName(country.name) || slugifyCatalogName(country.code) || "country";
+  if (allCountries) {
+    const duplicate = allCountries.some(
+      (c) => c.code !== country.code && slugifyCatalogName(c.name) === base
+    );
+    if (duplicate) {
+      return `${base}-${slugifyCatalogName(country.code)}`;
+    }
+  }
+  return base;
+}
+function buildCategorySlug(categoryName) {
+  return slugifyCatalogName(categoryName) || "general";
+}
+function buildMovieSlug(movie, allMovies) {
+  const base = slugifyCatalogName(movie.year ? `${movie.title}-${movie.year}` : movie.title);
+  if (allMovies) {
+    const duplicate = allMovies.some(
+      (m) => m.id !== movie.id && slugifyCatalogName(m.year ? `${m.title}-${m.year}` : m.title) === base
+    );
+    if (duplicate) {
+      return `${base}-${slugifyCatalogName(movie.id)}`;
+    }
+  }
+  return base || slugifyCatalogName(movie.id);
+}
+function buildSeriesSlug(seriesItem, allSeries) {
+  const base = slugifyCatalogName(seriesItem.title);
+  if (allSeries) {
+    const duplicate = allSeries.some(
+      (s) => s.id !== seriesItem.id && slugifyCatalogName(s.title) === base
+    );
+    if (duplicate) {
+      return `${base}-${slugifyCatalogName(seriesItem.id)}`;
+    }
+  }
+  return base || slugifyCatalogName(seriesItem.id);
+}
+function parseCatalogPath(pathname) {
+  const clean = stripBasePath(pathname);
+  if (clean.startsWith("/channel-list/country/")) {
+    const slug = decodeURIComponent(clean.slice("/channel-list/country/".length)).replace(/\/+$/, "").trim();
+    return slug && !slug.includes("/") ? { kind: "country", slug } : null;
+  }
+  if (clean.startsWith("/channel-list/category/")) {
+    const slug = decodeURIComponent(clean.slice("/channel-list/category/".length)).replace(/\/+$/, "").trim();
+    return slug && !slug.includes("/") ? { kind: "category", slug } : null;
+  }
+  if (clean === "/movies") {
+    return { kind: "movies-hub" };
+  }
+  if (clean.startsWith("/movies/title/")) {
+    const slug = decodeURIComponent(clean.slice("/movies/title/".length)).replace(/\/+$/, "").trim();
+    return slug && !slug.includes("/") ? { kind: "movie-detail", slug } : null;
+  }
+  if (clean.startsWith("/movies/")) {
+    const slug = decodeURIComponent(clean.slice("/movies/".length)).replace(/\/+$/, "").trim();
+    return slug && !slug.includes("/") ? { kind: "movies-genre", slug } : null;
+  }
+  if (clean === "/series") {
+    return { kind: "series-hub" };
+  }
+  if (clean.startsWith("/series/title/")) {
+    const slug = decodeURIComponent(clean.slice("/series/title/".length)).replace(/\/+$/, "").trim();
+    return slug && !slug.includes("/") ? { kind: "series-detail", slug } : null;
+  }
+  if (clean.startsWith("/series/")) {
+    const slug = decodeURIComponent(clean.slice("/series/".length)).replace(/\/+$/, "").trim();
+    return slug && !slug.includes("/") ? { kind: "series-genre", slug } : null;
+  }
+  return null;
+}
+function escapeXml(value) {
+  return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+}
+function escapeHtml(value) {
+  return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function normalizeOriginSafe(rawOrigin) {
+  const value = (rawOrigin || "").trim().replace(/\/+$/, "");
+  if (/^https?:\/\/[^/\s]+$/i.test(value)) {
+    return value;
+  }
+  return "https://royalbritishiptv.com";
+}
+function getSiteRoot(originInput) {
+  return `${normalizeOriginSafe(originInput)}${SITE_BASE_PATH}`;
+}
+function toAbsImage(originInput, pathOrUrl) {
+  const origin = normalizeOriginSafe(originInput);
+  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
+  const normalized = pathOrUrl.startsWith("/src/assets/images/") ? `/assets/images/${pathOrUrl.slice("/src/assets/images/".length)}` : pathOrUrl;
+  return `${origin}${withBasePath(normalized)}`;
+}
+function buildUrlSetXml(entries) {
+  const seen = /* @__PURE__ */ new Set();
+  const urlNodes = [];
+  for (const entry of entries) {
+    if (seen.has(entry.loc)) continue;
+    seen.add(entry.loc);
+    const imgs = (entry.images || []).map(
+      (img) => `
+    <image:image>
+      <image:loc>${escapeXml(img.url)}</image:loc>
+      <image:title>${escapeXml(img.title)}</image:title>${img.caption ? `
+      <image:caption>${escapeXml(img.caption)}</image:caption>` : ""}
+    </image:image>`
+    ).join("");
+    urlNodes.push(`  <url>
+    <loc>${escapeXml(entry.loc)}</loc>
+    <lastmod>${escapeXml(entry.lastmod)}</lastmod>
+    <changefreq>${escapeXml(entry.changefreq)}</changefreq>
+    <priority>${escapeXml(entry.priority)}</priority>${imgs}
+  </url>`);
+  }
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${urlNodes.join("\n")}
+</urlset>
+`;
+}
+function generateSitemapIndexXml(originInput, lastmod) {
+  const siteRoot = getSiteRoot(originInput);
+  const dateStr = (lastmod || (/* @__PURE__ */ new Date()).toISOString().slice(0, 10)).slice(0, 10);
+  const childSitemaps = [
+    `${siteRoot}/sitemap-pages.xml`,
+    `${siteRoot}/sitemap-blogs.xml`,
+    `${siteRoot}/sitemap-channels.xml`,
+    `${siteRoot}/sitemap-movies.xml`,
+    `${siteRoot}/sitemap-series.xml`
+  ];
+  const nodes = childSitemaps.map(
+    (loc) => `  <sitemap>
+    <loc>${escapeXml(loc)}</loc>
+    <lastmod>${escapeXml(dateStr)}</lastmod>
+  </sitemap>`
+  ).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${nodes}
+</sitemapindex>
+`;
+}
+function generatePagesSitemapXml(originInput, posts = [], approvedReviews = []) {
+  const siteRoot = getSiteRoot(originInput);
+  const today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+  const latestBlogDate = posts[0]?.publishedAt ? new Date(posts[0].publishedAt).toISOString().slice(0, 10) : today;
+  const latestReviewDate = approvedReviews[0]?.createdAt ? new Date(approvedReviews[0].createdAt).toISOString().slice(0, 10) : today;
+  const reviewImages = approvedReviews.slice(0, 30).map((r) => ({
+    url: toAbsImage(originInput, r.tvPhotoUrl),
+    title: `${r.customerName} (${r.city}, UK) \u2014 ${r.rating}/5 Royal British IPTV TV Review`
+  }));
+  return buildUrlSetXml([
+    {
+      loc: `${siteRoot}/`,
+      lastmod: latestBlogDate,
+      changefreq: "daily",
+      priority: "1.0",
+      images: [
+        { url: `${siteRoot}/assets/aistudio/App_Icon_5c137d99.png`, title: "Royal British IPTV UK Brand Icon" },
+        { url: `${siteRoot}/assets/aistudio/Main_Logo_2_997422bf.png`, title: "Royal British IPTV UK Main Logo" }
+      ]
+    },
+    {
+      loc: `${siteRoot}/reviews`,
+      lastmod: latestReviewDate,
+      changefreq: "daily",
+      priority: "0.95",
+      images: reviewImages.length > 0 ? reviewImages : [{ url: `${siteRoot}/assets/aistudio/App_Icon_5c137d99.png`, title: "Royal British IPTV UK Customer Reviews" }]
+    },
+    {
+      loc: `${siteRoot}/community-reviews`,
+      lastmod: latestReviewDate,
+      changefreq: "daily",
+      priority: "0.85"
+    },
+    {
+      loc: `${siteRoot}/free-iptv-trial-uk`,
+      lastmod: today,
+      changefreq: "weekly",
+      priority: "0.95",
+      images: [
+        { url: `${siteRoot}/assets/aistudio/App_Icon_5c137d99.png`, title: "Free IPTV Trial UK 6-Hour 4K Sports Test Pass" }
+      ]
+    },
+    { loc: `${siteRoot}/pricing`, lastmod: today, changefreq: "weekly", priority: "0.9" },
+    {
+      loc: `${siteRoot}/channel-list`,
+      lastmod: today,
+      changefreq: "weekly",
+      priority: "0.95",
+      images: [
+        {
+          url: `${siteRoot}/assets/aistudio/App_Icon_5c137d99.png`,
+          title: `${CATALOG_STATS.formatted.liveChannels} UK & Global IPTV Channel Directory`
+        }
+      ]
+    },
+    { loc: `${siteRoot}/devices`, lastmod: today, changefreq: "monthly", priority: "0.8" },
+    { loc: `${siteRoot}/iptv-guide`, lastmod: today, changefreq: "monthly", priority: "0.8" },
+    {
+      loc: `${siteRoot}/blog`,
+      lastmod: latestBlogDate,
+      changefreq: "daily",
+      priority: "0.9",
+      images: posts[0]?.imageUrl ? [{ url: toAbsImage(originInput, posts[0].imageUrl), title: posts[0].title }] : [{ url: `${siteRoot}/assets/aistudio/App_Icon_5c137d99.png`, title: "Royal British IPTV UK Editorial Blog" }]
+    },
+    {
+      loc: `${siteRoot}/iptv-subscription-12-months-english-premier-league`,
+      lastmod: today,
+      changefreq: "weekly",
+      priority: "0.95"
+    },
+    {
+      loc: `${siteRoot}/subscription-epl-iptv`,
+      lastmod: today,
+      changefreq: "weekly",
+      priority: "0.95"
+    },
+    { loc: `${siteRoot}/faq`, lastmod: today, changefreq: "monthly", priority: "0.7" },
+    { loc: `${siteRoot}/contact`, lastmod: today, changefreq: "monthly", priority: "0.7" }
+  ]);
+}
+function generateBlogsSitemapXml(originInput, posts = []) {
+  const siteRoot = getSiteRoot(originInput);
+  const today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+  return buildUrlSetXml(
+    posts.map((post) => {
+      const lastmod = (() => {
+        try {
+          return new Date(post.publishedAt).toISOString().slice(0, 10);
+        } catch {
+          return today;
+        }
+      })();
+      return {
+        loc: `${siteRoot}/blog/${encodeURIComponent(post.slug)}`,
+        lastmod,
+        changefreq: "weekly",
+        priority: "0.85",
+        images: post.imageUrl ? [
+          {
+            url: toAbsImage(originInput, post.imageUrl),
+            title: post.title,
+            caption: post.imageAlt || post.title
+          }
+        ] : void 0
+      };
+    })
+  );
+}
+function generateChannelsSitemapXml(originInput, manifest) {
+  const siteRoot = getSiteRoot(originInput);
+  const today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+  const entries = [];
+  for (const country of manifest.countries) {
+    const slug = buildCountrySlug(country, manifest.countries);
+    const priority = country.code === "UK" ? "0.95" : country.counts.live >= 300 ? "0.85" : country.counts.live >= 50 ? "0.75" : "0.65";
+    entries.push({
+      loc: `${siteRoot}/channel-list/country/${encodeURIComponent(slug)}`,
+      lastmod: today,
+      changefreq: "weekly",
+      priority
+    });
+  }
+  for (const category of manifest.categories) {
+    const slug = buildCategorySlug(category.name);
+    entries.push({
+      loc: `${siteRoot}/channel-list/category/${encodeURIComponent(slug)}`,
+      lastmod: today,
+      changefreq: "weekly",
+      priority: category.name === "Sports" ? "0.9" : "0.8"
+    });
+  }
+  return buildUrlSetXml(entries);
+}
+function generateMoviesSitemapXml(originInput, movies) {
+  const siteRoot = getSiteRoot(originInput);
+  const today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+  const entries = [
+    {
+      loc: `${siteRoot}/movies`,
+      lastmod: today,
+      changefreq: "weekly",
+      priority: "0.9"
+    }
+  ];
+  const genreSlugs = /* @__PURE__ */ new Set();
+  for (const movie of movies) {
+    const gSlug = buildCategorySlug(movie.category);
+    if (!genreSlugs.has(gSlug)) {
+      genreSlugs.add(gSlug);
+      entries.push({
+        loc: `${siteRoot}/movies/${encodeURIComponent(gSlug)}`,
+        lastmod: today,
+        changefreq: "weekly",
+        priority: "0.8"
+      });
+    }
+  }
+  for (const movie of movies) {
+    const mSlug = buildMovieSlug(movie, movies);
+    entries.push({
+      loc: `${siteRoot}/movies/title/${encodeURIComponent(mSlug)}`,
+      lastmod: today,
+      changefreq: "monthly",
+      priority: "0.75"
+    });
+  }
+  return buildUrlSetXml(entries);
+}
+function generateSeriesSitemapXml(originInput, seriesList) {
+  const siteRoot = getSiteRoot(originInput);
+  const today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+  const entries = [
+    {
+      loc: `${siteRoot}/series`,
+      lastmod: today,
+      changefreq: "weekly",
+      priority: "0.9"
+    }
+  ];
+  const genreSlugs = /* @__PURE__ */ new Set();
+  for (const item of seriesList) {
+    const gSlug = buildCategorySlug(item.category);
+    if (!genreSlugs.has(gSlug)) {
+      genreSlugs.add(gSlug);
+      entries.push({
+        loc: `${siteRoot}/series/${encodeURIComponent(gSlug)}`,
+        lastmod: today,
+        changefreq: "weekly",
+        priority: "0.8"
+      });
+    }
+  }
+  for (const item of seriesList) {
+    const sSlug = buildSeriesSlug(item, seriesList);
+    entries.push({
+      loc: `${siteRoot}/series/title/${encodeURIComponent(sSlug)}`,
+      lastmod: today,
+      changefreq: "monthly",
+      priority: "0.75"
+    });
+  }
+  return buildUrlSetXml(entries);
+}
+function buildSsrSemanticHtml(params) {
+  const cleanPath = stripBasePath(params.pathname);
+  const parsed = parseCatalogPath(params.pathname);
+  const catalog = params.catalog;
+  const manifest = catalog?.manifest;
+  const navLinks = [
+    { href: withBasePath("/"), label: "Home" },
+    { href: withBasePath("/pricing"), label: "Pricing Plans" },
+    { href: withBasePath("/channel-list"), label: "Channels" },
+    { href: withBasePath("/devices"), label: "Devices" },
+    { href: withBasePath("/iptv-guide"), label: "Setup Guide" },
+    { href: withBasePath("/reviews"), label: "Reviews" },
+    { href: withBasePath("/blog"), label: "Blog" },
+    { href: withBasePath("/free-iptv-trial-uk"), label: "Free Trial" },
+    { href: withBasePath("/contact"), label: "Contact" }
+  ].map((l) => `<a href="${escapeHtml(l.href)}">${escapeHtml(l.label)}</a>`).join("");
+  let heroBadge = "Royal British IPTV UK \xB7 4K UHD & 60fps Sports";
+  let heroHeading = params.title;
+  let heroLead = params.description;
+  let bodySections = "";
+  if (parsed?.kind === "country" && catalog?.country) {
+    const c = catalog.country;
+    const channels = catalog.countryChannels || [];
+    const movies = catalog.countryMovies || [];
+    const series = catalog.countrySeries || [];
+    const countryLinks = (manifest?.countries || []).filter((other) => other.code !== c.code).slice(0, 24).map((other) => {
+      const slug = buildCountrySlug(other, manifest?.countries);
+      return `<li><a href="${escapeHtml(withBasePath(`/channel-list/country/${slug}`))}">${escapeHtml(other.name)} IPTV Channels (${other.counts.live})</a></li>`;
+    }).join("");
+    const channelItems = channels.map(
+      (ch) => `<li><strong>${escapeHtml(ch.name)}</strong> \u2014 ${escapeHtml(ch.category)} (${escapeHtml(ch.format)}${ch.network ? `, ${escapeHtml(ch.network)}` : ""})</li>`
+    ).join("");
+    const movieItems = movies.map((m) => {
+      const slug = buildMovieSlug(m, catalog.movies);
+      return `<li><a href="${escapeHtml(withBasePath(`/movies/title/${slug}`))}">${escapeHtml(m.title)} (${escapeHtml(m.year)}) \u2014 ${escapeHtml(m.format)}</a></li>`;
+    }).join("");
+    const seriesItems = series.map((s) => {
+      const slug = buildSeriesSlug(s, catalog.series);
+      return `<li><a href="${escapeHtml(withBasePath(`/series/title/${slug}`))}">${escapeHtml(s.title)} \u2014 ${escapeHtml(s.seasons)}</a></li>`;
+    }).join("");
+    heroBadge = `${c.name} Live IPTV Directory \xB7 ${c.region}`;
+    heroHeading = `${c.name} IPTV Live Channels (${c.counts.live.toLocaleString()} Feeds) \u2014 Royal British IPTV UK`;
+    heroLead = `${params.description} Region: ${c.region} \xB7 Live Channels: ${c.counts.live.toLocaleString()} \xB7 Featured Movies: ${movies.length} \xB7 Featured TV Series: ${series.length} \xB7 Instant WhatsApp Ordering: ${CONTACT_INFO.whatsappDisplay}`;
+    bodySections = `
+      <section>
+        <h2>All ${channels.length.toLocaleString()} Live TV Channels in ${escapeHtml(c.name)}</h2>
+        <ul>${channelItems}</ul>
+      </section>
+      ${movies.length > 0 ? `<section><h2>${escapeHtml(c.name)} On-Demand Movies</h2><ul>${movieItems}</ul></section>` : ""}
+      ${series.length > 0 ? `<section><h2>${escapeHtml(c.name)} On-Demand TV Series</h2><ul>${seriesItems}</ul></section>` : ""}
+      <section><h2>Explore More Countries</h2><ul>${countryLinks}</ul></section>
+    `;
+  } else if (parsed?.kind === "category" && catalog?.categoryName) {
+    const catName = catalog.categoryName;
+    const channels = (catalog.categoryChannels || []).slice(0, 400);
+    const catLinks = (manifest?.categories || []).map(
+      (cat) => `<li><a href="${escapeHtml(withBasePath(`/channel-list/category/${buildCategorySlug(cat.name)}`))}">${escapeHtml(cat.name)} (${cat.count.toLocaleString()} channels)</a></li>`
+    ).join("");
+    const channelItems = channels.map(
+      (ch) => `<li><strong>${escapeHtml(ch.name)}</strong> (${escapeHtml(ch.countryCode)}) \u2014 ${escapeHtml(ch.format)}</li>`
+    ).join("");
+    heroBadge = `${catName} IPTV Bouquet \xB7 Royal British IPTV UK`;
+    heroHeading = `${catName} Live IPTV Channels (${(catalog.categoryTotalCount || channels.length).toLocaleString()} Feeds)`;
+    bodySections = `
+      <section><h2>Featured ${escapeHtml(catName)} Channels</h2><ul>${channelItems}</ul></section>
+      <section><h2>All IPTV Channel Categories</h2><ul>${catLinks}</ul></section>
+    `;
+  } else if (parsed?.kind === "movie-detail" && catalog?.movie) {
+    const m = catalog.movie;
+    const genreSlug = buildCategorySlug(m.category);
+    const countryObj = manifest?.countries.find((c) => c.code === m.countryCode);
+    const countrySlug = countryObj ? buildCountrySlug(countryObj, manifest?.countries) : null;
+    const related = (catalog.movies || []).filter((other) => other.id !== m.id && other.category === m.category).slice(0, 12).map((other) => {
+      const slug = buildMovieSlug(other, catalog.movies);
+      return `<li><a href="${escapeHtml(withBasePath(`/movies/title/${slug}`))}">${escapeHtml(other.title)} (${escapeHtml(other.year)})</a></li>`;
+    }).join("");
+    heroBadge = `${m.category} \xB7 ${m.format} On-Demand`;
+    heroHeading = `Watch ${m.title} (${m.year}) in ${m.format} \u2014 Royal British IPTV UK`;
+    bodySections = `
+      <section>
+        <h2>Movie Details</h2>
+        <ul>
+          <li>Title: ${escapeHtml(m.title)}</li>
+          <li>Release Year: ${escapeHtml(m.year)}</li>
+          <li>Genre: <a href="${escapeHtml(withBasePath(`/movies/${genreSlug}`))}">${escapeHtml(m.category)}</a></li>
+          <li>Video Quality: ${escapeHtml(m.format)}</li>
+          <li>IMDb Rating: ${escapeHtml(m.rating)}/10</li>
+          <li>Country: ${countrySlug ? `<a href="${escapeHtml(withBasePath(`/channel-list/country/${countrySlug}`))}">${escapeHtml(m.country)}</a>` : escapeHtml(m.country)}</li>
+        </ul>
+      </section>
+      <section><h2>Related ${escapeHtml(m.category)} Movies</h2><ul>${related}</ul></section>
+    `;
+  } else if (parsed?.kind === "movies-hub" || parsed?.kind === "movies-genre") {
+    const list = catalog?.movies || [];
+    const genreName = catalog?.genreName || null;
+    const filtered = genreName ? list.filter((m) => m.category === genreName) : list;
+    const genres = Array.from(new Set(list.map((m) => m.category)));
+    const genreLinks = genres.map(
+      (g) => `<li><a href="${escapeHtml(withBasePath(`/movies/${buildCategorySlug(g)}`))}">${escapeHtml(g)} Movies</a></li>`
+    ).join("");
+    const movieLinks = filtered.map((m) => {
+      const slug = buildMovieSlug(m, list);
+      return `<li><a href="${escapeHtml(withBasePath(`/movies/title/${slug}`))}">${escapeHtml(m.title)} (${escapeHtml(m.year)})</a> \u2014 ${escapeHtml(m.category)} \xB7 ${escapeHtml(m.format)} \xB7 IMDb ${escapeHtml(m.rating)}/10</li>`;
+    }).join("");
+    heroBadge = "4K & Full HD Movies On-Demand";
+    heroHeading = genreName ? `${genreName} 4K Movies Catalog` : `4K & Full HD Movies On-Demand Directory (${CATALOG_STATS.formatted.moviesAndSeries} Movies & Series)`;
+    bodySections = `
+      <section><h2>Browse Movies by Genre</h2><ul>${genreLinks}</ul></section>
+      <section><h2>${genreName ? `${escapeHtml(genreName)} Titles` : "Featured On-Demand Movies"} (${filtered.length})</h2><ul>${movieLinks}</ul></section>
+    `;
+  } else if (parsed?.kind === "series-detail" && catalog?.seriesItem) {
+    const s = catalog.seriesItem;
+    const genreSlug = buildCategorySlug(s.category);
+    const countryObj = manifest?.countries.find((c) => c.code === s.countryCode);
+    const countrySlug = countryObj ? buildCountrySlug(countryObj, manifest?.countries) : null;
+    const related = (catalog.series || []).filter((other) => other.id !== s.id && other.category === s.category).slice(0, 12).map((other) => {
+      const slug = buildSeriesSlug(other, catalog.series);
+      return `<li><a href="${escapeHtml(withBasePath(`/series/title/${slug}`))}">${escapeHtml(other.title)} (${escapeHtml(other.seasons)})</a></li>`;
+    }).join("");
+    heroBadge = `${s.category} TV Series Boxset`;
+    heroHeading = `Watch ${s.title} Online in 4K/HD \u2014 Royal British IPTV UK`;
+    bodySections = `
+      <section>
+        <h2>Series Details</h2>
+        <ul>
+          <li>Series: ${escapeHtml(s.title)}</li>
+          <li>Seasons Available: ${escapeHtml(s.seasons)}</li>
+          <li>Genre: <a href="${escapeHtml(withBasePath(`/series/${genreSlug}`))}">${escapeHtml(s.category)}</a> (${escapeHtml(s.genre)})</li>
+          <li>Years: ${escapeHtml(s.releaseDate)}</li>
+          <li>Country: ${countrySlug ? `<a href="${escapeHtml(withBasePath(`/channel-list/country/${countrySlug}`))}">${escapeHtml(s.country)}</a>` : escapeHtml(s.country)}</li>
+        </ul>
+      </section>
+      <section><h2>Related ${escapeHtml(s.category)} TV Series</h2><ul>${related}</ul></section>
+    `;
+  } else if (parsed?.kind === "series-hub" || parsed?.kind === "series-genre") {
+    const list = catalog?.series || [];
+    const genreName = catalog?.genreName || null;
+    const filtered = genreName ? list.filter((s) => s.category === genreName) : list;
+    const genres = Array.from(new Set(list.map((s) => s.category)));
+    const genreLinks = genres.map(
+      (g) => `<li><a href="${escapeHtml(withBasePath(`/series/${buildCategorySlug(g)}`))}">${escapeHtml(g)} TV Series</a></li>`
+    ).join("");
+    const seriesLinks = filtered.map((s) => {
+      const slug = buildSeriesSlug(s, list);
+      return `<li><a href="${escapeHtml(withBasePath(`/series/title/${slug}`))}">${escapeHtml(s.title)}</a> \u2014 ${escapeHtml(s.seasons)} \xB7 ${escapeHtml(s.genre)} (${escapeHtml(s.releaseDate)})</li>`;
+    }).join("");
+    heroBadge = "4K & Full HD TV Series Boxsets";
+    heroHeading = genreName ? `${genreName} TV Series Boxsets` : `4K & Full HD TV Series Boxsets Directory (${CATALOG_STATS.formatted.moviesAndSeries} Movies & Series)`;
+    bodySections = `
+      <section><h2>Browse TV Series by Genre</h2><ul>${genreLinks}</ul></section>
+      <section><h2>${genreName ? `${escapeHtml(genreName)} Series` : "Featured TV Series Boxsets"} (${filtered.length})</h2><ul>${seriesLinks}</ul></section>
+    `;
+  } else if (params.activePost) {
+    const p = params.activePost;
+    const sectionsHtml = (p.sections || []).map(
+      (sec) => `
+      <section>
+        <h2>${escapeHtml(sec.heading)}</h2>
+        ${(sec.paragraphs || []).map((para) => `<p>${escapeHtml(para)}</p>`).join("")}
+        ${sec.bullets && sec.bullets.length > 0 ? `<ul>${sec.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>` : ""}
+      </section>`
+    ).join("");
+    heroBadge = `${p.category} \xB7 Royal British IPTV UK Blog`;
+    heroHeading = p.title;
+    heroLead = p.subtitle;
+    bodySections = `<article>${sectionsHtml}</article>`;
+  } else if (cleanPath === "/iptv-subscription-12-months-english-premier-league") {
+    heroBadge = "Annual Season Pass \xB7 All 380 English Premier League Matches in 4K 60fps";
+    heroHeading = "IPTV Subscription 12 Months English Premier League (4K UHD UK)";
+    bodySections = `
+      <section>
+        <h2>12-Month English Premier League IPTV Highlights (\xA360/Year)</h2>
+        <ul>
+          <li>All 380 English Premier League matches in 4K UHD &amp; 60fps</li>
+          <li>Sky Sports Main Event 4K UHD, Sky Sports Premier League FHD &amp; TNT Sports Ultimate 4K</li>
+          <li>Saturday 3pm English-commentary international Premier League feeds</li>
+          <li>20% off every extra device up to 4 screens \u2014 United Kingdom IPTV &amp; British IPTV Subscription Plans</li>
+          <li><a href="${escapeHtml(withBasePath("/subscription-epl-iptv"))}">Compare all Subscription EPL IPTV plans</a></li>
+          <li><a href="${escapeHtml(withBasePath("/free-iptv-trial-uk"))}">Claim Free 6-Hour 4K Premier League Trial</a></li>
+        </ul>
+      </section>
+    `;
+  } else if (cleanPath === "/subscription-epl-iptv") {
+    heroBadge = "United Kingdom EPL Specialist \xB7 Instant WhatsApp Activation";
+    heroHeading = "Subscription EPL IPTV UK \u2014 Live 4K English Premier League Plans";
+    bodySections = `
+      <section>
+        <h2>Subscription EPL IPTV Packages (6, 12 &amp; 24 Months)</h2>
+        <ul>
+          <li>6-Month EPL Pass (\xA340) \xB7 12-Month Full Season Royal Pass (\xA360) \xB7 24-Month VIP Pass (\xA3100)</li>
+          <li>Multi-node UK anti-freeze servers engineered for Super Sunday &amp; Champions League nights</li>
+          <li>Works on Amazon Firestick 4K, Samsung &amp; LG Smart TVs, TiviMate, Apple TV &amp; IPTV Smarters</li>
+          <li>Part of Royal British IPTV UK \u2014 United Kingdom IPTV &amp; British IPTV Subscription Plans</li>
+          <li><a href="${escapeHtml(withBasePath("/iptv-subscription-12-months-english-premier-league"))}">View IPTV Subscription 12 Months English Premier League Pass</a></li>
+          <li><a href="${escapeHtml(withBasePath("/free-iptv-trial-uk"))}">Start Free 6-Hour 4K UK IPTV Trial</a></li>
+        </ul>
+      </section>
+    `;
+  } else if (cleanPath === "/community-reviews") {
+    const allApproved = (params.reviews || []).filter((r) => r.status === "approved");
+    const forumReviewsHtml = allApproved.map((r) => {
+      const approvedReplies = (r.replies || []).filter((rep) => rep.status === "approved");
+      const repliesListHtml = approvedReplies.length > 0 ? `<ul>${approvedReplies.map(
+        (rep) => `<li><strong>${escapeHtml(rep.authorName)}${rep.authorLocation ? ` (${escapeHtml(rep.authorLocation)})` : ""}</strong>: ${escapeHtml(rep.body)}</li>`
+      ).join("")}</ul>` : "";
+      return `<li id="review-${escapeHtml(r.id)}"><strong>${escapeHtml(r.customerName)} (${escapeHtml(
+        r.city
+      )}) \u2014 ${r.rating}/5</strong>${r.sourcePlatform ? ` <em>via ${escapeHtml(r.sourcePlatform)}</em>` : ""}: ${escapeHtml(r.comment)}${repliesListHtml}</li>`;
+    }).join("");
+    heroBadge = "Verified Community & Discussion Forum Reviews Archive";
+    heroHeading = "Verified Community & Forum Reviews \u2014 Royal British IPTV UK";
+    bodySections = `
+      <section>
+        <h2>All Verified Customer &amp; Forum Reviews (${allApproved.length})</h2>
+        <ul>${forumReviewsHtml}</ul>
+      </section>
+      <section>
+        <h2>Explore United Kingdom IPTV &amp; British IPTV Subscription Plans</h2>
+        <ul>
+          <li><a href="${escapeHtml(withBasePath("/"))}">Royal British IPTV UK Home</a></li>
+          <li><a href="${escapeHtml(withBasePath("/pricing"))}">Compare 6, 12 &amp; 24 Month UK IPTV Plans</a></li>
+          <li><a href="${escapeHtml(withBasePath("/free-iptv-trial-uk"))}">Claim Free 6-Hour 4K UK IPTV Trial</a></li>
+        </ul>
+      </section>
+    `;
+  } else {
+    const topCountriesHtml = (manifest?.countries || []).slice(0, 36).map((c) => {
+      const slug = buildCountrySlug(c, manifest?.countries);
+      return `<li><a href="${escapeHtml(withBasePath(`/channel-list/country/${slug}`))}">${escapeHtml(c.name)} IPTV (${c.counts.live.toLocaleString()} live channels)</a></li>`;
+    }).join("");
+    const topCategoriesHtml = (manifest?.categories || []).map(
+      (cat) => `<li><a href="${escapeHtml(withBasePath(`/channel-list/category/${buildCategorySlug(cat.name)}`))}">${escapeHtml(cat.name)} Channels (${cat.count.toLocaleString()})</a></li>`
+    ).join("");
+    const recentBlogsHtml = (params.posts || []).slice(0, 15).map(
+      (post) => `<li><a href="${escapeHtml(withBasePath(`/blog/${encodeURIComponent(post.slug)}`))}">${escapeHtml(post.title)}</a></li>`
+    ).join("");
+    const reviewsHtml = (params.reviews || []).filter((r) => r.status === "approved").slice(0, 10).map(
+      (r) => `<li><strong>${escapeHtml(r.customerName)} (${escapeHtml(r.city)}) \u2014 ${r.rating}/5</strong>: ${escapeHtml(r.comment)}</li>`
+    ).join("");
+    heroBadge = "Best IPTV Provider in the UK \xB7 United Kingdom IPTV & British IPTV Subscription Plans";
+    if (cleanPath === "/") {
+      heroHeading = "British IPTV Subscription \u2013 Best IPTV Provider in the UK | UK IPTV Subscription & United Kingdom IPTV for British Viewers";
+    }
+    bodySections = `
+      <section>
+        <h2>British IPTV Subscription &amp; UK IPTV Subscription Guides for British Viewers</h2>
+        <ul>
+          <li><a href="${escapeHtml(withBasePath("/iptv-subscription-12-months-english-premier-league"))}">IPTV Subscription 12 Months English Premier League (4K 60fps)</a></li>
+          <li><a href="${escapeHtml(withBasePath("/subscription-epl-iptv"))}">Subscription EPL IPTV UK \u2014 Flexible 6, 12 &amp; 24 Month Plans</a></li>
+          <li><a href="${escapeHtml(withBasePath("/pricing"))}">United Kingdom IPTV &amp; British IPTV Subscription Plans Pricing</a></li>
+          <li><a href="${escapeHtml(withBasePath("/free-iptv-trial-uk"))}">Free 6-Hour 4K UK IPTV Subscription Trial via WhatsApp</a></li>
+        </ul>
+      </section>
+      ${topCountriesHtml ? `<section><h2>Live United Kingdom IPTV &amp; Global Channels (${CATALOG_STATS.formatted.countries} Countries)</h2><ul>${topCountriesHtml}</ul></section>` : ""}
+      ${topCategoriesHtml ? `<section><h2>Browse Channels by Category</h2><ul>${topCategoriesHtml}</ul></section>` : ""}
+      ${recentBlogsHtml ? `<section><h2>Latest UK Sports &amp; Streaming Guides</h2><ul>${recentBlogsHtml}</ul></section>` : ""}
+      ${reviewsHtml ? `<section><h2>Verified UK Customer Reviews</h2><ul>${reviewsHtml}</ul></section>` : ""}
+    `;
+  }
+  return `<div class="ssr-seo-shell">
+      <header class="ssr-seo-header">
+        <div class="ssr-seo-header-inner">
+          <a class="ssr-seo-brand" href="${escapeHtml(withBasePath("/"))}">
+            <img src="${escapeHtml(withBasePath("/assets/aistudio/Main_Logo_2_997422bf.png"))}" alt="Royal British IPTV UK" height="36" />
+          </a>
+          <nav class="ssr-seo-nav" aria-label="Primary Directory Navigation">${navLinks}</nav>
+        </div>
+      </header>
+      <main>
+        <section class="ssr-seo-hero">
+          <div class="ssr-seo-badge">${escapeHtml(heroBadge)}</div>
+          <h1>${escapeHtml(heroHeading)}</h1>
+          <p>${escapeHtml(heroLead)}</p>
+          <div class="ssr-seo-cta-row">
+            <a class="ssr-seo-cta-primary" href="${escapeHtml(withBasePath("/free-iptv-trial-uk"))}">Get Free 6-Hour Trial</a>
+            <a class="ssr-seo-cta-secondary" href="${escapeHtml(withBasePath("/pricing"))}">View UK Plans</a>
+          </div>
+          <div class="ssr-seo-stats">
+            <div class="ssr-seo-stat"><strong>${escapeHtml(CATALOG_STATS.formatted.liveChannels)}</strong><span>Live Channels</span></div>
+            <div class="ssr-seo-stat"><strong>${escapeHtml(CATALOG_STATS.formatted.moviesAndSeries)}</strong><span>Movies &amp; Series</span></div>
+            <div class="ssr-seo-stat"><strong>99.9%</strong><span>Anti-Freeze Uptime</span></div>
+          </div>
+        </section>
+        <div class="ssr-seo-body">${bodySections}</div>
+      </main>
+      <footer class="ssr-seo-footer">
+        <p>${escapeHtml(CONTACT_INFO.brandName)} \xB7 United Kingdom IPTV &amp; British IPTV Subscription Plans \xB7 London, United Kingdom \xB7 WhatsApp Support: ${escapeHtml(CONTACT_INFO.whatsappDisplay)}</p>
+      </footer>
+    </div>`;
+}
+
+// src/seo/seoEngine.ts
+var DEFAULT_SITE_ORIGIN = "https://royalbritishiptv.com";
+var LANGUAGE_TO_LOCALE = {
+  en: { htmlLang: "en-GB", ogLocale: "en_GB" },
+  zh: { htmlLang: "zh-CN", ogLocale: "zh_CN" },
+  pt: { htmlLang: "pt-PT", ogLocale: "pt_PT" },
+  hu: { htmlLang: "hu-HU", ogLocale: "hu_HU" },
+  pl: { htmlLang: "pl-PL", ogLocale: "pl_PL" },
+  ar: { htmlLang: "ar", ogLocale: "ar_AR" },
+  fr: { htmlLang: "fr-FR", ogLocale: "fr_FR" },
+  es: { htmlLang: "es-ES", ogLocale: "es_ES" },
+  de: { htmlLang: "de-DE", ogLocale: "de_DE" }
+};
+function getLocaleInfo(langCode) {
+  return LANGUAGE_TO_LOCALE[langCode || "en"] || LANGUAGE_TO_LOCALE.en;
+}
+function normalizeOrigin(rawOrigin) {
+  const value = (rawOrigin || "").trim().replace(/\/+$/, "");
+  if (/^https?:\/\/[^/\s]+$/i.test(value)) {
+    return value;
+  }
+  return DEFAULT_SITE_ORIGIN;
+}
+function truncateText(text, maxLen) {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= maxLen) return clean;
+  const sliced = clean.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(" ");
+  return `${(lastSpace > maxLen * 0.6 ? sliced.slice(0, lastSpace) : sliced).trim()}\u2026`;
+}
+function formatBlogSeoTitle(postTitle) {
+  const clean = postTitle.replace(/\s+/g, " ").trim();
+  const suffix = " | Royal British IPTV";
+  if (clean.length + suffix.length <= 64) {
+    return `${clean}${suffix}`;
+  }
+  if (clean.length <= 62) {
+    return clean;
+  }
+  return truncateText(clean, 60);
+}
+function computeWordCount(post) {
+  const chunks = [post.title, post.subtitle, post.excerpt];
+  for (const section of post.sections || []) {
+    chunks.push(section.heading);
+    for (const p of section.paragraphs || []) chunks.push(p);
+    for (const b of section.bullets || []) chunks.push(b);
+  }
+  for (const k of post.keyTakeaways || []) chunks.push(k);
+  for (const faq of post.faqs || []) {
+    chunks.push(faq.question, faq.answer);
+  }
+  return chunks.join(" ").trim().split(/\s+/).filter(Boolean).length;
+}
+function dedupeKeywords(items, maxCount = 16) {
+  const seen = /* @__PURE__ */ new Set();
+  const result = [];
+  for (const raw of items) {
+    const clean = raw.replace(/\s+/g, " ").trim();
+    if (!clean) continue;
+    const key = clean.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    result.push(clean);
+    if (result.length >= maxCount) break;
+  }
+  return result.join(", ");
+}
+function toAbsoluteUrl(origin, pathOrUrl) {
+  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
+  const normalizedPath = pathOrUrl.startsWith("/src/assets/images/") ? `/assets/images/${pathOrUrl.slice("/src/assets/images/".length)}` : pathOrUrl;
+  return `${origin}${withBasePath(normalizedPath)}`;
+}
+function getSiteRoot2(origin) {
+  return `${origin}${SITE_BASE_PATH}`;
+}
+function computeAggregateRating(approvedReviews, summary) {
+  const total = summary?.totalApproved ?? approvedReviews.length;
+  if (total <= 0) return null;
+  const avg = typeof summary?.averageRating === "number" && summary.averageRating > 0 ? summary.averageRating : approvedReviews.reduce((acc, r) => acc + r.rating, 0) / approvedReviews.length;
+  return {
+    ratingValue: Number(avg).toFixed(1),
+    reviewCount: total
+  };
+}
+function buildReviewSchemaNodes(approvedReviews) {
+  return approvedReviews.filter((rev) => rev.status === "approved" && rev.customerName?.trim() && rev.rating >= 1).slice(0, 25).map((rev) => ({
+    "@type": "Review",
+    author: {
+      "@type": "Person",
+      name: rev.customerName.trim().slice(0, 95)
+    },
+    datePublished: rev.createdAt,
+    name: `${rev.customerName.trim().slice(0, 60)} (${rev.city}) \u2014 Verified Review`,
+    reviewBody: rev.comment,
+    reviewRating: {
+      "@type": "Rating",
+      ratingValue: Number(rev.rating),
+      bestRating: 5,
+      worstRating: 1
+    }
+  }));
+}
+function buildOrganizationNode(origin) {
+  const siteRoot = getSiteRoot2(origin);
+  const logoUrl = `${siteRoot}/assets/aistudio/App_Icon_5c137d99.png`;
+  return {
+    "@type": "Organization",
+    "@id": `${siteRoot}/#organization`,
+    name: CONTACT_INFO.brandName,
+    alternateName: CONTACT_INFO.shortName,
+    url: `${siteRoot}/`,
+    logo: {
+      "@type": "ImageObject",
+      "@id": `${siteRoot}/#logo`,
+      url: logoUrl,
+      contentUrl: logoUrl,
+      width: 512,
+      height: 512,
+      caption: `${CONTACT_INFO.brandName} Logo`
+    },
+    image: { "@id": `${siteRoot}/#logo` },
+    telephone: CONTACT_INFO.whatsappNumber,
+    sameAs: [CONTACT_INFO.whatsappUrl],
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        telephone: CONTACT_INFO.whatsappNumber,
+        contactType: "customer support",
+        areaServed: ["GB", "IE", "EU", "US", "CA"],
+        availableLanguage: [
+          "English",
+          "Chinese",
+          "Portuguese",
+          "Hungarian",
+          "Polish",
+          "Arabic",
+          "French",
+          "Spanish",
+          "German"
+        ]
+      }
+    ]
+  };
+}
+function buildLocalBusinessNode(origin) {
+  const siteRoot = getSiteRoot2(origin);
+  const logoUrl = `${siteRoot}/assets/aistudio/App_Icon_5c137d99.png`;
+  const businessId = `${siteRoot}/#localbusiness`;
+  return {
+    "@type": "LocalBusiness",
+    "@id": businessId,
+    name: CONTACT_INFO.brandName,
+    alternateName: CONTACT_INFO.shortName,
+    description: `United Kingdom 4K IPTV subscription provider offering ${CATALOG_STATS.formatted.liveChannels} live channels across ${CATALOG_STATS.formatted.countries} countries and ${CATALOG_STATS.formatted.moviesAndSeries} movies & series with 24/7 UK WhatsApp support.`,
+    url: `${siteRoot}/`,
+    image: [
+      logoUrl,
+      `${siteRoot}/assets/aistudio/Main_Logo_2_997422bf.png`
+    ],
+    logo: logoUrl,
+    telephone: CONTACT_INFO.whatsappNumber,
+    priceRange: "\xA340 - \xA3100",
+    currenciesAccepted: "GBP, USD, EUR",
+    paymentAccepted: "PayPal, UK Bank Transfer, Bitcoin, USDT, Ethereum",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: CONTACT_INFO.streetAddress,
+      addressLocality: CONTACT_INFO.city,
+      addressRegion: CONTACT_INFO.region,
+      postalCode: CONTACT_INFO.postalCode,
+      addressCountry: CONTACT_INFO.countryCode
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 51.5145,
+      longitude: -0.1235
+    },
+    areaServed: [
+      { "@type": "Country", name: "United Kingdom" },
+      { "@type": "City", name: "London" },
+      { "@type": "City", name: "Manchester" },
+      { "@type": "City", name: "Birmingham" },
+      { "@type": "City", name: "Edinburgh" },
+      { "@type": "City", name: "Glasgow" },
+      { "@type": "City", name: "Leeds" },
+      { "@type": "City", name: "Liverpool" }
+    ],
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        opens: "00:00",
+        closes: "23:59"
+      }
+    ],
+    sameAs: [CONTACT_INFO.whatsappUrl]
+  };
+}
+function buildWebSiteNode(origin, htmlLang) {
+  const siteRoot = getSiteRoot2(origin);
+  return {
+    "@type": "WebSite",
+    "@id": `${siteRoot}/#website`,
+    url: `${siteRoot}/`,
+    name: CONTACT_INFO.brandName,
+    description: `4K Ultra HD UK and global live sports IPTV service featuring ${CATALOG_STATS.formatted.liveChannels} live channels across ${CATALOG_STATS.formatted.countries} countries and ${CATALOG_STATS.formatted.moviesAndSeries} movies & series.`,
+    publisher: { "@id": `${siteRoot}/#organization` },
+    inLanguage: htmlLang,
+    potentialAction: {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${siteRoot}/channel-list?q={search_term_string}`
+      },
+      "query-input": "required name=search_term_string"
+    }
+  };
+}
+function buildBreadcrumbNode(origin, canonicalUrl, items) {
+  return {
+    "@type": "BreadcrumbList",
+    "@id": `${canonicalUrl}#breadcrumb`,
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: toAbsoluteUrl(origin, item.path)
+    }))
+  };
+}
+function buildProductNode(origin, canonicalUrl, description, approvedReviews, reviewsSummary) {
+  const siteRoot = getSiteRoot2(origin);
+  const aggregate = computeAggregateRating(approvedReviews, reviewsSummary);
+  const reviewNodes = buildReviewSchemaNodes(approvedReviews);
+  const productId = `${siteRoot}/pricing#product`;
+  const product = {
+    "@type": "Product",
+    "@id": productId,
+    name: "Royal British IPTV UK 4K Subscription",
+    description,
+    image: [
+      `${siteRoot}/assets/aistudio/App_Icon_5c137d99.png`,
+      `${siteRoot}/assets/aistudio/Main_Logo_2_997422bf.png`
+    ],
+    brand: {
+      "@type": "Brand",
+      name: CONTACT_INFO.brandName
+    },
+    category: "Streaming Television Subscription",
+    url: canonicalUrl,
+    offers: {
+      "@type": "AggregateOffer",
+      lowPrice: 40,
+      highPrice: 100,
+      priceCurrency: "GBP",
+      offerCount: PLANS.length,
+      offers: PLANS.map((plan) => ({
+        "@type": "Offer",
+        name: `Royal British IPTV ${plan.duration}`,
+        price: Number(plan.priceGBP.toFixed(2)),
+        priceCurrency: "GBP",
+        availability: "https://schema.org/InStock",
+        url: `${siteRoot}/pricing`,
+        description: `${plan.duration} plan with ${CATALOG_STATS.formatted.liveChannels} live channels across ${CATALOG_STATS.formatted.countries} countries and ${CATALOG_STATS.formatted.moviesAndSeries} movies & series (20% off extra devices, up to 4).`
+      }))
+    }
+  };
+  if (aggregate && aggregate.reviewCount > 0) {
+    product.aggregateRating = {
+      "@type": "AggregateRating",
+      ratingValue: Number(aggregate.ratingValue),
+      bestRating: 5,
+      worstRating: 1,
+      ratingCount: aggregate.reviewCount,
+      reviewCount: aggregate.reviewCount
+    };
+  }
+  if (reviewNodes.length > 0) {
+    product.review = reviewNodes;
+  }
+  return product;
+}
+function buildFaqNode(canonicalUrl, items) {
+  return {
+    "@type": "FAQPage",
+    "@id": `${canonicalUrl}#faq`,
+    mainEntity: items.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer
+      }
+    }))
+  };
+}
+function buildBlogPostingNode(origin, post, isFullView) {
+  const siteRoot = getSiteRoot2(origin);
+  const postUrl = `${siteRoot}/blog/${encodeURIComponent(post.slug)}`;
+  const resolvedImage = toAbsoluteUrl(origin, post.imageUrl);
+  const keywordsList = dedupeKeywords(
+    [post.targetKeyword, ...post.secondaryKeywords || [], ...post.tags || [], post.category],
+    12
+  );
+  const node = {
+    "@type": "BlogPosting",
+    "@id": `${postUrl}#article`,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": postUrl
+    },
+    url: postUrl,
+    headline: post.title,
+    alternativeHeadline: post.subtitle,
+    description: truncateText(post.metaDescription || post.excerpt, 160),
+    image: {
+      "@type": "ImageObject",
+      url: resolvedImage,
+      caption: post.imageAlt || post.title
+    },
+    datePublished: post.publishedAt,
+    dateModified: post.publishedAt,
+    author: {
+      "@type": "Organization",
+      name: post.author || "Royal British IPTV Editorial Desk",
+      url: `${siteRoot}/blog`
+    },
+    publisher: {
+      "@id": `${siteRoot}/#organization`
+    },
+    articleSection: post.category,
+    keywords: keywordsList,
+    inLanguage: "en-GB",
+    isPartOf: {
+      "@id": `${siteRoot}/blog#blog`
+    }
+  };
+  if (isFullView) {
+    node.wordCount = computeWordCount(post);
+    node.timeRequired = `PT${Math.max(1, post.readingTimeMinutes || 5)}M`;
+  }
+  return node;
+}
+function resolvePathToSeoKey(pathname) {
+  const parsedCatalog = parseCatalogPath(pathname);
+  if (parsedCatalog) {
+    switch (parsedCatalog.kind) {
+      case "country":
+        return { pageKey: "channel-country", blogSlug: null };
+      case "category":
+        return { pageKey: "channel-category", blogSlug: null };
+      case "movies-hub":
+        return { pageKey: "movies-hub", blogSlug: null };
+      case "movies-genre":
+        return { pageKey: "movies-genre", blogSlug: null };
+      case "movie-detail":
+        return { pageKey: "movie-detail", blogSlug: null };
+      case "series-hub":
+        return { pageKey: "series-hub", blogSlug: null };
+      case "series-genre":
+        return { pageKey: "series-genre", blogSlug: null };
+      case "series-detail":
+        return { pageKey: "series-detail", blogSlug: null };
+    }
+  }
+  const clean = stripBasePath(pathname);
+  if (clean.startsWith("/blog/")) {
+    const slug = decodeURIComponent(clean.slice("/blog/".length)).trim();
+    if (slug) {
+      return { pageKey: "blog-post", blogSlug: slug };
+    }
+    return { pageKey: "blog", blogSlug: null };
+  }
+  switch (clean) {
+    case "/pricing":
+      return { pageKey: "pricing", blogSlug: null };
+    case "/channel-list":
+    case "/channels":
+      return { pageKey: "channels", blogSlug: null };
+    case "/reviews":
+      return { pageKey: "reviews", blogSlug: null };
+    case "/community-reviews":
+      return { pageKey: "community-reviews", blogSlug: null };
+    case "/devices":
+      return { pageKey: "devices", blogSlug: null };
+    case "/iptv-guide":
+    case "/guide":
+      return { pageKey: "guide", blogSlug: null };
+    case "/blog":
+      return { pageKey: "blog", blogSlug: null };
+    case "/free-iptv-trial-uk":
+    case "/free-trial":
+    case "/trial":
+      return { pageKey: "free-trial", blogSlug: null };
+    case "/iptv-subscription-12-months-english-premier-league":
+    case "/12-months-epl-iptv":
+      return { pageKey: "epl-12m", blogSlug: null };
+    case "/subscription-epl-iptv":
+    case "/epl-iptv-subscription":
+      return { pageKey: "epl-sub", blogSlug: null };
+    case "/faq":
+      return { pageKey: "faq", blogSlug: null };
+    case "/contact":
+      return { pageKey: "contact", blogSlug: null };
+    case "/admin":
+      return { pageKey: "admin", blogSlug: null };
+    default:
+      return { pageKey: "home", blogSlug: null };
+  }
+}
+function resolveSeoMetadata(params) {
+  const origin = normalizeOrigin(params.origin);
+  const siteRoot = getSiteRoot2(origin);
+  const { htmlLang, ogLocale } = getLocaleInfo(params.languageCode);
+  const { pageKey: rawKey, blogSlug } = resolvePathToSeoKey(params.pathname);
+  const posts = Array.isArray(params.posts) ? params.posts : [];
+  const approvedReviews = Array.isArray(params.reviews) ? params.reviews.filter((r) => r.status === "approved") : [];
+  const matchedPost = params.activePost || (rawKey === "blog-post" && blogSlug ? posts.find((p) => p.slug === blogSlug) || null : null);
+  const pageKey = rawKey === "blog-post" && !matchedPost ? "blog" : rawKey;
+  const logoUrl = `${siteRoot}/assets/aistudio/App_Icon_5c137d99.png`;
+  const defaultHeroImage = `${siteRoot}/assets/aistudio/App_Icon_5c137d99.png`;
+  const indexRobots = params.hasSearchQuery ? "noindex, follow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1";
+  const organizationNode = buildOrganizationNode(origin);
+  const localBusinessNode = buildLocalBusinessNode(origin);
+  const websiteNode = buildWebSiteNode(origin, htmlLang);
+  if (pageKey === "admin") {
+    const canonicalUrl2 = `${siteRoot}/admin`;
+    return {
+      pageKey: "admin",
+      title: "Admin Panel | Royal British IPTV UK",
+      description: "Protected Royal British IPTV UK customer review moderation and blog management console.",
+      keywords: "Royal British IPTV admin",
+      robots: "noindex, nofollow, noarchive",
+      canonicalUrl: canonicalUrl2,
+      ogType: "website",
+      ogLocale,
+      ogLogo: logoUrl,
+      ogImage: defaultHeroImage,
+      ogImageAlt: "Royal British IPTV UK",
+      ogImageWidth: 512,
+      ogImageHeight: 512,
+      ogImageType: "image/png",
+      jsonLd: null
+    };
+  }
+  if (pageKey === "reviews") {
+    const canonicalUrl2 = `${siteRoot}/reviews`;
+    const agg = computeAggregateRating(approvedReviews, params.reviewsSummary);
+    const title2 = "Verified UK Customer Reviews & TV Photos | Royal British IPTV";
+    const description2 = agg ? `Read ${agg.reviewCount} verified UK customer reviews (${agg.ratingValue}/5 stars) with real living-room TV setup photos for Royal British IPTV UK across Britain.` : "Read verified UK customer reviews with real living-room TV setup photos, names, and UK cities for Royal British IPTV UK 4K streaming.";
+    const firstReviewPhoto = approvedReviews[0]?.tvPhotoUrl ? toAbsoluteUrl(origin, approvedReviews[0].tvPhotoUrl) : defaultHeroImage;
+    const keywords2 = dedupeKeywords([
+      "Royal British IPTV reviews",
+      "Royal British IPTV UK customer reviews",
+      "UK IPTV verified reviews",
+      "British IPTV TV photos",
+      "4K IPTV UK testimonials",
+      ...approvedReviews.slice(0, 8).map((r) => `IPTV review ${r.city}`)
+    ]);
+    return {
+      pageKey: "reviews",
+      title: title2,
+      description: description2,
+      keywords: keywords2,
+      robots: indexRobots,
+      canonicalUrl: canonicalUrl2,
+      ogType: "website",
+      ogLocale,
+      ogLogo: logoUrl,
+      ogImage: firstReviewPhoto,
+      ogImageAlt: "Verified Royal British IPTV UK Customer TV Setup Reviews",
+      ogImageWidth: approvedReviews[0]?.tvPhotoUrl ? void 0 : 512,
+      ogImageHeight: approvedReviews[0]?.tvPhotoUrl ? void 0 : 512,
+      ogImageType: approvedReviews[0]?.tvPhotoUrl ? "image/jpeg" : "image/png",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          organizationNode,
+          localBusinessNode,
+          websiteNode,
+          {
+            "@type": "CollectionPage",
+            "@id": canonicalUrl2,
+            url: canonicalUrl2,
+            name: title2,
+            description: description2,
+            isPartOf: { "@id": `${siteRoot}/#website` },
+            about: { "@id": `${siteRoot}/pricing#product` },
+            primaryImageOfPage: {
+              "@type": "ImageObject",
+              url: firstReviewPhoto
+            },
+            breadcrumb: { "@id": `${canonicalUrl2}#breadcrumb` },
+            inLanguage: htmlLang
+          },
+          buildBreadcrumbNode(origin, canonicalUrl2, [
+            { name: "Home", path: "/" },
+            { name: "Customer Reviews", path: "/reviews" }
+          ]),
+          buildProductNode(origin, canonicalUrl2, description2, approvedReviews, params.reviewsSummary)
+        ]
+      }
+    };
+  }
+  if (pageKey === "community-reviews") {
+    const canonicalUrl2 = `${siteRoot}/community-reviews`;
+    const agg = computeAggregateRating(approvedReviews, params.reviewsSummary);
+    const title2 = "Verified Community & Forum Reviews Archive | Royal British IPTV UK";
+    const description2 = agg ? `Browse ${agg.reviewCount} verified community and public forum customer reviews (${agg.ratingValue}/5 stars) and member discussions for Royal British IPTV UK.` : "Browse verified community and public forum customer reviews and member discussions for Royal British IPTV UK 4K streaming subscriptions.";
+    const firstReviewPhoto = approvedReviews[0]?.tvPhotoUrl ? toAbsoluteUrl(origin, approvedReviews[0].tvPhotoUrl) : defaultHeroImage;
+    const keywords2 = dedupeKeywords([
+      "Royal British IPTV community reviews",
+      "Royal British IPTV forum reviews",
+      "United Kingdom IPTV & British IPTV Subscription Plans reviews",
+      "UK IPTV customer feedback",
+      "British IPTV discussion reviews",
+      ...approvedReviews.slice(0, 10).map((r) => `IPTV review ${r.city}`)
+    ]);
+    return {
+      pageKey: "community-reviews",
+      title: title2,
+      description: description2,
+      keywords: keywords2,
+      robots: indexRobots,
+      canonicalUrl: canonicalUrl2,
+      ogType: "website",
+      ogLocale,
+      ogLogo: logoUrl,
+      ogImage: firstReviewPhoto,
+      ogImageAlt: "Royal British IPTV UK Verified Community & Forum Reviews",
+      ogImageWidth: approvedReviews[0]?.tvPhotoUrl ? void 0 : 512,
+      ogImageHeight: approvedReviews[0]?.tvPhotoUrl ? void 0 : 512,
+      ogImageType: approvedReviews[0]?.tvPhotoUrl ? "image/jpeg" : "image/png",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          organizationNode,
+          localBusinessNode,
+          websiteNode,
+          {
+            "@type": "CollectionPage",
+            "@id": canonicalUrl2,
+            url: canonicalUrl2,
+            name: title2,
+            description: description2,
+            isPartOf: { "@id": `${siteRoot}/#website` },
+            about: { "@id": `${siteRoot}/pricing#product` },
+            primaryImageOfPage: {
+              "@type": "ImageObject",
+              url: firstReviewPhoto
+            },
+            breadcrumb: { "@id": `${canonicalUrl2}#breadcrumb` },
+            inLanguage: htmlLang
+          },
+          buildBreadcrumbNode(origin, canonicalUrl2, [
+            { name: "Home", path: "/" },
+            { name: "Community Reviews Archive", path: "/community-reviews" }
+          ]),
+          buildProductNode(origin, canonicalUrl2, description2, approvedReviews, params.reviewsSummary)
+        ]
+      }
+    };
+  }
+  if (pageKey === "blog-post" && matchedPost) {
+    const canonicalUrl2 = `${siteRoot}/blog/${encodeURIComponent(matchedPost.slug)}`;
+    const postImageUrl = matchedPost.imageUrl ? toAbsoluteUrl(origin, matchedPost.imageUrl) : defaultHeroImage;
+    const title2 = formatBlogSeoTitle(matchedPost.title);
+    const description2 = truncateText(matchedPost.metaDescription || matchedPost.excerpt, 158);
+    const keywords2 = dedupeKeywords(
+      [
+        matchedPost.targetKeyword,
+        ...matchedPost.secondaryKeywords || [],
+        ...matchedPost.tags || [],
+        matchedPost.category,
+        "Royal British IPTV UK",
+        "UK 4K sports streaming"
+      ],
+      14
+    );
+    const graph = [
+      organizationNode,
+      localBusinessNode,
+      websiteNode,
+      {
+        "@type": "WebPage",
+        "@id": canonicalUrl2,
+        url: canonicalUrl2,
+        name: title2,
+        description: description2,
+        isPartOf: { "@id": `${siteRoot}/#website` },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: postImageUrl,
+          caption: matchedPost.imageAlt || matchedPost.title
+        },
+        datePublished: matchedPost.publishedAt,
+        dateModified: matchedPost.publishedAt,
+        breadcrumb: { "@id": `${canonicalUrl2}#breadcrumb` },
+        inLanguage: htmlLang
+      },
+      buildBreadcrumbNode(origin, canonicalUrl2, [
+        { name: "Home", path: "/" },
+        { name: "Royal British IPTV Blog", path: "/blog" },
+        { name: matchedPost.title, path: `/blog/${encodeURIComponent(matchedPost.slug)}` }
+      ]),
+      buildBlogPostingNode(origin, matchedPost, true)
+    ];
+    if (matchedPost.faqs && matchedPost.faqs.length > 0) {
+      graph.push(buildFaqNode(canonicalUrl2, matchedPost.faqs));
+    }
+    return {
+      pageKey: "blog-post",
+      title: title2,
+      description: description2,
+      keywords: keywords2,
+      robots: indexRobots,
+      canonicalUrl: canonicalUrl2,
+      ogType: "article",
+      ogLocale,
+      ogLogo: logoUrl,
+      ogImage: postImageUrl,
+      ogImageAlt: matchedPost.imageAlt || matchedPost.title,
+      ogImageWidth: matchedPost.imageUrl ? void 0 : 512,
+      ogImageHeight: matchedPost.imageUrl ? void 0 : 512,
+      ogImageType: matchedPost.imageUrl ? "image/jpeg" : "image/png",
+      articleMeta: {
+        publishedTime: matchedPost.publishedAt,
+        modifiedTime: matchedPost.publishedAt,
+        section: matchedPost.category,
+        author: matchedPost.author || "Royal British IPTV Editorial Desk",
+        tags: [matchedPost.targetKeyword, ...matchedPost.tags || []].filter(Boolean).slice(0, 6)
+      },
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": graph
+      }
+    };
+  }
+  if (pageKey === "blog") {
+    const canonicalUrl2 = `${siteRoot}/blog`;
+    const title2 = "Royal British IPTV Blog \u2013 4K Matchday & UK Streaming Guides";
+    const description2 = "Read Royal British IPTV UK matchday guides for Premier League, Formula 1, Champions League, Boxing, Rugby, and Cricket with 4K 60fps UK streaming tips.";
+    const dynamicKeywords = dedupeKeywords(
+      [
+        "Royal British IPTV Blog",
+        "Premier League 4K streaming guide",
+        "Formula 1 Silverstone 4K UK",
+        "Champions League IPTV guide",
+        "UK sports IPTV blog",
+        "Firestick 4K sports setup",
+        ...posts.slice(0, 8).map((p) => p.targetKeyword),
+        ...posts.slice(0, 6).map((p) => p.category)
+      ],
+      16
+    );
+    const featuredImage = posts[0]?.imageUrl ? toAbsoluteUrl(origin, posts[0].imageUrl) : defaultHeroImage;
+    const latestPublishedAt = posts[0]?.publishedAt || (/* @__PURE__ */ new Date()).toISOString();
+    return {
+      pageKey: "blog",
+      title: title2,
+      description: description2,
+      keywords: dynamicKeywords,
+      robots: indexRobots,
+      canonicalUrl: canonicalUrl2,
+      ogType: "website",
+      ogLocale,
+      ogLogo: logoUrl,
+      ogImage: featuredImage,
+      ogImageAlt: posts[0]?.imageAlt || "Royal British IPTV UK Editorial Blog",
+      ogImageWidth: posts[0]?.imageUrl ? void 0 : 512,
+      ogImageHeight: posts[0]?.imageUrl ? void 0 : 512,
+      ogImageType: posts[0]?.imageUrl ? "image/jpeg" : "image/png",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          organizationNode,
+          localBusinessNode,
+          websiteNode,
+          {
+            "@type": "CollectionPage",
+            "@id": canonicalUrl2,
+            url: canonicalUrl2,
+            name: title2,
+            description: description2,
+            isPartOf: { "@id": `${siteRoot}/#website` },
+            primaryImageOfPage: {
+              "@type": "ImageObject",
+              url: featuredImage
+            },
+            dateModified: latestPublishedAt,
+            breadcrumb: { "@id": `${canonicalUrl2}#breadcrumb` },
+            inLanguage: htmlLang
+          },
+          buildBreadcrumbNode(origin, canonicalUrl2, [
+            { name: "Home", path: "/" },
+            { name: "Royal British IPTV Blog", path: "/blog" }
+          ]),
+          {
+            "@type": "Blog",
+            "@id": `${siteRoot}/blog#blog`,
+            url: canonicalUrl2,
+            name: "Royal British IPTV UK Editorial Blog",
+            description: description2,
+            image: featuredImage,
+            publisher: { "@id": `${siteRoot}/#organization` },
+            inLanguage: htmlLang,
+            blogPost: posts.slice(0, 30).map((post) => buildBlogPostingNode(origin, post, false))
+          }
+        ]
+      }
+    };
+  }
+  if (pageKey === "pricing") {
+    const canonicalUrl2 = `${siteRoot}/pricing`;
+    const title2 = "Royal British IPTV UK Pricing | 6, 12 & 24 Month Plans";
+    const description2 = `Compare Royal British IPTV UK plans: 6 Months (\xA340), 12 Months (\xA360), and 24 Months (\xA3100). Includes ${CATALOG_STATS.formatted.liveChannels} live channels across ${CATALOG_STATS.formatted.countries} countries & VOD.`;
+    const keywords2 = dedupeKeywords([
+      "Royal British IPTV UK pricing",
+      "UK IPTV subscription plans",
+      "cheap 4K IPTV UK",
+      "12 month IPTV UK",
+      "PayPal IPTV UK",
+      "Crypto IPTV UK",
+      "Premier League IPTV price",
+      "IPTV free trial UK"
+    ]);
+    return {
+      pageKey: "pricing",
+      title: title2,
+      description: description2,
+      keywords: keywords2,
+      robots: indexRobots,
+      canonicalUrl: canonicalUrl2,
+      ogType: "website",
+      ogLocale,
+      ogLogo: logoUrl,
+      ogImage: defaultHeroImage,
+      ogImageAlt: "Royal British IPTV UK 4K Subscription Plans",
+      ogImageWidth: 512,
+      ogImageHeight: 512,
+      ogImageType: "image/png",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          organizationNode,
+          localBusinessNode,
+          websiteNode,
+          {
+            "@type": "WebPage",
+            "@id": canonicalUrl2,
+            url: canonicalUrl2,
+            name: title2,
+            description: description2,
+            isPartOf: { "@id": `${siteRoot}/#website` },
+            primaryImageOfPage: {
+              "@type": "ImageObject",
+              url: defaultHeroImage,
+              width: 512,
+              height: 512
+            },
+            breadcrumb: { "@id": `${canonicalUrl2}#breadcrumb` },
+            inLanguage: htmlLang
+          },
+          buildBreadcrumbNode(origin, canonicalUrl2, [
+            { name: "Home", path: "/" },
+            { name: "Pricing Plans", path: "/pricing" }
+          ]),
+          buildProductNode(origin, canonicalUrl2, description2, approvedReviews, params.reviewsSummary)
+        ]
+      }
+    };
+  }
+  if (pageKey === "channels") {
+    const canonicalUrl2 = `${siteRoot}/channel-list`;
+    const title2 = `${CATALOG_STATS.formatted.liveChannels} UK & Global IPTV Channels | Royal British IPTV`;
+    const description2 = `Browse ${CATALOG_STATS.formatted.liveChannels} live IPTV channels across ${CATALOG_STATS.formatted.countries} countries, including ${CATALOG_STATS.formatted.ukLiveChannels} UK feeds, ${CATALOG_STATS.formatted.sports} sports channels, and ${CATALOG_STATS.formatted.moviesAndSeries} movies & series.`;
+    const keywords2 = dedupeKeywords([
+      "UK IPTV channel list",
+      "30235 IPTV channels directory",
+      "Sky Sports IPTV channels",
+      "TNT Sports 4K IPTV",
+      "Premier League channels list",
+      "global IPTV directory",
+      "British TV channels live",
+      "international IPTV channels"
+    ]);
+    const featuredCategories = [
+      `UK Live Channels (${CATALOG_STATS.formatted.ukLiveChannels} British Feeds)`,
+      `Live Sports & 4K Matchday (${CATALOG_STATS.formatted.sports} Channels)`,
+      `News & Business Broadcasts (${CATALOG_STATS.formatted.news} Channels)`,
+      `Entertainment & Prime TV (${CATALOG_STATS.formatted.entertainment} Channels)`,
+      `Movies & Cinema Networks (${CATALOG_STATS.formatted.moviesChannels} Channels)`,
+      `On-Demand Catalog (${CATALOG_STATS.formatted.moviesAndSeries} Movies & Series)`
+    ];
+    return {
+      pageKey: "channels",
+      title: title2,
+      description: description2,
+      keywords: keywords2,
+      robots: indexRobots,
+      canonicalUrl: canonicalUrl2,
+      ogType: "website",
+      ogLocale,
+      ogLogo: logoUrl,
+      ogImage: defaultHeroImage,
+      ogImageAlt: `Royal British IPTV UK ${CATALOG_STATS.formatted.liveChannels} Channel Directory`,
+      ogImageWidth: 512,
+      ogImageHeight: 512,
+      ogImageType: "image/png",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          organizationNode,
+          localBusinessNode,
+          websiteNode,
+          {
+            "@type": "CollectionPage",
+            "@id": canonicalUrl2,
+            url: canonicalUrl2,
+            name: title2,
+            description: description2,
+            isPartOf: { "@id": `${siteRoot}/#website` },
+            primaryImageOfPage: {
+              "@type": "ImageObject",
+              url: defaultHeroImage,
+              width: 512,
+              height: 512
+            },
+            breadcrumb: { "@id": `${canonicalUrl2}#breadcrumb` },
+            inLanguage: htmlLang
+          },
+          buildBreadcrumbNode(origin, canonicalUrl2, [
+            { name: "Home", path: "/" },
+            { name: "Channel List", path: "/channel-list" }
+          ]),
+          {
+            "@type": "ItemList",
+            "@id": `${canonicalUrl2}#channellist`,
+            name: "Royal British IPTV UK Global Channel Directory",
+            description: description2,
+            numberOfItems: CATALOG_STATS.totalItems,
+            itemListElement: featuredCategories.map((name, idx) => ({
+              "@type": "ListItem",
+              position: idx + 1,
+              name
+            }))
+          }
+        ]
+      }
+    };
+  }
+  if (pageKey === "channel-country") {
+    const parsed = parseCatalogPath(params.pathname);
+    const country = params.catalogContext?.country;
+    const countrySlug = country ? buildCountrySlug(country, params.catalogContext?.manifest?.countries) : parsed && "slug" in parsed ? parsed.slug : "united-kingdom";
+    const countryName = country?.name || countrySlug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+    const liveCount = country?.counts.live ?? params.catalogContext?.countryChannels?.length ?? 0;
+    const sampleChannels = (params.catalogContext?.countryChannels || []).slice(0, 60);
+    const canonicalUrl2 = `${siteRoot}/channel-list/country/${encodeURIComponent(countrySlug)}`;
+    const title2 = truncateText(
+      `${countryName} IPTV Channels (${liveCount > 0 ? `${liveCount.toLocaleString()} Live` : "4K & HD"}) | Royal British IPTV`,
+      64
+    );
+    const sampleNames = sampleChannels.slice(0, 4).map((c) => c.name).join(", ");
+    const description2 = truncateText(
+      `Watch ${liveCount > 0 ? `${liveCount.toLocaleString()} ` : ""}${countryName} live IPTV channels${sampleNames ? ` including ${sampleNames}` : ""} in 4K & Full HD with instant WhatsApp activation on up to 4 devices.`,
+      158
+    );
+    return {
+      pageKey: "channel-country",
+      title: title2,
+      description: description2,
+      keywords: dedupeKeywords([
+        `${countryName} IPTV channels`,
+        `${countryName} live TV UK`,
+        `watch ${countryName} channels online`,
+        `${countryName} sports IPTV`,
+        "Royal British IPTV UK",
+        ...sampleChannels.slice(0, 6).map((c) => c.name)
+      ]),
+      robots: indexRobots,
+      canonicalUrl: canonicalUrl2,
+      ogType: "website",
+      ogLocale,
+      ogLogo: logoUrl,
+      ogImage: defaultHeroImage,
+      ogImageAlt: `${countryName} Live IPTV Channel List \u2014 Royal British IPTV UK`,
+      ogImageWidth: 512,
+      ogImageHeight: 512,
+      ogImageType: "image/png",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          organizationNode,
+          websiteNode,
+          {
+            "@type": "CollectionPage",
+            "@id": canonicalUrl2,
+            url: canonicalUrl2,
+            name: title2,
+            description: description2,
+            isPartOf: { "@id": `${siteRoot}/#website` },
+            breadcrumb: { "@id": `${canonicalUrl2}#breadcrumb` },
+            inLanguage: htmlLang
+          },
+          buildBreadcrumbNode(origin, canonicalUrl2, [
+            { name: "Home", path: "/" },
+            { name: "Channel List", path: "/channel-list" },
+            { name: `${countryName} Channels`, path: `/channel-list/country/${encodeURIComponent(countrySlug)}` }
+          ]),
+          {
+            "@type": "ItemList",
+            "@id": `${canonicalUrl2}#channels`,
+            name: `${countryName} Live IPTV Channels`,
+            numberOfItems: liveCount || sampleChannels.length,
+            itemListElement: sampleChannels.map((ch, idx) => ({
+              "@type": "ListItem",
+              position: idx + 1,
+              item: {
+                "@type": "BroadcastChannel",
+                name: ch.name,
+                genre: ch.category,
+                inBroadcastLineup: `${countryName} Live TV`
+              }
+            }))
+          }
+        ]
+      }
+    };
+  }
+  if (pageKey === "channel-category") {
+    const parsed = parseCatalogPath(params.pathname);
+    const catName = params.catalogContext?.categoryName || (parsed && "slug" in parsed ? parsed.slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) : "Sports");
+    const catSlug = buildCategorySlug(catName);
+    const totalCount = params.catalogContext?.categoryTotalCount ?? params.catalogContext?.categoryChannels?.length ?? 0;
+    const sampleChannels = (params.catalogContext?.categoryChannels || []).slice(0, 60);
+    const canonicalUrl2 = `${siteRoot}/channel-list/category/${encodeURIComponent(catSlug)}`;
+    const title2 = truncateText(
+      `${catName} IPTV Channels (${totalCount > 0 ? `${totalCount.toLocaleString()} Feeds` : "4K & HD"}) | Royal British IPTV`,
+      64
+    );
+    const description2 = truncateText(
+      `Stream ${totalCount > 0 ? `${totalCount.toLocaleString()} ` : ""}${catName} live IPTV channels across 232 countries in 4K & 60fps. Order via WhatsApp with 20% off extra devices.`,
+      158
+    );
+    return {
+      pageKey: "channel-category",
+      title: title2,
+      description: description2,
+      keywords: dedupeKeywords([
+        `${catName} IPTV channels`,
+        `live ${catName} TV UK`,
+        `4K ${catName} streaming`,
+        "Royal British IPTV UK",
+        ...sampleChannels.slice(0, 6).map((c) => c.name)
+      ]),
+      robots: indexRobots,
+      canonicalUrl: canonicalUrl2,
+      ogType: "website",
+      ogLocale,
+      ogLogo: logoUrl,
+      ogImage: defaultHeroImage,
+      ogImageAlt: `${catName} Live IPTV Channels`,
+      ogImageWidth: 512,
+      ogImageHeight: 512,
+      ogImageType: "image/png",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          organizationNode,
+          websiteNode,
+          {
+            "@type": "CollectionPage",
+            "@id": canonicalUrl2,
+            url: canonicalUrl2,
+            name: title2,
+            description: description2,
+            isPartOf: { "@id": `${siteRoot}/#website` },
+            breadcrumb: { "@id": `${canonicalUrl2}#breadcrumb` },
+            inLanguage: htmlLang
+          },
+          buildBreadcrumbNode(origin, canonicalUrl2, [
+            { name: "Home", path: "/" },
+            { name: "Channel List", path: "/channel-list" },
+            { name: `${catName} Channels`, path: `/channel-list/category/${encodeURIComponent(catSlug)}` }
+          ]),
+          {
+            "@type": "ItemList",
+            "@id": `${canonicalUrl2}#channels`,
+            name: `${catName} IPTV Channels`,
+            numberOfItems: totalCount || sampleChannels.length,
+            itemListElement: sampleChannels.map((ch, idx) => ({
+              "@type": "ListItem",
+              position: idx + 1,
+              item: {
+                "@type": "BroadcastChannel",
+                name: ch.name,
+                genre: ch.category
+              }
+            }))
+          }
+        ]
+      }
+    };
+  }
+  if (pageKey === "movies-hub" || pageKey === "movies-genre") {
+    const parsed = parseCatalogPath(params.pathname);
+    const movies = params.catalogContext?.movies || [];
+    const genreName = pageKey === "movies-genre" ? params.catalogContext?.genreName || (parsed && "slug" in parsed ? parsed.slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) : null) : null;
+    const genreSlug = genreName ? buildCategorySlug(genreName) : null;
+    const filtered = genreName ? movies.filter((m) => m.category === genreName) : movies;
+    const canonicalUrl2 = genreSlug ? `${siteRoot}/movies/${encodeURIComponent(genreSlug)}` : `${siteRoot}/movies`;
+    const title2 = genreName ? truncateText(`${genreName} 4K Movies On-Demand | Royal British IPTV UK`, 64) : "4K & Full HD Movies On-Demand Catalog | Royal British IPTV UK";
+    const description2 = genreName ? truncateText(
+      `Browse ${filtered.length} featured ${genreName} movies in 4K UHD & Full HD included in our ${CATALOG_STATS.formatted.moviesAndSeries} on-demand movies & series library.`,
+      158
+    ) : truncateText(
+      `Explore featured 4K UHD & Full HD movies from our ${CATALOG_STATS.formatted.moviesAndSeries} on-demand movies & series catalog. Instant UK WhatsApp setup.`,
+      158
+    );
+    return {
+      pageKey,
+      title: title2,
+      description: description2,
+      keywords: dedupeKeywords([
+        genreName ? `${genreName} movies 4K IPTV` : "4K movies IPTV UK",
+        "on-demand movies UK IPTV",
+        "15739 movies and series IPTV",
+        "Royal British IPTV UK movies",
+        ...filtered.slice(0, 6).map((m) => m.title)
+      ]),
+      robots: indexRobots,
+      canonicalUrl: canonicalUrl2,
+      ogType: "website",
+      ogLocale,
+      ogLogo: logoUrl,
+      ogImage: defaultHeroImage,
+      ogImageAlt: title2,
+      ogImageWidth: 512,
+      ogImageHeight: 512,
+      ogImageType: "image/png",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          organizationNode,
+          websiteNode,
+          {
+            "@type": "CollectionPage",
+            "@id": canonicalUrl2,
+            url: canonicalUrl2,
+            name: title2,
+            description: description2,
+            isPartOf: { "@id": `${siteRoot}/#website` },
+            breadcrumb: { "@id": `${canonicalUrl2}#breadcrumb` },
+            inLanguage: htmlLang
+          },
+          buildBreadcrumbNode(
+            origin,
+            canonicalUrl2,
+            genreName && genreSlug ? [
+              { name: "Home", path: "/" },
+              { name: "Movies", path: "/movies" },
+              { name: genreName, path: `/movies/${encodeURIComponent(genreSlug)}` }
+            ] : [
+              { name: "Home", path: "/" },
+              { name: "Movies", path: "/movies" }
+            ]
+          ),
+          {
+            "@type": "ItemList",
+            "@id": `${canonicalUrl2}#movies`,
+            name: title2,
+            numberOfItems: filtered.length,
+            itemListElement: filtered.slice(0, 50).map((m, idx) => ({
+              "@type": "ListItem",
+              position: idx + 1,
+              url: `${siteRoot}/movies/title/${encodeURIComponent(buildMovieSlug(m, movies))}`,
+              item: {
+                "@type": "Movie",
+                name: m.title,
+                dateCreated: m.year,
+                genre: m.category
+              }
+            }))
+          }
+        ]
+      }
+    };
+  }
+  if (pageKey === "movie-detail") {
+    const parsed = parseCatalogPath(params.pathname);
+    const movie = params.catalogContext?.movie;
+    const movieSlug = movie ? buildMovieSlug(movie, params.catalogContext?.movies) : parsed && "slug" in parsed ? parsed.slug : "movie";
+    const movieTitle = movie?.title || movieSlug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+    const canonicalUrl2 = `${siteRoot}/movies/title/${encodeURIComponent(movieSlug)}`;
+    const title2 = truncateText(
+      `Watch ${movieTitle}${movie?.year ? ` (${movie.year})` : ""} in ${movie?.format || "4K UHD"} | Royal British IPTV`,
+      64
+    );
+    const description2 = truncateText(
+      `Stream ${movieTitle}${movie?.year ? ` (${movie.year})` : ""}${movie?.category ? `, ${movie.category}` : ""} in ${movie?.format || "4K UHD"}${movie?.rating ? ` (IMDb ${movie.rating}/10)` : ""} on Firestick, Smart TV & Apple TV with Royal British IPTV UK.`,
+      158
+    );
+    return {
+      pageKey: "movie-detail",
+      title: title2,
+      description: description2,
+      keywords: dedupeKeywords([
+        `watch ${movieTitle} 4K UK`,
+        `${movieTitle} IPTV`,
+        movie?.category ? `${movie.category} movies UK` : "4K movies UK",
+        "Royal British IPTV UK"
+      ]),
+      robots: indexRobots,
+      canonicalUrl: canonicalUrl2,
+      ogType: "website",
+      ogLocale,
+      ogLogo: logoUrl,
+      ogImage: defaultHeroImage,
+      ogImageAlt: `${movieTitle} \u2014 Royal British IPTV UK 4K On-Demand`,
+      ogImageWidth: 512,
+      ogImageHeight: 512,
+      ogImageType: "image/png",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          organizationNode,
+          websiteNode,
+          {
+            "@type": "WebPage",
+            "@id": canonicalUrl2,
+            url: canonicalUrl2,
+            name: title2,
+            description: description2,
+            isPartOf: { "@id": `${siteRoot}/#website` },
+            breadcrumb: { "@id": `${canonicalUrl2}#breadcrumb` },
+            inLanguage: htmlLang
+          },
+          buildBreadcrumbNode(origin, canonicalUrl2, [
+            { name: "Home", path: "/" },
+            { name: "Movies", path: "/movies" },
+            ...movie?.category ? [{ name: movie.category, path: `/movies/${encodeURIComponent(buildCategorySlug(movie.category))}` }] : [],
+            { name: movieTitle, path: `/movies/title/${encodeURIComponent(movieSlug)}` }
+          ]),
+          {
+            "@type": "Movie",
+            "@id": `${canonicalUrl2}#movie`,
+            name: movieTitle,
+            url: canonicalUrl2,
+            dateCreated: movie?.year,
+            genre: movie?.category,
+            countryOfOrigin: movie?.country ? { "@type": "Country", name: movie.country } : void 0,
+            description: description2
+          }
+        ]
+      }
+    };
+  }
+  if (pageKey === "series-hub" || pageKey === "series-genre") {
+    const parsed = parseCatalogPath(params.pathname);
+    const seriesList = params.catalogContext?.series || [];
+    const genreName = pageKey === "series-genre" ? params.catalogContext?.genreName || (parsed && "slug" in parsed ? parsed.slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) : null) : null;
+    const genreSlug = genreName ? buildCategorySlug(genreName) : null;
+    const filtered = genreName ? seriesList.filter((s) => s.category === genreName) : seriesList;
+    const canonicalUrl2 = genreSlug ? `${siteRoot}/series/${encodeURIComponent(genreSlug)}` : `${siteRoot}/series`;
+    const title2 = genreName ? truncateText(`${genreName} TV Series Boxsets | Royal British IPTV UK`, 64) : "4K & Full HD TV Series Boxsets Catalog | Royal British IPTV UK";
+    const description2 = genreName ? truncateText(
+      `Watch ${filtered.length} complete ${genreName} TV series boxsets in 4K & HD included in our ${CATALOG_STATS.formatted.moviesAndSeries} on-demand library.`,
+      158
+    ) : truncateText(
+      `Browse complete UK & international TV series boxsets in 4K UHD & HD from our ${CATALOG_STATS.formatted.moviesAndSeries} movies & series catalog.`,
+      158
+    );
+    return {
+      pageKey,
+      title: title2,
+      description: description2,
+      keywords: dedupeKeywords([
+        genreName ? `${genreName} TV series IPTV` : "TV series boxsets IPTV UK",
+        "on-demand boxsets UK IPTV",
+        "15739 movies and series IPTV",
+        "Royal British IPTV UK series",
+        ...filtered.slice(0, 6).map((s) => s.title)
+      ]),
+      robots: indexRobots,
+      canonicalUrl: canonicalUrl2,
+      ogType: "website",
+      ogLocale,
+      ogLogo: logoUrl,
+      ogImage: defaultHeroImage,
+      ogImageAlt: title2,
+      ogImageWidth: 512,
+      ogImageHeight: 512,
+      ogImageType: "image/png",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          organizationNode,
+          websiteNode,
+          {
+            "@type": "CollectionPage",
+            "@id": canonicalUrl2,
+            url: canonicalUrl2,
+            name: title2,
+            description: description2,
+            isPartOf: { "@id": `${siteRoot}/#website` },
+            breadcrumb: { "@id": `${canonicalUrl2}#breadcrumb` },
+            inLanguage: htmlLang
+          },
+          buildBreadcrumbNode(
+            origin,
+            canonicalUrl2,
+            genreName && genreSlug ? [
+              { name: "Home", path: "/" },
+              { name: "TV Series", path: "/series" },
+              { name: genreName, path: `/series/${encodeURIComponent(genreSlug)}` }
+            ] : [
+              { name: "Home", path: "/" },
+              { name: "TV Series", path: "/series" }
+            ]
+          ),
+          {
+            "@type": "ItemList",
+            "@id": `${canonicalUrl2}#series`,
+            name: title2,
+            numberOfItems: filtered.length,
+            itemListElement: filtered.slice(0, 50).map((s, idx) => ({
+              "@type": "ListItem",
+              position: idx + 1,
+              url: `${siteRoot}/series/title/${encodeURIComponent(buildSeriesSlug(s, seriesList))}`,
+              item: {
+                "@type": "TVSeries",
+                name: s.title,
+                genre: s.genre || s.category
+              }
+            }))
+          }
+        ]
+      }
+    };
+  }
+  if (pageKey === "series-detail") {
+    const parsed = parseCatalogPath(params.pathname);
+    const seriesItem = params.catalogContext?.seriesItem;
+    const seriesSlug = seriesItem ? buildSeriesSlug(seriesItem, params.catalogContext?.series) : parsed && "slug" in parsed ? parsed.slug : "series";
+    const seriesTitle = seriesItem?.title || seriesSlug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+    const canonicalUrl2 = `${siteRoot}/series/title/${encodeURIComponent(seriesSlug)}`;
+    const title2 = truncateText(`Watch ${seriesTitle} Online 4K/HD | Royal British IPTV`, 64);
+    const description2 = truncateText(
+      `Stream ${seriesTitle}${seriesItem?.seasons ? ` (${seriesItem.seasons})` : ""}${seriesItem?.genre ? ` \u2014 ${seriesItem.genre}` : ""} on-demand in 4K & HD across Firestick, Smart TV & Apple TV with Royal British IPTV UK.`,
+      158
+    );
+    return {
+      pageKey: "series-detail",
+      title: title2,
+      description: description2,
+      keywords: dedupeKeywords([
+        `watch ${seriesTitle} UK IPTV`,
+        `${seriesTitle} boxset streaming`,
+        seriesItem?.category ? `${seriesItem.category} TV series UK` : "TV series UK",
+        "Royal British IPTV UK"
+      ]),
+      robots: indexRobots,
+      canonicalUrl: canonicalUrl2,
+      ogType: "website",
+      ogLocale,
+      ogLogo: logoUrl,
+      ogImage: defaultHeroImage,
+      ogImageAlt: `${seriesTitle} \u2014 Royal British IPTV UK Boxsets`,
+      ogImageWidth: 512,
+      ogImageHeight: 512,
+      ogImageType: "image/png",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          organizationNode,
+          websiteNode,
+          {
+            "@type": "WebPage",
+            "@id": canonicalUrl2,
+            url: canonicalUrl2,
+            name: title2,
+            description: description2,
+            isPartOf: { "@id": `${siteRoot}/#website` },
+            breadcrumb: { "@id": `${canonicalUrl2}#breadcrumb` },
+            inLanguage: htmlLang
+          },
+          buildBreadcrumbNode(origin, canonicalUrl2, [
+            { name: "Home", path: "/" },
+            { name: "TV Series", path: "/series" },
+            ...seriesItem?.category ? [{ name: seriesItem.category, path: `/series/${encodeURIComponent(buildCategorySlug(seriesItem.category))}` }] : [],
+            { name: seriesTitle, path: `/series/title/${encodeURIComponent(seriesSlug)}` }
+          ]),
+          {
+            "@type": "TVSeries",
+            "@id": `${canonicalUrl2}#tvseries`,
+            name: seriesTitle,
+            url: canonicalUrl2,
+            genre: seriesItem?.genre || seriesItem?.category,
+            countryOfOrigin: seriesItem?.country ? { "@type": "Country", name: seriesItem.country } : void 0,
+            description: description2
+          }
+        ]
+      }
+    };
+  }
+  if (pageKey === "devices") {
+    const canonicalUrl2 = `${siteRoot}/devices`;
+    const title2 = "IPTV Setup Guides: Firestick, Smart TV & Apple TV | UK";
+    const description2 = "Step-by-step setup guides for Royal British IPTV UK on Amazon Firestick, Samsung & LG Smart TV, Android TV, Apple TV 4K, iOS, and PC in under 3 minutes.";
+    const keywords2 = dedupeKeywords([
+      "IPTV Firestick setup guide",
+      "Samsung Smart TV IPTV",
+      "LG webOS IPTV setup",
+      "TiviMate setup UK",
+      "IPTV Smarters Pro guide",
+      "Apple TV 4K IPTV",
+      "Android TV box IPTV",
+      "IBO Player setup"
+    ]);
+    return {
+      pageKey: "devices",
+      title: title2,
+      description: description2,
+      keywords: keywords2,
+      robots: indexRobots,
+      canonicalUrl: canonicalUrl2,
+      ogType: "website",
+      ogLocale,
+      ogLogo: logoUrl,
+      ogImage: defaultHeroImage,
+      ogImageAlt: "Royal British IPTV UK Compatible Streaming Devices",
+      ogImageWidth: 512,
+      ogImageHeight: 512,
+      ogImageType: "image/png",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          organizationNode,
+          localBusinessNode,
+          websiteNode,
+          {
+            "@type": "WebPage",
+            "@id": canonicalUrl2,
+            url: canonicalUrl2,
+            name: title2,
+            description: description2,
+            isPartOf: { "@id": `${siteRoot}/#website` },
+            primaryImageOfPage: {
+              "@type": "ImageObject",
+              url: defaultHeroImage,
+              width: 512,
+              height: 512
+            },
+            breadcrumb: { "@id": `${canonicalUrl2}#breadcrumb` },
+            inLanguage: htmlLang
+          },
+          buildBreadcrumbNode(origin, canonicalUrl2, [
+            { name: "Home", path: "/" },
+            { name: "Devices & Setup", path: "/devices" }
+          ]),
+          {
+            "@type": "HowTo",
+            "@id": `${canonicalUrl2}#howto`,
+            name: "How to Install Royal British IPTV UK on Firestick, Smart TV, and Android",
+            description: description2,
+            image: {
+              "@type": "ImageObject",
+              url: defaultHeroImage,
+              width: 512,
+              height: 512
+            },
+            totalTime: "PT3M",
+            step: [
+              {
+                "@type": "HowToStep",
+                position: 1,
+                name: "Install an IPTV Player App",
+                text: "Install TiviMate, IPTV Smarters Pro, or IBO Player Pro on your Firestick, Smart TV, Apple TV, or mobile device."
+              },
+              {
+                "@type": "HowToStep",
+                position: 2,
+                name: "Request Your Credentials or Free 6-Hour Trial",
+                text: `Order a subscription or start a free 6-hour trial via WhatsApp (${CONTACT_INFO.whatsappDisplay}) to receive your Xtream Codes login and M3U playlist link.`
+              },
+              {
+                "@type": "HowToStep",
+                position: 3,
+                name: "Sign In and Start Streaming in 4K",
+                text: `Enter your Server URL, Username, and Password to load ${CATALOG_STATS.formatted.liveChannels} live channels, 7-day EPG, and 4K sports immediately.`
+              }
+            ]
+          }
+        ]
+      }
+    };
+  }
+  if (pageKey === "guide") {
+    const canonicalUrl2 = `${siteRoot}/iptv-guide`;
+    const title2 = "UK IPTV Guide: Buffer-Free 4K, EPG & Xtream Codes Setup";
+    const description2 = "Master buffer-free 4K IPTV streaming in the UK: Xtream Codes vs M3U playlists, 7-day EPG setup, 60fps player settings, and bypassing peak ISP throttling.";
+    const keywords2 = dedupeKeywords([
+      "UK IPTV guide 2026",
+      "Xtream Codes vs M3U",
+      "stop IPTV buffering UK",
+      "EPG TV guide setup",
+      "UK ISP throttling IPTV",
+      "4K 60fps IPTV settings",
+      "TiviMate optimization guide",
+      "anti-freeze IPTV UK"
+    ]);
+    return {
+      pageKey: "guide",
+      title: title2,
+      description: description2,
+      keywords: keywords2,
+      robots: indexRobots,
+      canonicalUrl: canonicalUrl2,
+      ogType: "article",
+      ogLocale,
+      ogLogo: logoUrl,
+      ogImage: defaultHeroImage,
+      ogImageAlt: "Royal British IPTV UK Streaming Optimization Guide",
+      ogImageWidth: 512,
+      ogImageHeight: 512,
+      ogImageType: "image/png",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          organizationNode,
+          localBusinessNode,
+          websiteNode,
+          {
+            "@type": "WebPage",
+            "@id": canonicalUrl2,
+            url: canonicalUrl2,
+            name: title2,
+            description: description2,
+            isPartOf: { "@id": `${siteRoot}/#website` },
+            primaryImageOfPage: {
+              "@type": "ImageObject",
+              url: defaultHeroImage,
+              width: 512,
+              height: 512
+            },
+            breadcrumb: { "@id": `${canonicalUrl2}#breadcrumb` },
+            inLanguage: htmlLang
+          },
+          buildBreadcrumbNode(origin, canonicalUrl2, [
+            { name: "Home", path: "/" },
+            { name: "IPTV Guide", path: "/iptv-guide" }
+          ]),
+          {
+            "@type": "TechArticle",
+            "@id": `${canonicalUrl2}#article`,
+            headline: "Complete UK IPTV Guide: Xtream Codes, 7-Day EPG & Zero-Buffering 4K Setup",
+            description: description2,
+            image: {
+              "@type": "ImageObject",
+              url: defaultHeroImage,
+              width: 512,
+              height: 512
+            },
+            author: { "@id": `${siteRoot}/#organization` },
+            publisher: { "@id": `${siteRoot}/#organization` },
+            mainEntityOfPage: { "@id": canonicalUrl2 },
+            inLanguage: htmlLang,
+            keywords: keywords2
+          }
+        ]
+      }
+    };
+  }
+  if (pageKey === "free-trial") {
+    const canonicalUrl2 = `${siteRoot}/free-iptv-trial-uk`;
+    const title2 = "Free IPTV Trial UK \u2013 6-Hour 4K Test | Royal British IPTV";
+    const description2 = `Start a free 6-hour UK IPTV trial with no credit card. Test ${CATALOG_STATS.formatted.liveChannels} live channels across ${CATALOG_STATS.formatted.countries} countries, 4K sports & ${CATALOG_STATS.formatted.moviesAndSeries} movies & series.`;
+    const keywords2 = dedupeKeywords([
+      "free IPTV trial UK",
+      "IPTV free trial UK 2026",
+      "6 hour IPTV trial UK",
+      "free UK IPTV test line",
+      "Firestick IPTV free trial UK",
+      "4K Premier League IPTV trial",
+      "Sky Sports IPTV trial",
+      "no credit card IPTV trial",
+      "best IPTV trial UK",
+      "M3U free trial UK",
+      "Xtream Codes test UK",
+      "Royal British IPTV UK free trial"
+    ]);
+    return {
+      pageKey: "free-trial",
+      title: title2,
+      description: description2,
+      keywords: keywords2,
+      robots: indexRobots,
+      canonicalUrl: canonicalUrl2,
+      ogType: "website",
+      ogLocale,
+      ogLogo: logoUrl,
+      ogImage: defaultHeroImage,
+      ogImageAlt: "Free IPTV Trial UK \u2013 6-Hour 4K Sports & Live UK TV Test Pass",
+      ogImageWidth: 512,
+      ogImageHeight: 512,
+      ogImageType: "image/png",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          organizationNode,
+          localBusinessNode,
+          websiteNode,
+          {
+            "@type": "WebPage",
+            "@id": canonicalUrl2,
+            url: canonicalUrl2,
+            name: title2,
+            description: description2,
+            isPartOf: { "@id": `${siteRoot}/#website` },
+            primaryImageOfPage: {
+              "@type": "ImageObject",
+              url: defaultHeroImage,
+              width: 512,
+              height: 512
+            },
+            breadcrumb: { "@id": `${canonicalUrl2}#breadcrumb` },
+            inLanguage: htmlLang
+          },
+          buildBreadcrumbNode(origin, canonicalUrl2, [
+            { name: "Home", path: "/" },
+            { name: "Free IPTV Trial UK", path: "/free-iptv-trial-uk" }
+          ]),
+          {
+            "@type": "Service",
+            "@id": `${canonicalUrl2}#service`,
+            name: "Free 6-Hour UK IPTV Trial Pass",
+            serviceType: "4K Live Sports & UK IPTV Free Trial",
+            description: description2,
+            image: defaultHeroImage,
+            provider: { "@id": `${siteRoot}/#localbusiness` },
+            areaServed: {
+              "@type": "Country",
+              name: "United Kingdom"
+            },
+            offers: {
+              "@type": "Offer",
+              name: "Free 6-Hour UK IPTV Trial (No Credit Card)",
+              price: "0.00",
+              priceCurrency: "GBP",
+              availability: "https://schema.org/InStock",
+              url: canonicalUrl2,
+              description: `Full 6-hour UK IPTV trial with ${CATALOG_STATS.formatted.liveChannels} live channels across ${CATALOG_STATS.formatted.countries} countries, 4K UK sports, ${CATALOG_STATS.formatted.moviesAndSeries} movies & series, and instant WhatsApp activation.`
+            }
+          },
+          {
+            "@type": "HowTo",
+            "@id": `${canonicalUrl2}#howto`,
+            name: "How to Start Your Free IPTV Trial UK in Under 3 Minutes",
+            description: "Activate a 6-hour free UK IPTV test line on Firestick, Samsung/LG Smart TV, Android TV, or Apple TV with zero credit card.",
+            image: {
+              "@type": "ImageObject",
+              url: defaultHeroImage,
+              width: 512,
+              height: 512
+            },
+            totalTime: "PT3M",
+            step: [
+              {
+                "@type": "HowToStep",
+                position: 1,
+                name: "Request Your Free 6-Hour UK Trial Pass",
+                text: `Choose your streaming device and IPTV player app, then tap WhatsApp (${CONTACT_INFO.whatsappDisplay}) to request your free test pass with no card required.`
+              },
+              {
+                "@type": "HowToStep",
+                position: 2,
+                name: "Receive Instant Xtream Codes & M3U Credentials",
+                text: "Receive your Server URL, Username, Password, and M3U + EPG link within 2 to 3 minutes from Royal British IPTV UK support."
+              },
+              {
+                "@type": "HowToStep",
+                position: 3,
+                name: "Watch Live 4K UK Sports & Movies Free for 6 Hours",
+                text: `Sign in on TiviMate, IPTV Smarters Pro, or IBO Player and test ${CATALOG_STATS.formatted.liveChannels} live channels, 4K UK sports, and on-demand titles for 6 full hours.`
+              }
+            ]
+          },
+          buildFaqNode(canonicalUrl2, FREE_TRIAL_UK_FAQS)
+        ]
+      }
+    };
+  }
+  if (pageKey === "faq") {
+    const canonicalUrl2 = `${siteRoot}/faq`;
+    const title2 = "Royal British IPTV UK FAQ \u2013 Trials, 3pm Games & Support";
+    const description2 = "Find answers on Royal British IPTV UK free 6-hour trials, Saturday 3pm Premier League matches, compatible devices, PayPal, Bank Transfer & Crypto payments.";
+    const keywords2 = dedupeKeywords([
+      "Royal British IPTV UK FAQ",
+      "UK IPTV questions",
+      "3pm Premier League IPTV",
+      "IPTV free trial FAQ",
+      "do I need VPN for IPTV UK",
+      "IPTV PayPal UK",
+      "IPTV Crypto payment UK",
+      "Royal British IPTV reviews"
+    ]);
+    return {
+      pageKey: "faq",
+      title: title2,
+      description: description2,
+      keywords: keywords2,
+      robots: indexRobots,
+      canonicalUrl: canonicalUrl2,
+      ogType: "website",
+      ogLocale,
+      ogLogo: logoUrl,
+      ogImage: defaultHeroImage,
+      ogImageAlt: "Royal British IPTV UK Frequently Asked Questions",
+      ogImageWidth: 512,
+      ogImageHeight: 512,
+      ogImageType: "image/png",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          organizationNode,
+          localBusinessNode,
+          websiteNode,
+          {
+            "@type": "WebPage",
+            "@id": canonicalUrl2,
+            url: canonicalUrl2,
+            name: title2,
+            description: description2,
+            isPartOf: { "@id": `${siteRoot}/#website` },
+            primaryImageOfPage: {
+              "@type": "ImageObject",
+              url: defaultHeroImage,
+              width: 512,
+              height: 512
+            },
+            breadcrumb: { "@id": `${canonicalUrl2}#breadcrumb` },
+            inLanguage: htmlLang
+          },
+          buildBreadcrumbNode(origin, canonicalUrl2, [
+            { name: "Home", path: "/" },
+            { name: "FAQ", path: "/faq" }
+          ]),
+          buildFaqNode(canonicalUrl2, FAQS)
+        ]
+      }
+    };
+  }
+  if (pageKey === "contact") {
+    const canonicalUrl2 = `${siteRoot}/contact`;
+    const title2 = "24/7 UK WhatsApp Support Desk | Royal British IPTV";
+    const description2 = `Contact Royal British IPTV UK 24/7 directly via WhatsApp (${CONTACT_INFO.whatsappDisplay}) for instant 6-hour trials, subscriptions, and Firestick/Smart TV setup help.`;
+    const keywords2 = dedupeKeywords([
+      "Royal British IPTV UK contact",
+      "UK IPTV WhatsApp support",
+      "IPTV live chat support UK",
+      "instant IPTV activation UK",
+      "24/7 IPTV customer service",
+      "free 6 hour IPTV trial UK"
+    ]);
+    return {
+      pageKey: "contact",
+      title: title2,
+      description: description2,
+      keywords: keywords2,
+      robots: indexRobots,
+      canonicalUrl: canonicalUrl2,
+      ogType: "website",
+      ogLocale,
+      ogLogo: logoUrl,
+      ogImage: defaultHeroImage,
+      ogImageAlt: "Contact Royal British IPTV UK 24/7 Support",
+      ogImageWidth: 512,
+      ogImageHeight: 512,
+      ogImageType: "image/png",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          organizationNode,
+          localBusinessNode,
+          websiteNode,
+          {
+            "@type": "ContactPage",
+            "@id": canonicalUrl2,
+            url: canonicalUrl2,
+            name: title2,
+            description: description2,
+            isPartOf: { "@id": `${siteRoot}/#website` },
+            primaryImageOfPage: {
+              "@type": "ImageObject",
+              url: defaultHeroImage,
+              width: 512,
+              height: 512
+            },
+            mainEntity: { "@id": `${siteRoot}/#localbusiness` },
+            breadcrumb: { "@id": `${canonicalUrl2}#breadcrumb` },
+            inLanguage: htmlLang
+          },
+          buildBreadcrumbNode(origin, canonicalUrl2, [
+            { name: "Home", path: "/" },
+            { name: "Contact Support", path: "/contact" }
+          ])
+        ]
+      }
+    };
+  }
+  if (pageKey === "epl-12m") {
+    const canonicalUrl2 = `${siteRoot}/iptv-subscription-12-months-english-premier-league`;
+    const title2 = "IPTV Subscription 12 Months English Premier League 4K | Royal British IPTV UK";
+    const description2 = "Order your IPTV Subscription 12 Months English Premier League plan (\xA360/yr) with all 380 EPL fixtures in 4K 60fps, Saturday 3pm feeds, Sky Sports UHD, and TNT Sports via United Kingdom IPTV & British IPTV Subscription Plans.";
+    const keywords2 = dedupeKeywords([
+      "iptv subscription 12 months english premier league",
+      "i p t v subscription 12 months english premier league",
+      "12 months english premier league iptv",
+      "subscription epl iptv",
+      "United Kingdom IPTV & British IPTV Subscription Plans",
+      "Premier League 4K IPTV UK",
+      "Sky Sports UHD IPTV 12 months",
+      "TNT Sports 4K IPTV UK",
+      "Saturday 3pm Premier League IPTV",
+      "Royal British IPTV UK"
+    ]);
+    return {
+      pageKey: "epl-12m",
+      title: title2,
+      description: description2,
+      keywords: keywords2,
+      robots: indexRobots,
+      canonicalUrl: canonicalUrl2,
+      ogType: "website",
+      ogLocale,
+      ogLogo: logoUrl,
+      ogImage: defaultHeroImage,
+      ogImageAlt: "IPTV Subscription 12 Months English Premier League 4K \u2014 Royal British IPTV UK",
+      ogImageWidth: 512,
+      ogImageHeight: 512,
+      ogImageType: "image/png",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          organizationNode,
+          localBusinessNode,
+          websiteNode,
+          {
+            "@type": "WebPage",
+            "@id": canonicalUrl2,
+            url: canonicalUrl2,
+            name: title2,
+            description: description2,
+            isPartOf: { "@id": `${siteRoot}/#website` },
+            about: { "@id": `${siteRoot}/pricing#product` },
+            primaryImageOfPage: {
+              "@type": "ImageObject",
+              url: defaultHeroImage,
+              width: 512,
+              height: 512
+            },
+            breadcrumb: { "@id": `${canonicalUrl2}#breadcrumb` },
+            inLanguage: htmlLang
+          },
+          buildBreadcrumbNode(origin, canonicalUrl2, [
+            { name: "Home", path: "/" },
+            { name: "Subscription EPL IPTV", path: "/subscription-epl-iptv" },
+            {
+              name: "IPTV Subscription 12 Months English Premier League",
+              path: "/iptv-subscription-12-months-english-premier-league"
+            }
+          ]),
+          buildProductNode(origin, canonicalUrl2, description2, [], void 0),
+          buildFaqNode(canonicalUrl2, EPL_12M_FAQS)
+        ]
+      }
+    };
+  }
+  if (pageKey === "epl-sub") {
+    const canonicalUrl2 = `${siteRoot}/subscription-epl-iptv`;
+    const title2 = "Subscription EPL IPTV UK \u2014 Live 4K Premier League Plans | Royal British IPTV";
+    const description2 = "Get the #1 Subscription EPL IPTV service in the UK with zero-buffer 4K 60fps English Premier League matches, Sky Sports UHD, TNT Sports, 30,235 live channels, and instant WhatsApp activation.";
+    const keywords2 = dedupeKeywords([
+      "subscription epl iptv",
+      "subription epl i p t v",
+      "epl iptv subscription uk",
+      "iptv subscription 12 months english premier league",
+      "United Kingdom IPTV & British IPTV Subscription Plans",
+      "watch English Premier League IPTV UK",
+      "4K EPL streaming UK",
+      "Royal British IPTV UK"
+    ]);
+    return {
+      pageKey: "epl-sub",
+      title: title2,
+      description: description2,
+      keywords: keywords2,
+      robots: indexRobots,
+      canonicalUrl: canonicalUrl2,
+      ogType: "website",
+      ogLocale,
+      ogLogo: logoUrl,
+      ogImage: defaultHeroImage,
+      ogImageAlt: "Subscription EPL IPTV UK \u2014 Royal British IPTV UK",
+      ogImageWidth: 512,
+      ogImageHeight: 512,
+      ogImageType: "image/png",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          organizationNode,
+          localBusinessNode,
+          websiteNode,
+          {
+            "@type": "WebPage",
+            "@id": canonicalUrl2,
+            url: canonicalUrl2,
+            name: title2,
+            description: description2,
+            isPartOf: { "@id": `${siteRoot}/#website` },
+            about: { "@id": `${siteRoot}/pricing#product` },
+            primaryImageOfPage: {
+              "@type": "ImageObject",
+              url: defaultHeroImage,
+              width: 512,
+              height: 512
+            },
+            breadcrumb: { "@id": `${canonicalUrl2}#breadcrumb` },
+            inLanguage: htmlLang
+          },
+          buildBreadcrumbNode(origin, canonicalUrl2, [
+            { name: "Home", path: "/" },
+            { name: "Subscription EPL IPTV", path: "/subscription-epl-iptv" }
+          ]),
+          buildProductNode(origin, canonicalUrl2, description2, [], void 0),
+          buildFaqNode(canonicalUrl2, EPL_SUB_FAQS)
+        ]
+      }
+    };
+  }
+  const canonicalUrl = `${siteRoot}/`;
+  const title = "British IPTV Subscription \u2013 Best IPTV Provider in the UK | UK IPTV Subscription & United Kingdom IPTV & British IPTV Subscription Plans";
+  const description = `Get a British IPTV Subscription from the Best IPTV Provider in the UK. Explore UK IPTV Subscription & United Kingdom IPTV & British IPTV Subscription Plans for British Viewers with ${CATALOG_STATS.formatted.liveChannels} live channels across ${CATALOG_STATS.formatted.countries} countries and ${CATALOG_STATS.formatted.moviesAndSeries} movies & series.`;
+  const keywords = dedupeKeywords([
+    "British IPTV Subscription",
+    "Best IPTV Provider in the UK",
+    "UK IPTV Subscription",
+    "United Kingdom IPTV",
+    "United Kingdom IPTV for British Viewers",
+    "British Viewers IPTV",
+    "United Kingdom IPTV & British IPTV Subscription Plans",
+    "British IPTV Subscription Plans",
+    "Royal British IPTV",
+    "Royal British IPTV UK",
+    "4K IPTV UK",
+    "Sky Sports IPTV",
+    "Premier League 4K IPTV",
+    "iptv subscription 12 months english premier league",
+    "subscription epl iptv",
+    "IPTV free trial UK"
+  ]);
+  const homeGraph = [
+    organizationNode,
+    localBusinessNode,
+    websiteNode,
+    {
+      "@type": "WebPage",
+      "@id": canonicalUrl,
+      url: canonicalUrl,
+      name: title,
+      description,
+      isPartOf: { "@id": `${siteRoot}/#website` },
+      about: { "@id": `${siteRoot}/#localbusiness` },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: defaultHeroImage,
+        width: 512,
+        height: 512
+      },
+      breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` },
+      inLanguage: htmlLang
+    },
+    buildBreadcrumbNode(origin, canonicalUrl, [{ name: "Home", path: "/" }]),
+    buildProductNode(origin, canonicalUrl, description, approvedReviews, params.reviewsSummary),
+    buildFaqNode(canonicalUrl, FAQS)
+  ];
+  if (posts.length > 0) {
+    homeGraph.push({
+      "@type": "Blog",
+      "@id": `${siteRoot}/blog#blog`,
+      url: `${siteRoot}/blog`,
+      name: "Royal British IPTV UK Editorial Blog",
+      image: posts[0]?.imageUrl ? toAbsoluteUrl(origin, posts[0].imageUrl) : defaultHeroImage,
+      publisher: { "@id": `${siteRoot}/#organization` },
+      blogPost: posts.slice(0, 6).map((post) => buildBlogPostingNode(origin, post, false))
+    });
+  }
+  return {
+    pageKey: "home",
+    title,
+    description,
+    keywords,
+    robots: indexRobots,
+    canonicalUrl,
+    ogType: "website",
+    ogLocale,
+    ogLogo: logoUrl,
+    ogImage: defaultHeroImage,
+    ogImageAlt: "Royal British IPTV UK 4K Live Sports & TV Streaming",
+    ogImageWidth: 512,
+    ogImageHeight: 512,
+    ogImageType: "image/png",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": homeGraph
+    }
+  };
+}
+function escapeXml2(value) {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+}
+function generateRobotsTxt(originInput) {
+  const origin = normalizeOrigin(originInput);
+  const siteRoot = getSiteRoot2(origin);
+  return `User-agent: *
+Disallow: /
+Allow: ${SITE_BASE_PATH}/
+Allow: ${SITE_BASE_PATH}/api/review-uploads/
+Disallow: ${SITE_BASE_PATH}/admin
+Disallow: ${SITE_BASE_PATH}/api/admin
+Disallow: ${SITE_BASE_PATH}/api/blogs/
+
+Sitemap: ${siteRoot}/sitemap.xml
+`;
+}
+function generateRssXml(originInput, posts) {
+  const origin = normalizeOrigin(originInput);
+  const siteRoot = getSiteRoot2(origin);
+  const itemsXml = posts.slice(0, 30).map((post) => {
+    const link = `${siteRoot}/blog/${encodeURIComponent(post.slug)}`;
+    const pubDate = (() => {
+      try {
+        return new Date(post.publishedAt).toUTCString();
+      } catch {
+        return (/* @__PURE__ */ new Date()).toUTCString();
+      }
+    })();
+    return `    <item>
+      <title>${escapeXml2(post.title)}</title>
+      <link>${escapeXml2(link)}</link>
+      <guid isPermaLink="true">${escapeXml2(link)}</guid>
+      <pubDate>${pubDate}</pubDate>
+      <category>${escapeXml2(post.category)}</category>
+      <description>${escapeXml2(post.metaDescription || post.excerpt)}</description>
+    </item>`;
+  }).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Royal British IPTV UK Blog \u2013 4K Matchday &amp; Streaming Guides</title>
+    <link>${escapeXml2(`${siteRoot}/blog`)}</link>
+    <description>Premier League, Formula 1, Champions League, Boxing, Rugby, and UK TV streaming guides from Royal British IPTV UK.</description>
+    <language>en-gb</language>
+    <atom:link href="${escapeXml2(`${siteRoot}/rss.xml`)}" rel="self" type="application/rss+xml" />
+${itemsXml}
+  </channel>
+</rss>
+`;
+}
+function generateReviewsRssXml(originInput, approvedReviews) {
+  const origin = normalizeOrigin(originInput);
+  const siteRoot = getSiteRoot2(origin);
+  const itemsXml = approvedReviews.slice(0, 50).map((rev) => {
+    const isLandingCurated = rev.showOnLanding !== void 0 ? Boolean(rev.showOnLanding) : rev.source !== "discussion-board";
+    const link = isLandingCurated ? `${siteRoot}/reviews#review-${encodeURIComponent(rev.id)}` : `${siteRoot}/community-reviews#review-${encodeURIComponent(rev.id)}`;
+    const pubDate = (() => {
+      try {
+        return new Date(rev.createdAt).toUTCString();
+      } catch {
+        return (/* @__PURE__ */ new Date()).toUTCString();
+      }
+    })();
+    const photoUrl = toAbsoluteUrl(origin, rev.tvPhotoUrl);
+    const approvedReplies = (rev.replies || []).filter((r) => r.status === "approved");
+    const replySummary = approvedReplies.length > 0 ? ` | Community Replies: ${approvedReplies.slice(0, 3).map((rep) => `${rep.authorName}: ${rep.body}`).join(" ; ")}` : "";
+    return `    <item>
+      <title>${escapeXml2(`${rev.rating}/5 \u2605 \u2014 ${rev.customerName} from ${rev.city}, UK`)}</title>
+      <link>${escapeXml2(link)}</link>
+      <guid isPermaLink="true">${escapeXml2(link)}</guid>
+      <pubDate>${pubDate}</pubDate>
+      <category>${escapeXml2(rev.city)}</category>
+      <description>${escapeXml2(`${rev.comment}${replySummary} (TV Setup Photo: ${photoUrl})`)}</description>
+    </item>`;
+  }).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Royal British IPTV UK \u2014 Verified Customer &amp; Community Reviews</title>
+    <link>${escapeXml2(`${siteRoot}/community-reviews`)}</link>
+    <description>Verified UK customer and community forum reviews for Royal British IPTV UK.</description>
+    <language>en-gb</language>
+    <atom:link href="${escapeXml2(`${siteRoot}/reviews-feed.xml`)}" rel="self" type="application/rss+xml" />
+${itemsXml}
+  </channel>
+</rss>
+`;
+}
+function generatePublicReviewsSchemaPayload(originInput, approvedReviews, reviewsSummary) {
+  const origin = normalizeOrigin(originInput);
+  const siteRoot = getSiteRoot2(origin);
+  const description = `Verified UK customer and community forum reviews for Royal British IPTV UK 4K streaming subscriptions (${CATALOG_STATS.formatted.liveChannels} live channels and ${CATALOG_STATS.formatted.moviesAndSeries} movies & series).`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildOrganizationNode(origin),
+      buildProductNode(
+        origin,
+        `${siteRoot}/community-reviews`,
+        description,
+        approvedReviews,
+        reviewsSummary
+      )
+    ]
+  };
+}
+function escapeHtmlAttr(value) {
+  return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function escapeHtmlText(value) {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function escapeJsonLd(obj) {
+  return JSON.stringify(obj).replace(/</g, "\\u003c");
+}
+function injectSeoIntoHtml(html, seo, ssrBodyHtml) {
+  const articleTagsHtml = seo.articleMeta ? [
+    `<meta property="article:published_time" content="${escapeHtmlAttr(seo.articleMeta.publishedTime)}" />`,
+    `<meta property="article:modified_time" content="${escapeHtmlAttr(seo.articleMeta.modifiedTime)}" />`,
+    `<meta property="article:section" content="${escapeHtmlAttr(seo.articleMeta.section)}" />`,
+    ...seo.articleMeta.tags.map(
+      (tag) => `<meta property="article:tag" content="${escapeHtmlAttr(tag)}" />`
+    )
+  ].join("\n    ") : "";
+  const schemaScriptHtml = seo.jsonLd ? `<script id="site-schema" type="application/ld+json">${escapeJsonLd(seo.jsonLd)}</script>` : "";
+  const imageMetaTags = [
+    `<meta property="og:logo" content="${escapeHtmlAttr(seo.ogLogo)}" />`,
+    `<meta property="og:image" content="${escapeHtmlAttr(seo.ogImage)}" />`,
+    `<meta property="og:image:secure_url" content="${escapeHtmlAttr(seo.ogImage)}" />`,
+    ...seo.ogImageType ? [`<meta property="og:image:type" content="${escapeHtmlAttr(seo.ogImageType)}" />`] : [],
+    ...seo.ogImageWidth ? [`<meta property="og:image:width" content="${seo.ogImageWidth}" />`] : [],
+    ...seo.ogImageHeight ? [`<meta property="og:image:height" content="${seo.ogImageHeight}" />`] : [],
+    `<meta property="og:image:alt" content="${escapeHtmlAttr(seo.ogImageAlt)}" />`
+  ].join("\n    ");
+  const seoBlock = `<!-- SEO:START -->
+    <title>${escapeHtmlText(seo.title)}</title>
+    <meta name="description" content="${escapeHtmlAttr(seo.description)}" />
+    <meta name="keywords" content="${escapeHtmlAttr(seo.keywords)}" />
+    <meta name="robots" content="${escapeHtmlAttr(seo.robots)}" />
+    <link rel="canonical" href="${escapeHtmlAttr(seo.canonicalUrl)}" />
+    <meta property="og:locale" content="${escapeHtmlAttr(seo.ogLocale)}" />
+    <meta property="og:type" content="${escapeHtmlAttr(seo.ogType)}" />
+    <meta property="og:site_name" content="Royal British IPTV UK" />
+    <meta property="og:url" content="${escapeHtmlAttr(seo.canonicalUrl)}" />
+    <meta property="og:title" content="${escapeHtmlAttr(seo.title)}" />
+    <meta property="og:description" content="${escapeHtmlAttr(seo.description)}" />
+    ${imageMetaTags}
+    ${articleTagsHtml}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${escapeHtmlAttr(seo.title)}" />
+    <meta name="twitter:description" content="${escapeHtmlAttr(seo.description)}" />
+    <meta name="twitter:image" content="${escapeHtmlAttr(seo.ogImage)}" />
+    <meta name="twitter:image:alt" content="${escapeHtmlAttr(seo.ogImageAlt)}" />
+    ${schemaScriptHtml}
+    <!-- SEO:END -->`;
+  let output = html.includes("<!-- SEO:START -->") && html.includes("<!-- SEO:END -->") ? html.replace(/<!-- SEO:START -->[\s\S]*?<!-- SEO:END -->/, seoBlock) : html.replace("</head>", `    ${seoBlock}
+  </head>`);
+  if (ssrBodyHtml) {
+    output = output.replace(
+      /<div id="root"><\/div>/,
+      `<div id="root">${ssrBodyHtml}</div>`
+    );
+  }
+  return output;
+}
+
+// server/catalogStore.ts
+import fs3 from "fs";
+import path3 from "path";
+var cachedIndex = null;
+var cachedSearchIndex = null;
+var countryChannelsCache = /* @__PURE__ */ new Map();
+function resolveCatalogDir() {
+  const candidates = [
+    path3.resolve(process.cwd(), "public", "data", "catalog"),
+    path3.resolve(process.cwd(), "dist", "data", "catalog"),
+    path3.resolve(process.cwd(), "frontend-dist", "data", "catalog")
+  ];
+  for (const dir of candidates) {
+    if (fs3.existsSync(path3.join(dir, "manifest.json"))) {
+      return dir;
+    }
+  }
+  return candidates[0];
+}
+function readJsonFile(filePath, fallback) {
+  try {
+    if (!fs3.existsSync(filePath)) return fallback;
+    return JSON.parse(fs3.readFileSync(filePath, "utf8"));
+  } catch (err) {
+    console.error(`Failed to read catalog file ${filePath}:`, err);
+    return fallback;
+  }
+}
+function getCatalogIndex() {
+  if (cachedIndex) return cachedIndex;
+  const catalogDir = resolveCatalogDir();
+  const manifest = readJsonFile(path3.join(catalogDir, "manifest.json"), {
+    totals: { countries: 0, liveChannels: 0, movies: 0, series: 0, totalItems: 0, categories: 0 },
+    regions: [],
+    categories: [],
+    countries: []
+  });
+  const movies = readJsonFile(path3.join(catalogDir, "movies.json"), []);
+  const series = readJsonFile(path3.join(catalogDir, "series.json"), []);
+  const countryBySlug = /* @__PURE__ */ new Map();
+  const countryByCode = /* @__PURE__ */ new Map();
+  for (const country of manifest.countries) {
+    const slug = buildCountrySlug(country, manifest.countries);
+    countryBySlug.set(slug, country);
+    countryByCode.set(country.code.toUpperCase(), country);
+  }
+  const categoryBySlug = /* @__PURE__ */ new Map();
+  for (const cat of manifest.categories) {
+    categoryBySlug.set(buildCategorySlug(cat.name), cat);
+  }
+  const movieBySlug = /* @__PURE__ */ new Map();
+  const movieGenreBySlug = /* @__PURE__ */ new Map();
+  for (const mv of movies) {
+    movieBySlug.set(buildMovieSlug(mv, movies), mv);
+    movieGenreBySlug.set(buildCategorySlug(mv.category), mv.category);
+  }
+  const seriesBySlug = /* @__PURE__ */ new Map();
+  const seriesGenreBySlug = /* @__PURE__ */ new Map();
+  for (const sr of series) {
+    seriesBySlug.set(buildSeriesSlug(sr, series), sr);
+    seriesGenreBySlug.set(buildCategorySlug(sr.category), sr.category);
+  }
+  cachedIndex = {
+    manifest,
+    movies,
+    series,
+    countryBySlug,
+    countryByCode,
+    categoryBySlug,
+    movieBySlug,
+    seriesBySlug,
+    movieGenreBySlug,
+    seriesGenreBySlug
+  };
+  return cachedIndex;
+}
+function getCountryLiveChannels(countryCode) {
+  const normalized = countryCode.toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+  if (!normalized) return [];
+  if (countryChannelsCache.has(normalized)) {
+    return countryChannelsCache.get(normalized);
+  }
+  const catalogDir = resolveCatalogDir();
+  const filePath = path3.join(catalogDir, "live-by-country", `${normalized}.json`);
+  const channels = readJsonFile(filePath, []);
+  countryChannelsCache.set(normalized, channels);
+  return channels;
+}
+function getCategoryLiveChannels(categoryName, limit = 500) {
+  if (!cachedSearchIndex) {
+    const catalogDir = resolveCatalogDir();
+    cachedSearchIndex = readJsonFile(
+      path3.join(catalogDir, "live-search-index.json"),
+      []
+    );
+  }
+  const targetLower = categoryName.toLowerCase();
+  const results = [];
+  for (const tuple of cachedSearchIndex) {
+    if (tuple[3]?.toLowerCase() === targetLower) {
+      results.push({
+        id: tuple[0],
+        name: tuple[1],
+        countryCode: tuple[2],
+        category: tuple[3],
+        format: tuple[4],
+        network: tuple[5] || void 0
+      });
+      if (results.length >= limit) break;
+    }
+  }
+  return results;
+}
+function resolveServerCatalogContext(pathname) {
+  const index = getCatalogIndex();
+  const parsed = parseCatalogPath(pathname);
+  if (!parsed) {
+    return {
+      manifest: index.manifest,
+      movies: index.movies,
+      series: index.series
+    };
+  }
+  switch (parsed.kind) {
+    case "country": {
+      const country = index.countryBySlug.get(parsed.slug) || index.countryByCode.get(parsed.slug.toUpperCase()) || null;
+      if (!country) return { manifest: index.manifest };
+      return {
+        manifest: index.manifest,
+        country,
+        countryChannels: getCountryLiveChannels(country.code),
+        countryMovies: index.movies.filter((m) => m.countryCode === country.code),
+        countrySeries: index.series.filter((s) => s.countryCode === country.code),
+        movies: index.movies,
+        series: index.series
+      };
+    }
+    case "category": {
+      const cat = index.categoryBySlug.get(parsed.slug) || null;
+      if (!cat) return { manifest: index.manifest };
+      return {
+        manifest: index.manifest,
+        categoryName: cat.name,
+        categoryTotalCount: cat.count,
+        categoryChannels: getCategoryLiveChannels(cat.name, 450)
+      };
+    }
+    case "movies-hub":
+      return {
+        manifest: index.manifest,
+        movies: index.movies
+      };
+    case "movies-genre": {
+      const genreName = index.movieGenreBySlug.get(parsed.slug) || null;
+      return {
+        manifest: index.manifest,
+        movies: index.movies,
+        genreName
+      };
+    }
+    case "movie-detail": {
+      const movie = index.movieBySlug.get(parsed.slug) || null;
+      return {
+        manifest: index.manifest,
+        movies: index.movies,
+        movie
+      };
+    }
+    case "series-hub":
+      return {
+        manifest: index.manifest,
+        series: index.series
+      };
+    case "series-genre": {
+      const genreName = index.seriesGenreBySlug.get(parsed.slug) || null;
+      return {
+        manifest: index.manifest,
+        series: index.series,
+        genreName
+      };
+    }
+    case "series-detail": {
+      const seriesItem = index.seriesBySlug.get(parsed.slug) || null;
+      return {
+        manifest: index.manifest,
+        series: index.series,
+        seriesItem
+      };
+    }
+    default:
+      return { manifest: index.manifest };
+  }
+}
+
+// server/reviewsEngine.ts
+import crypto3 from "crypto";
+import fs4 from "fs";
+import path4 from "path";
+
+// server/discussionSecurity.ts
+import crypto2 from "crypto";
+import net from "net";
+var MAX_SIGNATURE_AGE_MS = 5 * 60 * 1e3;
+var MAX_NONCE_CACHE = 2e3;
+var seenNonces = /* @__PURE__ */ new Map();
+var XSS_PATTERNS = [
+  { label: "html_script_tag", pattern: /<\s*\/?\s*script\b/i },
+  { label: "html_dangerous_tag", pattern: /<\s*\/?\s*(iframe|object|embed|applet|svg|math|style|link|meta|base|form|input|textarea|button|video|audio|source)\b/i },
+  { label: "html_event_handler", pattern: /\bon(?:load|error|click|mouseover|mouseenter|focus|blur|submit|change|input|keydown|keyup|animationstart|toggle|pointerenter)\s*=/i },
+  { label: "js_protocol_uri", pattern: /(?:javascript|vbscript|livescript|mocha)\s*:/i },
+  { label: "data_html_uri", pattern: /data\s*:\s*(?:text\/html|image\/svg\+xml|application\/javascript)/i },
+  { label: "dom_sink_code", pattern: /\b(?:document\s*\.\s*(?:cookie|write|domain|location)|window\s*\.\s*(?:location|open|eval)|eval\s*\(|Function\s*\(|setTimeout\s*\(\s*['"]|innerHTML\s*=|outerHTML\s*=|srcdoc\s*=)/i },
+  { label: "raw_html_markup", pattern: /<\/?[a-z][a-z0-9]*(?:\s+[^<>]*)?>/i }
+];
+var INJECTION_PATTERNS = [
+  { label: "sqli_union_select", pattern: /\bunion\s+(?:all\s+)?select\b/i },
+  { label: "sqli_tautology", pattern: /(?:'|")\s*(?:or|and)\s*(?:'1'\s*=\s*'1'|1\s*=\s*1|true)\b/i },
+  { label: "sqli_ddl_drop", pattern: /;\s*(?:drop|truncate|alter|delete|insert|update|exec|execute)\s+(?:table|database|from|into)\b/i },
+  { label: "template_injection", pattern: /(?:\{\{[\s\S]{1,120}\}\}|\$\{[\s\S]{1,120}\}|<%[\s\S]{1,120}%>)/ },
+  { label: "prototype_pollution_token", pattern: /\b(?:__proto__|constructor\.prototype)\b/i },
+  { label: "shell_command_injection", pattern: /(?:`[^`]{2,}`|\$\([^)]{2,}\)|;\s*(?:curl|wget|bash|sh|nc|python|perl|php|rm\s+-rf)\b)/i }
+];
+var URL_AND_SPAM_PATTERNS = [
+  { label: "external_url", pattern: /\b(?:https?:\/\/|ftp:\/\/|www\.)[^\s]{3,}/i },
+  { label: "telegram_or_shortlink", pattern: /\b(?:t\.me\/|bit\.ly\/|tinyurl\.com\/|linktr\.ee\/|rb\.gy\/|wa\.me\/)/i },
+  { label: "crypto_phishing_spam", pattern: /\b(?:free\s+bitcoin|airdrop\s+claim|seed\s+phrase|wallet\s+connect|viagra|cialis|casino\s+bonus|buy\s+followers|hacked\s+account)\b/i }
+];
+function hasUnsafeObjectKeys(value, depth = 0) {
+  if (depth > 8 || value === null || typeof value !== "object") return false;
+  if (Array.isArray(value)) {
+    return value.some((item) => hasUnsafeObjectKeys(item, depth + 1));
+  }
+  const obj = value;
+  for (const key of Object.keys(obj)) {
+    if (key === "__proto__" || key === "constructor" || key === "prototype" || key.startsWith("$")) {
+      return true;
+    }
+    if (hasUnsafeObjectKeys(obj[key], depth + 1)) {
+      return true;
+    }
+  }
+  return false;
+}
+function sanitizePlainText(raw, maxLen) {
+  if (typeof raw !== "string") return "";
+  return raw.normalize("NFKC").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, "").replace(/\s+/g, " ").trim().slice(0, maxLen);
+}
+function computeContentFingerprint(parts) {
+  return crypto2.createHash("sha256").update(parts.map((p) => p.toLowerCase().trim()).join("|")).digest("hex").slice(0, 24);
+}
+function scanTextForThreats(text, primaryBody) {
+  const hardBlocks = [];
+  const softFlags = [];
+  let riskScore = 0;
+  for (const { label, pattern } of XSS_PATTERNS) {
+    if (pattern.test(text)) {
+      hardBlocks.push(label);
+      riskScore += 50;
+    }
+  }
+  for (const { label, pattern } of INJECTION_PATTERNS) {
+    if (pattern.test(text)) {
+      hardBlocks.push(label);
+      riskScore += 50;
+    }
+  }
+  for (const { label, pattern } of URL_AND_SPAM_PATTERNS) {
+    if (pattern.test(text)) {
+      hardBlocks.push(label);
+      riskScore += 45;
+    }
+  }
+  if (/(.)\1{9,}/.test(text)) {
+    softFlags.push("repeated_character_spam");
+    riskScore += 30;
+  }
+  const shoutTarget = primaryBody ?? text;
+  const letters = shoutTarget.replace(/[^a-zA-Z]/g, "");
+  if (letters.length >= 30) {
+    const upperCount = (letters.match(/[A-Z]/g) || []).length;
+    if (upperCount / letters.length > 0.85) {
+      softFlags.push("excessive_uppercase");
+      riskScore += 20;
+    }
+  }
+  if (/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i.test(text)) {
+    softFlags.push("embedded_email_address");
+    riskScore += 30;
+  }
+  return {
+    hardBlocks,
+    softFlags,
+    riskScore: Math.min(100, riskScore)
+  };
+}
+function normalizeIsoDate(raw) {
+  if (typeof raw === "string" && raw.trim()) {
+    const parsed = new Date(raw.trim());
+    if (!Number.isNaN(parsed.getTime())) {
+      const now = Date.now();
+      if (parsed.getTime() <= now + 24 * 60 * 60 * 1e3 && parsed.getFullYear() >= 2020) {
+        return parsed.toISOString();
+      }
+    }
+  }
+  return (/* @__PURE__ */ new Date()).toISOString();
+}
+function normalizeExternalId(raw, prefix, fingerprint) {
+  if (typeof raw === "string") {
+    const cleaned = raw.trim().replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 80);
+    if (cleaned.length >= 3) return cleaned;
+  }
+  return `${prefix}-${fingerprint.slice(0, 14)}`;
+}
+function inspectDiscussionReview(payload) {
+  const checkedAt = (/* @__PURE__ */ new Date()).toISOString();
+  const checksPassed = [];
+  if (!payload || typeof payload !== "object" || hasUnsafeObjectKeys(payload)) {
+    return {
+      allowed: false,
+      rejectReason: "Malformed payload or unsafe object keys detected.",
+      audit: {
+        verdict: "blocked",
+        riskScore: 100,
+        checksPassed,
+        flags: ["unsafe_object_structure"],
+        checkedAt
+      }
+    };
+  }
+  checksPassed.push("schema_structure");
+  const customerName = sanitizePlainText(payload.customerName, 80);
+  const city = sanitizePlainText(payload.city, 80) || "United Kingdom";
+  const comment = sanitizePlainText(payload.comment, 900);
+  const deviceUsed = sanitizePlainText(payload.deviceUsed, 80) || void 0;
+  const sourcePlatform = sanitizePlainText(payload.sourcePlatform, 80) || "Discussion Board";
+  const ratingNum = Number(payload.rating);
+  if (customerName.length < 2) {
+    return {
+      allowed: false,
+      rejectReason: "Reviewer name must be at least 2 characters.",
+      audit: {
+        verdict: "blocked",
+        riskScore: 60,
+        checksPassed,
+        flags: ["invalid_author_name"],
+        checkedAt
+      }
+    };
+  }
+  if (!Number.isInteger(ratingNum) || ratingNum < 1 || ratingNum > 5) {
+    return {
+      allowed: false,
+      rejectReason: "Rating must be an integer between 1 and 5.",
+      audit: {
+        verdict: "blocked",
+        riskScore: 60,
+        checksPassed,
+        flags: ["invalid_rating"],
+        checkedAt
+      }
+    };
+  }
+  if (comment.length < 10) {
+    return {
+      allowed: false,
+      rejectReason: "Review comment must be at least 10 characters.",
+      audit: {
+        verdict: "blocked",
+        riskScore: 60,
+        checksPassed,
+        flags: ["comment_too_short"],
+        checkedAt
+      }
+    };
+  }
+  checksPassed.push("field_validation");
+  const combinedText = [customerName, city, deviceUsed || "", comment, sourcePlatform].join(" ");
+  const scan = scanTextForThreats(combinedText, comment);
+  if (scan.hardBlocks.length > 0) {
+    return {
+      allowed: false,
+      rejectReason: `Blocked by security filter (${scan.hardBlocks.join(", ")}).`,
+      audit: {
+        verdict: "blocked",
+        riskScore: Math.max(80, scan.riskScore),
+        checksPassed,
+        flags: [...scan.hardBlocks, ...scan.softFlags],
+        checkedAt
+      }
+    };
+  }
+  checksPassed.push("xss_and_html_shield", "injection_shield", "link_and_spam_shield");
+  let tvPhotoDataUrl;
+  if (typeof payload.tvPhotoDataUrl === "string" && payload.tvPhotoDataUrl.trim()) {
+    const trimmedPhoto = payload.tvPhotoDataUrl.trim();
+    if (!/^data:image\/(?:jpeg|jpg|png|webp);base64,/i.test(trimmedPhoto)) {
+      return {
+        allowed: false,
+        rejectReason: "External hotlinked or non-image photo URLs are blocked for security.",
+        audit: {
+          verdict: "blocked",
+          riskScore: 90,
+          checksPassed,
+          flags: ["disallowed_external_image_url"],
+          checkedAt
+        }
+      };
+    }
+    tvPhotoDataUrl = trimmedPhoto;
+    checksPassed.push("image_data_uri_scheme");
+  }
+  const contentHash = computeContentFingerprint([customerName, city, String(ratingNum), comment]);
+  const externalId = normalizeExternalId(payload.externalId, "ext-rev", contentHash);
+  const verdict = scan.softFlags.length > 0 ? "quarantined" : "clean";
+  return {
+    allowed: true,
+    audit: {
+      verdict,
+      riskScore: scan.riskScore,
+      checksPassed,
+      flags: scan.softFlags,
+      checkedAt
+    },
+    sanitized: {
+      externalId,
+      customerName,
+      city,
+      rating: ratingNum,
+      comment,
+      deviceUsed,
+      tvPhotoDataUrl,
+      createdAt: normalizeIsoDate(payload.createdAt),
+      sourcePlatform,
+      contentHash
+    }
+  };
+}
+function inspectDiscussionReply(payload) {
+  const checkedAt = (/* @__PURE__ */ new Date()).toISOString();
+  const checksPassed = [];
+  if (!payload || typeof payload !== "object" || hasUnsafeObjectKeys(payload)) {
+    return {
+      allowed: false,
+      rejectReason: "Malformed reply payload or unsafe object keys detected.",
+      audit: {
+        verdict: "blocked",
+        riskScore: 100,
+        checksPassed,
+        flags: ["unsafe_object_structure"],
+        checkedAt
+      }
+    };
+  }
+  checksPassed.push("schema_structure");
+  const reviewId = typeof payload.reviewId === "string" ? payload.reviewId.trim() : "";
+  if (!/^[a-zA-Z0-9_-]{2,128}$/.test(reviewId)) {
+    return {
+      allowed: false,
+      rejectReason: "Invalid target reviewId format.",
+      audit: {
+        verdict: "blocked",
+        riskScore: 70,
+        checksPassed,
+        flags: ["invalid_review_id"],
+        checkedAt
+      }
+    };
+  }
+  const authorName = sanitizePlainText(payload.authorName, 80);
+  const authorLocation = sanitizePlainText(payload.authorLocation, 80) || void 0;
+  const body = sanitizePlainText(payload.body, 750);
+  const sourcePlatform = sanitizePlainText(payload.sourcePlatform, 80) || "Discussion Board";
+  if (authorName.length < 2) {
+    return {
+      allowed: false,
+      rejectReason: "Reply author name must be at least 2 characters.",
+      audit: {
+        verdict: "blocked",
+        riskScore: 60,
+        checksPassed,
+        flags: ["invalid_author_name"],
+        checkedAt
+      }
+    };
+  }
+  if (body.length < 4) {
+    return {
+      allowed: false,
+      rejectReason: "Reply body must be at least 4 characters.",
+      audit: {
+        verdict: "blocked",
+        riskScore: 60,
+        checksPassed,
+        flags: ["reply_too_short"],
+        checkedAt
+      }
+    };
+  }
+  checksPassed.push("field_validation");
+  const combinedText = [authorName, authorLocation || "", body, sourcePlatform].join(" ");
+  const scan = scanTextForThreats(combinedText, body);
+  if (scan.hardBlocks.length > 0) {
+    return {
+      allowed: false,
+      rejectReason: `Reply blocked by security filter (${scan.hardBlocks.join(", ")}).`,
+      audit: {
+        verdict: "blocked",
+        riskScore: Math.max(85, scan.riskScore),
+        checksPassed,
+        flags: [...scan.hardBlocks, ...scan.softFlags],
+        checkedAt
+      }
+    };
+  }
+  checksPassed.push("xss_and_html_shield", "injection_shield", "link_and_spam_shield");
+  const contentHash = computeContentFingerprint([reviewId, authorName, body]);
+  const externalId = normalizeExternalId(payload.externalId, "ext-rep", contentHash);
+  const verdict = scan.softFlags.length > 0 ? "quarantined" : "clean";
+  return {
+    allowed: true,
+    audit: {
+      verdict,
+      riskScore: scan.riskScore,
+      checksPassed,
+      flags: scan.softFlags,
+      checkedAt
+    },
+    sanitized: {
+      externalId,
+      reviewId,
+      authorName,
+      authorLocation,
+      body,
+      createdAt: normalizeIsoDate(payload.createdAt),
+      sourcePlatform,
+      contentHash
+    }
+  };
+}
+function signDiscussionPayload(rawBody, timestampMs, secret) {
+  const digest = crypto2.createHmac("sha256", secret).update(`${timestampMs}.${rawBody}`).digest("hex");
+  return `sha256=${digest}`;
+}
+function verifyDiscussionWebhookSignature(params) {
+  const { rawBody, signatureHeader, timestampHeader, nonceHeader, secret } = params;
+  const now = params.nowMs ?? Date.now();
+  if (!secret || secret.trim().length < 16) {
+    return {
+      ok: false,
+      error: "Discussion bridge secret is not configured on the server."
+    };
+  }
+  if (!signatureHeader || !timestampHeader) {
+    return {
+      ok: false,
+      error: "Missing required X-Discussion-Signature or X-Discussion-Timestamp headers."
+    };
+  }
+  const tsNum = Number(timestampHeader.trim());
+  if (!Number.isFinite(tsNum) || Math.abs(now - tsNum) > MAX_SIGNATURE_AGE_MS) {
+    return {
+      ok: false,
+      error: "Request timestamp expired or outside the 5-minute replay protection window."
+    };
+  }
+  const providedSig = signatureHeader.trim();
+  const expectedSig = signDiscussionPayload(rawBody, timestampHeader.trim(), secret.trim());
+  const providedBuf = Buffer.from(providedSig, "utf8");
+  const expectedBuf = Buffer.from(expectedSig, "utf8");
+  if (providedBuf.length !== expectedBuf.length || !crypto2.timingSafeEqual(providedBuf, expectedBuf)) {
+    return {
+      ok: false,
+      error: "Invalid HMAC-SHA256 signature."
+    };
+  }
+  for (const [k, expiry] of seenNonces.entries()) {
+    if (expiry <= now) seenNonces.delete(k);
+  }
+  const replayKey = nonceHeader?.trim() ? `nonce:${nonceHeader.trim()}` : `sig:${providedSig}:${timestampHeader.trim()}`;
+  if (seenNonces.has(replayKey)) {
+    return {
+      ok: false,
+      error: "Duplicate signed request rejected by replay protection."
+    };
+  }
+  if (seenNonces.size >= MAX_NONCE_CACHE) {
+    const oldestKey = seenNonces.keys().next().value;
+    if (oldestKey) seenNonces.delete(oldestKey);
+  }
+  seenNonces.set(replayKey, now + MAX_SIGNATURE_AGE_MS);
+  return { ok: true };
+}
+function isPrivateOrLocalIp(host) {
+  const cleaned = host.replace(/^\[|\]$/g, "").toLowerCase();
+  if (cleaned === "localhost" || cleaned === "0.0.0.0" || cleaned === "::1" || cleaned.endsWith(".local") || cleaned.endsWith(".internal") || cleaned.endsWith(".localhost")) {
+    return true;
+  }
+  const ipType = net.isIP(cleaned);
+  if (ipType === 4) {
+    const parts = cleaned.split(".").map((p) => Number.parseInt(p, 10));
+    if (parts.length !== 4) return true;
+    const [a, b] = parts;
+    if (a === 10) return true;
+    if (a === 127) return true;
+    if (a === 0) return true;
+    if (a === 169 && b === 254) return true;
+    if (a === 172 && b >= 16 && b <= 31) return true;
+    if (a === 192 && b === 168) return true;
+    if (a === 100 && b >= 64 && b <= 127) return true;
+    return false;
+  }
+  if (ipType === 6) {
+    if (cleaned === "::" || cleaned === "::1" || cleaned.startsWith("fc") || cleaned.startsWith("fd") || cleaned.startsWith("fe80") || cleaned.startsWith("::ffff:127.") || cleaned.startsWith("::ffff:10.") || cleaned.startsWith("::ffff:192.168.") || cleaned.startsWith("::ffff:169.254.")) {
+      return true;
+    }
+    return false;
+  }
+  return false;
+}
+function validateSafeExternalFeedUrl(rawUrl, allowedHostsEnv) {
+  if (typeof rawUrl !== "string" || !rawUrl.trim()) {
+    return { ok: false, error: "External discussion board feed URL is empty." };
+  }
+  let parsed;
+  try {
+    parsed = new URL(rawUrl.trim());
+  } catch {
+    return { ok: false, error: "External discussion board URL is not a valid URL." };
+  }
+  if (parsed.protocol !== "https:") {
+    return {
+      ok: false,
+      error: "Only HTTPS URLs are permitted for external discussion board feeds."
+    };
+  }
+  if (parsed.username || parsed.password) {
+    return { ok: false, error: "Credentials inside feed URLs are not permitted." };
+  }
+  const hostname = parsed.hostname.toLowerCase();
+  if (!hostname || isPrivateOrLocalIp(hostname)) {
+    return {
+      ok: false,
+      error: "Loopback, private network, and internal metadata hosts are blocked."
+    };
+  }
+  const allowedHosts = (allowedHostsEnv || "").split(/[\s,;]+/).map((h) => h.trim().toLowerCase()).filter(Boolean);
+  if (allowedHosts.length > 0) {
+    const matched = allowedHosts.some(
+      (allowed) => hostname === allowed || hostname.endsWith(`.${allowed}`)
+    );
+    if (!matched) {
+      return {
+        ok: false,
+        error: `Host "${hostname}" is not in the configured DISCUSSION_ALLOWED_HOSTS allowlist.`
+      };
+    }
+  }
+  return { ok: true, url: parsed };
+}
+
+// server/reviewsEngine.ts
+var MAX_TV_PHOTO_BYTES = 3 * 1024 * 1024;
+var REVIEW_UPLOAD_PREFIX = "/api/review-uploads/";
+var DEFAULT_DATA_DIR = process.env.PERSISTENT_DATA_DIR ? path4.resolve(process.env.PERSISTENT_DATA_DIR) : path4.resolve(process.cwd(), "data");
+var DEFAULT_STORE_PATH = path4.join(DEFAULT_DATA_DIR, "reviews-store.json");
+var DEFAULT_UPLOADS_DIR = path4.join(DEFAULT_DATA_DIR, "review-uploads");
+var VALID_STATUSES = /* @__PURE__ */ new Set(["pending", "approved", "rejected"]);
+var SEEDED_REVIEWS = [
+  {
+    id: "rev-tamas-onodi",
+    customerName: "Tamas Onodi",
+    city: "Wokingham",
+    rating: 5,
+    comment: "I like this. Is working. If I have some problems or some questions,  they always very helpful and i get very quickly my answers or they fast fixed.",
+    deviceUsed: "TV",
+    tvPhotoUrl: "/iptv-uk-1/assets/images/hero_premier_league_1792306503169.jpg",
+    status: "approved",
+    createdAt: "2026-12-14T01:05:00.000Z",
+    reviewedAt: "2026-12-14T01:10:00.000Z"
+  },
+  {
+    id: "rev-seed-1",
+    customerName: "James Thornton",
+    city: "London",
+    rating: 5,
+    comment: "Set up Royal British IPTV on my 65-inch Samsung Smart TV in three minutes. Premier League weekend matches and Sky Sports UHD run smoothly with crisp picture quality and instant channel zapping.",
+    deviceUsed: 'Samsung 65" 4K Smart TV',
+    tvPhotoUrl: "/iptv-uk-1/assets/images/friends_sports_viewing_1792306503581.jpg",
+    status: "approved",
+    createdAt: "2026-11-18T19:30:00.000Z",
+    reviewedAt: "2026-11-18T20:00:00.000Z"
+  },
+  {
+    id: "rev-seed-2",
+    customerName: "Hannah Gallagher",
+    city: "Manchester",
+    rating: 5,
+    comment: "The 12-Month Royal Plan at \xA360 is unbeatable value. Family film nights on our lounge OLED TV look cinema sharp, the EPG TV guide is neatly organised, and WhatsApp support replied in two minutes.",
+    deviceUsed: "LG OLED + Firestick 4K Max",
+    tvPhotoUrl: "/iptv-uk-1/assets/images/family_movie_night_1792306504453.jpg",
+    status: "approved",
+    createdAt: "2026-11-24T21:15:00.000Z",
+    reviewedAt: "2026-11-24T21:40:00.000Z"
+  },
+  {
+    id: "rev-seed-3",
+    customerName: "Callum Fraser",
+    city: "Edinburgh",
+    rating: 5,
+    comment: "Tested on my Apple TV 4K and bedroom Firestick. UK entertainment, live football, and boxsets all load right away with zero fuss. Very pleased with the stability on evening matches.",
+    deviceUsed: "Apple TV 4K & Firestick",
+    tvPhotoUrl: "/iptv-uk-1/assets/images/devices_streaming_setup_1792306504547.jpg",
+    status: "approved",
+    createdAt: "2026-12-01T18:05:00.000Z",
+    reviewedAt: "2026-12-01T18:30:00.000Z"
+  },
+  {
+    id: "rev-seed-pending-1",
+    customerName: "Priya Patel",
+    city: "Birmingham",
+    rating: 5,
+    comment: "Just finished setting up Royal British IPTV on our living room Android TV. Picture quality on live cricket and Sunday football is brilliant \u2014 awaiting approval to share our living room setup!",
+    deviceUsed: "Sony Bravia Android TV",
+    tvPhotoUrl: "/iptv-uk-1/assets/images/hero_premier_league_1792306503169.jpg",
+    status: "pending",
+    createdAt: "2026-12-09T14:20:00.000Z",
+    reviewedAt: null
+  }
+];
+function cleanReviewText(value, maxLen) {
+  if (typeof value !== "string") return "";
+  return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim().slice(0, maxLen);
+}
+function detectImageMagicBytes(buffer) {
+  if (!buffer || buffer.length < 12) return null;
+  if (buffer[0] === 255 && buffer[1] === 216 && buffer[2] === 255) {
+    return { mimeType: "image/jpeg", extension: "jpg" };
+  }
+  if (buffer[0] === 137 && buffer[1] === 80 && buffer[2] === 78 && buffer[3] === 71 && buffer[4] === 13 && buffer[5] === 10 && buffer[6] === 26 && buffer[7] === 10) {
+    return { mimeType: "image/png", extension: "png" };
+  }
+  if (buffer[0] === 82 && buffer[1] === 73 && buffer[2] === 70 && buffer[3] === 70 && buffer[8] === 87 && buffer[9] === 69 && buffer[10] === 66 && buffer[11] === 80) {
+    return { mimeType: "image/webp", extension: "webp" };
+  }
+  return null;
+}
+function parseAndValidateTvPhotoDataUrl(dataUrl) {
+  if (typeof dataUrl !== "string" || !dataUrl.trim()) {
+    return { ok: false, error: "Please attach a photo of your TV setup (JPG, PNG, or WebP)." };
+  }
+  const match = /^data:(image\/(?:jpeg|jpg|png|webp));base64,([A-Za-z0-9+/=\s]+)$/i.exec(
+    dataUrl.trim()
+  );
+  if (!match) {
+    return {
+      ok: false,
+      error: "Unsupported image format. Only JPG, PNG, and WebP TV photos are accepted."
+    };
+  }
+  const base64Payload = match[2].replace(/\s+/g, "");
+  let buffer;
+  try {
+    buffer = Buffer.from(base64Payload, "base64");
+  } catch {
+    return { ok: false, error: "Could not decode uploaded TV photo." };
+  }
+  if (buffer.length < 32) {
+    return { ok: false, error: "Uploaded TV photo appears empty or corrupted." };
+  }
+  if (buffer.length > MAX_TV_PHOTO_BYTES) {
+    return { ok: false, error: "TV photo exceeds the 3 MB size limit. Please choose a smaller image." };
+  }
+  const detected = detectImageMagicBytes(buffer);
+  if (!detected) {
+    return {
+      ok: false,
+      error: "Invalid image file signature. Please upload a genuine JPG, PNG, or WebP photo."
+    };
+  }
+  return {
+    ok: true,
+    data: {
+      mimeType: detected.mimeType,
+      extension: detected.extension,
+      buffer
+    }
+  };
+}
+function validateReviewSubmission(input) {
+  const customerName = cleanReviewText(input.customerName, 80);
+  if (customerName.length < 2) {
+    return { ok: false, error: "Please enter your name (at least 2 characters)." };
+  }
+  const city = cleanReviewText(input.city, 80);
+  if (city.length < 2) {
+    return { ok: false, error: "Please enter your city (e.g. London, Manchester, Birmingham)." };
+  }
+  const ratingNum = Number(input.rating);
+  if (!Number.isInteger(ratingNum) || ratingNum < 1 || ratingNum > 5) {
+    return { ok: false, error: "Please choose a star rating between 1 and 5." };
+  }
+  const comment = cleanReviewText(input.comment, 900);
+  if (comment.length < 10) {
+    return { ok: false, error: "Please share a short review (at least 10 characters)." };
+  }
+  const deviceUsed = cleanReviewText(input.deviceUsed, 80) || void 0;
+  const photoResult = parseAndValidateTvPhotoDataUrl(input.tvPhotoDataUrl);
+  if (!photoResult.ok) {
+    return { ok: false, error: photoResult.error };
+  }
+  return {
+    ok: true,
+    normalized: {
+      customerName,
+      city,
+      rating: ratingNum,
+      comment,
+      deviceUsed,
+      photo: photoResult.data
+    }
+  };
+}
+function validateReviewUpdate(input) {
+  if (!input || typeof input !== "object") {
+    return { ok: false, error: "Invalid review update payload." };
+  }
+  const normalized = {};
+  let changedCount = 0;
+  if (input.customerName !== void 0) {
+    const customerName = cleanReviewText(input.customerName, 80);
+    if (customerName.length < 2) {
+      return { ok: false, error: "Customer name must be at least 2 characters." };
+    }
+    normalized.customerName = customerName;
+    changedCount += 1;
+  }
+  if (input.city !== void 0) {
+    const city = cleanReviewText(input.city, 80);
+    if (city.length < 2) {
+      return { ok: false, error: "City must be at least 2 characters." };
+    }
+    normalized.city = city;
+    changedCount += 1;
+  }
+  if (input.rating !== void 0) {
+    const ratingNum = Number(input.rating);
+    if (!Number.isInteger(ratingNum) || ratingNum < 1 || ratingNum > 5) {
+      return { ok: false, error: "Rating must be a whole number between 1 and 5." };
+    }
+    normalized.rating = ratingNum;
+    changedCount += 1;
+  }
+  if (input.comment !== void 0) {
+    const comment = cleanReviewText(input.comment, 900);
+    if (comment.length < 10) {
+      return { ok: false, error: "Review text must be at least 10 characters." };
+    }
+    normalized.comment = comment;
+    changedCount += 1;
+  }
+  if (input.deviceUsed !== void 0) {
+    const deviceUsed = cleanReviewText(input.deviceUsed, 80);
+    normalized.deviceUsed = deviceUsed || void 0;
+    normalized.hasDeviceUsed = true;
+    changedCount += 1;
+  }
+  if (input.status !== void 0) {
+    if (typeof input.status !== "string" || !VALID_STATUSES.has(input.status)) {
+      return { ok: false, error: "Status must be one of: pending, approved, rejected." };
+    }
+    normalized.status = input.status;
+    changedCount += 1;
+  }
+  if (input.showOnLanding !== void 0) {
+    if (typeof input.showOnLanding !== "boolean") {
+      return { ok: false, error: "showOnLanding must be a boolean." };
+    }
+    normalized.showOnLanding = input.showOnLanding;
+    changedCount += 1;
+  }
+  if (typeof input.tvPhotoDataUrl === "string" && input.tvPhotoDataUrl.trim().length > 0) {
+    const photoResult = parseAndValidateTvPhotoDataUrl(input.tvPhotoDataUrl);
+    if (!photoResult.ok) {
+      return { ok: false, error: photoResult.error };
+    }
+    normalized.photo = photoResult.data;
+    changedCount += 1;
+  }
+  if (changedCount === 0) {
+    return { ok: false, error: "Provide at least one field or a replacement photo to update." };
+  }
+  return { ok: true, normalized };
+}
+function computeReviewsSummary(reviews) {
+  const approved = reviews.filter((r) => r.status === "approved");
+  if (approved.length === 0) {
+    return {
+      totalApproved: 0,
+      averageRating: 0,
+      fiveStarCount: 0
+    };
+  }
+  const sum = approved.reduce((acc, r) => acc + Math.min(5, Math.max(1, r.rating)), 0);
+  const fiveStarCount = approved.filter((r) => r.rating === 5).length;
+  return {
+    totalApproved: approved.length,
+    averageRating: Number((sum / approved.length).toFixed(1)),
+    fiveStarCount
+  };
+}
+function isSafeReviewUploadFilename(filename) {
+  return /^tv-[a-f0-9-]{8,64}\.(?:jpg|png|webp)$/i.test(filename);
+}
+function resolveConfinedUploadPath(filename, uploadsDir = DEFAULT_UPLOADS_DIR) {
+  if (!isSafeReviewUploadFilename(filename)) return null;
+  const resolvedRoot = path4.resolve(uploadsDir);
+  const candidate = path4.resolve(resolvedRoot, filename);
+  if (!candidate.startsWith(resolvedRoot + path4.sep)) {
+    return null;
+  }
+  return candidate;
+}
+function mimeTypeFromFilename(filename) {
+  const ext = path4.extname(filename).toLowerCase();
+  if (ext === ".png") return "image/png";
+  if (ext === ".webp") return "image/webp";
+  return "image/jpeg";
+}
+var REVIEW_RATE_WINDOW_MS = 15 * 60 * 1e3;
+var MAX_REVIEWS_PER_WINDOW = 8;
+var reviewSubmissionTracker = /* @__PURE__ */ new Map();
+function checkReviewSubmitRateLimit(clientIp, nowMs = Date.now()) {
+  const key = clientIp || "unknown";
+  const existing = reviewSubmissionTracker.get(key) || [];
+  const recent = existing.filter((ts) => nowMs - ts < REVIEW_RATE_WINDOW_MS);
+  if (recent.length >= MAX_REVIEWS_PER_WINDOW) {
+    const oldest = recent[0];
+    const retryAfterSec = Math.max(1, Math.ceil((oldest + REVIEW_RATE_WINDOW_MS - nowMs) / 1e3));
+    reviewSubmissionTracker.set(key, recent);
+    return { allowed: false, retryAfterSec };
+  }
+  reviewSubmissionTracker.set(key, recent);
+  return { allowed: true };
+}
+function recordReviewSubmissionAttempt(clientIp, nowMs = Date.now()) {
+  const key = clientIp || "unknown";
+  const existing = reviewSubmissionTracker.get(key) || [];
+  const recent = existing.filter((ts) => nowMs - ts < REVIEW_RATE_WINDOW_MS);
+  recent.push(nowMs);
+  reviewSubmissionTracker.set(key, recent);
+}
+function ensureStorageDirs(storePath, uploadsDir) {
+  const storeDir = path4.dirname(storePath);
+  if (!fs4.existsSync(storeDir)) {
+    fs4.mkdirSync(storeDir, { recursive: true });
+  }
+  if (!fs4.existsSync(uploadsDir)) {
+    fs4.mkdirSync(uploadsDir, { recursive: true });
+  }
+}
+function migratePhotoUrl(url) {
+  if (typeof url !== "string") return "";
+  if (url.startsWith("/src/assets/images/")) {
+    return `/iptv-uk-1/assets/images/${url.slice("/src/assets/images/".length)}`;
+  }
+  if (url.startsWith("/iptv-uk/assets/")) {
+    return `/iptv-uk-1/assets/${url.slice("/iptv-uk/assets/".length)}`;
+  }
+  return url;
+}
+function loadReviewsStore(options = {}) {
+  const storePath = options.storePath || DEFAULT_STORE_PATH;
+  const uploadsDir = options.uploadsDir || DEFAULT_UPLOADS_DIR;
+  ensureStorageDirs(storePath, uploadsDir);
+  if (fs4.existsSync(storePath)) {
+    try {
+      const raw = fs4.readFileSync(storePath, "utf-8");
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed.reviews)) {
+        const deletedIds = Array.isArray(parsed.deletedIds) ? parsed.deletedIds.filter((id) => typeof id === "string") : [];
+        const deletedSet = new Set(deletedIds);
+        let needsSave = (parsed.version ?? 1) < 2;
+        const normalizedReviews = parsed.reviews.map((review) => {
+          const nextPhoto = migratePhotoUrl(review.tvPhotoUrl);
+          if (nextPhoto !== review.tvPhotoUrl) {
+            needsSave = true;
+            return { ...review, tvPhotoUrl: nextPhoto };
+          }
+          return review;
+        });
+        if ((parsed.version ?? 1) < 2) {
+          const tamasSeed = SEEDED_REVIEWS.find((r) => r.id === "rev-tamas-onodi");
+          if (tamasSeed && !deletedSet.has(tamasSeed.id) && !normalizedReviews.some((r) => r.id === tamasSeed.id)) {
+            normalizedReviews.unshift({ ...tamasSeed });
+          }
+        }
+        const deletedExternalIds = Array.isArray(parsed.deletedExternalIds) ? parsed.deletedExternalIds.filter((id) => typeof id === "string") : [];
+        const contentHashes = Array.isArray(parsed.contentHashes) ? parsed.contentHashes.filter((h) => typeof h === "string").slice(-5e3) : [];
+        const result = {
+          version: 2,
+          reviews: normalizedReviews,
+          deletedIds,
+          deletedExternalIds,
+          contentHashes,
+          discussionBridge: parsed.discussionBridge || {
+            lastSyncAt: null,
+            lastSyncStatus: "idle",
+            lastSyncMessage: null,
+            stats: {
+              totalScanned: 0,
+              totalAccepted: 0,
+              totalQuarantined: 0,
+              totalBlocked: 0
+            }
+          }
+        };
+        if (needsSave) {
+          saveReviewsStore(result, options);
+        }
+        return result;
+      }
+    } catch {
+    }
+  }
+  const initial = {
+    version: 2,
+    reviews: SEEDED_REVIEWS.map((r) => ({ ...r })),
+    deletedIds: [],
+    deletedExternalIds: [],
+    contentHashes: [],
+    discussionBridge: {
+      lastSyncAt: null,
+      lastSyncStatus: "idle",
+      lastSyncMessage: null,
+      stats: {
+        totalScanned: 0,
+        totalAccepted: 0,
+        totalQuarantined: 0,
+        totalBlocked: 0
+      }
+    }
+  };
+  saveReviewsStore(initial, options);
+  return initial;
+}
+function saveReviewsStore(store, options = {}) {
+  const storePath = options.storePath || DEFAULT_STORE_PATH;
+  const uploadsDir = options.uploadsDir || DEFAULT_UPLOADS_DIR;
+  ensureStorageDirs(storePath, uploadsDir);
+  const tmpPath = `${storePath}.${crypto3.randomBytes(4).toString("hex")}.tmp`;
+  fs4.writeFileSync(tmpPath, JSON.stringify(store, null, 2), "utf-8");
+  fs4.renameSync(tmpPath, storePath);
+}
+function isReviewVisibleOnLanding(review) {
+  if (review.status !== "approved") return false;
+  if (typeof review.showOnLanding === "boolean") return review.showOnLanding;
+  return review.source !== "discussion-board";
+}
+function getPublicReviewsPayload(options = {}) {
+  const store = loadReviewsStore(options);
+  const landingApproved = store.reviews.filter((r) => isReviewVisibleOnLanding(r)).sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()).map((r) => ({
+    id: r.id,
+    customerName: r.customerName,
+    city: r.city,
+    rating: r.rating,
+    comment: r.comment,
+    deviceUsed: r.deviceUsed,
+    tvPhotoUrl: r.tvPhotoUrl,
+    status: r.status,
+    showOnLanding: true,
+    createdAt: r.createdAt,
+    reviewedAt: r.reviewedAt,
+    source: r.source,
+    sourcePlatform: r.sourcePlatform,
+    replies: []
+  }));
+  return {
+    reviews: landingApproved,
+    summary: computeReviewsSummary(landingApproved)
+  };
+}
+function getSeoReviewsPayload(options = {}) {
+  const store = loadReviewsStore(options);
+  const allApproved = store.reviews.filter((r) => r.status === "approved").sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()).map((r) => ({
+    id: r.id,
+    customerName: r.customerName,
+    city: r.city,
+    rating: r.rating,
+    comment: r.comment,
+    deviceUsed: r.deviceUsed,
+    tvPhotoUrl: r.tvPhotoUrl,
+    status: r.status,
+    showOnLanding: isReviewVisibleOnLanding(r),
+    createdAt: r.createdAt,
+    reviewedAt: r.reviewedAt,
+    source: r.source,
+    sourcePlatform: r.sourcePlatform,
+    replies: (r.replies || []).filter((rep) => rep.status === "approved").sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()).map((rep) => ({
+      id: rep.id,
+      reviewId: rep.reviewId,
+      authorName: rep.authorName,
+      authorLocation: rep.authorLocation,
+      body: rep.body,
+      status: rep.status,
+      source: rep.source,
+      sourcePlatform: rep.sourcePlatform,
+      createdAt: rep.createdAt,
+      reviewedAt: rep.reviewedAt
+    }))
+  }));
+  return {
+    reviews: allApproved,
+    summary: computeReviewsSummary(allApproved)
+  };
+}
+function getAdminReviewsPayload(options = {}) {
+  const store = loadReviewsStore(options);
+  const sorted = [...store.reviews].sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  );
+  let pending = 0;
+  let approved = 0;
+  let rejected = 0;
+  let pendingReplies = 0;
+  let landingVisible = 0;
+  let seoOnly = 0;
+  for (const r of sorted) {
+    if (r.status === "pending") pending += 1;
+    else if (r.status === "approved") {
+      approved += 1;
+      if (isReviewVisibleOnLanding(r)) landingVisible += 1;
+      else seoOnly += 1;
+    } else if (r.status === "rejected") rejected += 1;
+    for (const rep of r.replies || []) {
+      if (rep.status === "pending") pendingReplies += 1;
+    }
+  }
+  return {
+    reviews: sorted,
+    counts: {
+      all: sorted.length,
+      pending,
+      approved,
+      rejected,
+      pendingReplies,
+      landingVisible,
+      seoOnly
+    },
+    summary: computeReviewsSummary(sorted)
+  };
+}
+function submitCustomerReview(input, options = {}) {
+  const validation = validateReviewSubmission(input);
+  if (!validation.ok || !validation.normalized) {
+    return { ok: false, error: validation.error || "Invalid review submission." };
+  }
+  const uploadsDir = options.uploadsDir || DEFAULT_UPLOADS_DIR;
+  const storePath = options.storePath || DEFAULT_STORE_PATH;
+  ensureStorageDirs(storePath, uploadsDir);
+  const fileId = crypto3.randomUUID();
+  const filename = `tv-${fileId}.${validation.normalized.photo.extension}`;
+  const targetPath = resolveConfinedUploadPath(filename, uploadsDir);
+  if (!targetPath) {
+    return { ok: false, error: "Could not securely store uploaded TV photo." };
+  }
+  fs4.writeFileSync(targetPath, validation.normalized.photo.buffer);
+  const review = {
+    id: `rev-${fileId}`,
+    customerName: validation.normalized.customerName,
+    city: validation.normalized.city,
+    rating: validation.normalized.rating,
+    comment: validation.normalized.comment,
+    deviceUsed: validation.normalized.deviceUsed,
+    tvPhotoUrl: `${REVIEW_UPLOAD_PREFIX}${filename}`,
+    status: "pending",
+    createdAt: (/* @__PURE__ */ new Date()).toISOString(),
+    reviewedAt: null
+  };
+  const store = loadReviewsStore(options);
+  store.reviews.unshift(review);
+  saveReviewsStore(store, options);
+  return { ok: true, review };
+}
+function updateReviewStatus(reviewId, status, options = {}) {
+  if (typeof status !== "string" || !VALID_STATUSES.has(status)) {
+    return { ok: false, error: "Status must be one of: pending, approved, rejected." };
+  }
+  const store = loadReviewsStore(options);
+  const idx = store.reviews.findIndex((r) => r.id === reviewId);
+  if (idx === -1) {
+    return { ok: false, error: "Customer review not found.", notFound: true };
+  }
+  const updated = {
+    ...store.reviews[idx],
+    status,
+    reviewedAt: status === "pending" ? null : (/* @__PURE__ */ new Date()).toISOString()
+  };
+  store.reviews[idx] = updated;
+  saveReviewsStore(store, options);
+  return { ok: true, review: updated };
+}
+function updateReviewById(reviewId, input, options = {}) {
+  const validation = validateReviewUpdate(input);
+  if (!validation.ok || !validation.normalized) {
+    return { ok: false, error: validation.error || "Invalid review update payload." };
+  }
+  const uploadsDir = options.uploadsDir || DEFAULT_UPLOADS_DIR;
+  const storePath = options.storePath || DEFAULT_STORE_PATH;
+  ensureStorageDirs(storePath, uploadsDir);
+  const store = loadReviewsStore(options);
+  const idx = store.reviews.findIndex((r) => r.id === reviewId);
+  if (idx === -1) {
+    return { ok: false, error: "Customer review not found.", notFound: true };
+  }
+  const existing = store.reviews[idx];
+  const changes = validation.normalized;
+  let nextPhotoUrl = existing.tvPhotoUrl;
+  let previousUploadedFilename = null;
+  if (changes.photo) {
+    const fileId = crypto3.randomUUID();
+    const filename = `tv-${fileId}.${changes.photo.extension}`;
+    const targetPath = resolveConfinedUploadPath(filename, uploadsDir);
+    if (!targetPath) {
+      return { ok: false, error: "Could not securely store replacement TV photo." };
+    }
+    fs4.writeFileSync(targetPath, changes.photo.buffer);
+    nextPhotoUrl = `${REVIEW_UPLOAD_PREFIX}${filename}`;
+    if (existing.tvPhotoUrl.startsWith(REVIEW_UPLOAD_PREFIX)) {
+      previousUploadedFilename = existing.tvPhotoUrl.slice(REVIEW_UPLOAD_PREFIX.length);
+    }
+  }
+  const nextStatus = changes.status ?? existing.status;
+  const nextReviewedAt = changes.status !== void 0 ? changes.status === "pending" ? null : (/* @__PURE__ */ new Date()).toISOString() : existing.reviewedAt;
+  const updated = {
+    ...existing,
+    customerName: changes.customerName ?? existing.customerName,
+    city: changes.city ?? existing.city,
+    rating: changes.rating ?? existing.rating,
+    comment: changes.comment ?? existing.comment,
+    deviceUsed: changes.hasDeviceUsed ? changes.deviceUsed : existing.deviceUsed,
+    tvPhotoUrl: nextPhotoUrl,
+    status: nextStatus,
+    showOnLanding: changes.showOnLanding !== void 0 ? changes.showOnLanding : existing.showOnLanding,
+    reviewedAt: nextReviewedAt
+  };
+  store.reviews[idx] = updated;
+  saveReviewsStore(store, options);
+  if (previousUploadedFilename) {
+    const confinedOld = resolveConfinedUploadPath(previousUploadedFilename, uploadsDir);
+    if (confinedOld && fs4.existsSync(confinedOld)) {
+      try {
+        fs4.unlinkSync(confinedOld);
+      } catch {
+      }
+    }
+  }
+  return { ok: true, review: updated };
+}
+function deleteReviewById(reviewId, options = {}) {
+  const store = loadReviewsStore(options);
+  const idx = store.reviews.findIndex((r) => r.id === reviewId);
+  if (idx === -1) {
+    return { ok: false, notFound: true };
+  }
+  const [removed] = store.reviews.splice(idx, 1);
+  const deletedSet = new Set(store.deletedIds || []);
+  deletedSet.add(reviewId);
+  store.deletedIds = Array.from(deletedSet);
+  if (removed.externalId) {
+    const extSet = new Set(store.deletedExternalIds || []);
+    extSet.add(removed.externalId);
+    store.deletedExternalIds = Array.from(extSet);
+  }
+  saveReviewsStore(store, options);
+  if (removed.tvPhotoUrl.startsWith(REVIEW_UPLOAD_PREFIX)) {
+    const filename = removed.tvPhotoUrl.slice(REVIEW_UPLOAD_PREFIX.length);
+    const confined = resolveConfinedUploadPath(filename, options.uploadsDir || DEFAULT_UPLOADS_DIR);
+    if (confined && fs4.existsSync(confined)) {
+      try {
+        fs4.unlinkSync(confined);
+      } catch {
+      }
+    }
+  }
+  return { ok: true };
+}
+var DEFAULT_DISCUSSION_TV_IMAGE = `${SITE_BASE_PATH}/assets/images/hero_premier_league_1792306503169.jpg`;
+var MAX_INGEST_BATCH_ITEMS = 50;
+var MAX_EXTERNAL_FEED_BYTES = 2 * 1024 * 1024;
+var discussionSyncTimer = null;
+var isDiscussionSyncRunning = false;
+function ingestDiscussionBatch(batch, options = {}) {
+  const store = loadReviewsStore(options);
+  const uploadsDir = options.uploadsDir || DEFAULT_UPLOADS_DIR;
+  const storePath = options.storePath || DEFAULT_STORE_PATH;
+  ensureStorageDirs(storePath, uploadsDir);
+  if (!store.discussionBridge) {
+    store.discussionBridge = {
+      lastSyncAt: null,
+      lastSyncStatus: "idle",
+      lastSyncMessage: null,
+      stats: { totalScanned: 0, totalAccepted: 0, totalQuarantined: 0, totalBlocked: 0 }
+    };
+  }
+  const autoApproveClean = options.autoApproveClean ?? String(process.env.DISCUSSION_AUTO_APPROVE_CLEAN || "").toLowerCase() === "true";
+  const existingExternalIds = new Set(store.deletedExternalIds || []);
+  for (const r of store.reviews) {
+    if (r.externalId) existingExternalIds.add(r.externalId);
+    for (const rep of r.replies || []) {
+      if (rep.externalId) existingExternalIds.add(rep.externalId);
+    }
+  }
+  const seenHashes = new Set(store.contentHashes || []);
+  const acceptedReviews = [];
+  const acceptedReplies = [];
+  const blocked = [];
+  let duplicatesSkipped = 0;
+  let scanned = 0;
+  const incomingReviews = Array.isArray(batch.reviews) ? batch.reviews.slice(0, MAX_INGEST_BATCH_ITEMS) : [];
+  const incomingReplies = Array.isArray(batch.replies) ? batch.replies.slice(0, MAX_INGEST_BATCH_ITEMS) : [];
+  for (const rawReview of incomingReviews) {
+    scanned += 1;
+    store.discussionBridge.stats.totalScanned += 1;
+    const check = inspectDiscussionReview(rawReview);
+    if (!check.allowed || !check.sanitized) {
+      store.discussionBridge.stats.totalBlocked += 1;
+      blocked.push({
+        kind: "review",
+        reason: check.rejectReason || "Blocked by security scanner.",
+        flags: check.audit.flags
+      });
+      continue;
+    }
+    const item = check.sanitized;
+    if (existingExternalIds.has(item.externalId) || seenHashes.has(item.contentHash)) {
+      duplicatesSkipped += 1;
+      continue;
+    }
+    let tvPhotoUrl = DEFAULT_DISCUSSION_TV_IMAGE;
+    if (item.tvPhotoDataUrl) {
+      const photoRes = parseAndValidateTvPhotoDataUrl(item.tvPhotoDataUrl);
+      if (!photoRes.ok) {
+        store.discussionBridge.stats.totalBlocked += 1;
+        blocked.push({
+          kind: "review",
+          reason: photoRes.error,
+          flags: ["invalid_tv_photo_magic_bytes"]
+        });
+        continue;
+      }
+      const fileId = crypto3.randomUUID();
+      const filename = `tv-${fileId}.${photoRes.data.extension}`;
+      const targetPath = resolveConfinedUploadPath(filename, uploadsDir);
+      if (!targetPath) {
+        store.discussionBridge.stats.totalBlocked += 1;
+        blocked.push({
+          kind: "review",
+          reason: "Could not confine uploaded image path.",
+          flags: ["path_confinement_error"]
+        });
+        continue;
+      }
+      fs4.writeFileSync(targetPath, photoRes.data.buffer);
+      tvPhotoUrl = `${REVIEW_UPLOAD_PREFIX}${filename}`;
+    }
+    const shouldApprove = autoApproveClean && check.audit.verdict === "clean";
+    const createdReview = {
+      id: `rev-ext-${crypto3.randomUUID().slice(0, 12)}`,
+      externalId: item.externalId,
+      customerName: item.customerName,
+      city: item.city,
+      rating: item.rating,
+      comment: item.comment,
+      deviceUsed: item.deviceUsed,
+      tvPhotoUrl,
+      status: shouldApprove ? "approved" : "pending",
+      showOnLanding: false,
+      // Public forum reviews feed SEO only by default; never shown on landing page unless admin enables
+      createdAt: item.createdAt,
+      reviewedAt: shouldApprove ? (/* @__PURE__ */ new Date()).toISOString() : null,
+      source: "discussion-board",
+      sourcePlatform: item.sourcePlatform,
+      securityAudit: check.audit,
+      replies: []
+    };
+    store.reviews.unshift(createdReview);
+    existingExternalIds.add(item.externalId);
+    seenHashes.add(item.contentHash);
+    acceptedReviews.push(createdReview);
+    store.discussionBridge.stats.totalAccepted += 1;
+    if (check.audit.verdict === "quarantined") {
+      store.discussionBridge.stats.totalQuarantined += 1;
+    }
+  }
+  for (const rawReply of incomingReplies) {
+    scanned += 1;
+    store.discussionBridge.stats.totalScanned += 1;
+    const check = inspectDiscussionReply(rawReply);
+    if (!check.allowed || !check.sanitized) {
+      store.discussionBridge.stats.totalBlocked += 1;
+      blocked.push({
+        kind: "reply",
+        reason: check.rejectReason || "Blocked by security scanner.",
+        flags: check.audit.flags
+      });
+      continue;
+    }
+    const item = check.sanitized;
+    if (existingExternalIds.has(item.externalId) || seenHashes.has(item.contentHash)) {
+      duplicatesSkipped += 1;
+      continue;
+    }
+    const targetReview = store.reviews.find(
+      (r) => r.id === item.reviewId || r.externalId === item.reviewId
+    );
+    if (!targetReview) {
+      store.discussionBridge.stats.totalBlocked += 1;
+      blocked.push({
+        kind: "reply",
+        reason: `Target review "${item.reviewId}" does not exist.`,
+        flags: ["unknown_target_review"]
+      });
+      continue;
+    }
+    const shouldApprove = autoApproveClean && check.audit.verdict === "clean";
+    const createdReply = {
+      id: `rep-${crypto3.randomUUID().slice(0, 12)}`,
+      externalId: item.externalId,
+      reviewId: targetReview.id,
+      authorName: item.authorName,
+      authorLocation: item.authorLocation,
+      body: item.body,
+      status: shouldApprove ? "approved" : "pending",
+      source: "discussion-board",
+      sourcePlatform: item.sourcePlatform,
+      createdAt: item.createdAt,
+      reviewedAt: shouldApprove ? (/* @__PURE__ */ new Date()).toISOString() : null,
+      securityAudit: check.audit
+    };
+    if (!Array.isArray(targetReview.replies)) {
+      targetReview.replies = [];
+    }
+    targetReview.replies.push(createdReply);
+    existingExternalIds.add(item.externalId);
+    seenHashes.add(item.contentHash);
+    acceptedReplies.push(createdReply);
+    store.discussionBridge.stats.totalAccepted += 1;
+    if (check.audit.verdict === "quarantined") {
+      store.discussionBridge.stats.totalQuarantined += 1;
+    }
+  }
+  store.contentHashes = Array.from(seenHashes).slice(-5e3);
+  saveReviewsStore(store, options);
+  return {
+    scanned,
+    acceptedReviews,
+    acceptedReplies,
+    duplicatesSkipped,
+    blocked
+  };
+}
+function updateReviewReplyStatus(reviewId, replyId, status, options = {}) {
+  if (typeof status !== "string" || !VALID_STATUSES.has(status)) {
+    return { ok: false, error: "Status must be one of: pending, approved, rejected." };
+  }
+  const store = loadReviewsStore(options);
+  const review = store.reviews.find((r) => r.id === reviewId);
+  if (!review || !Array.isArray(review.replies)) {
+    return { ok: false, error: "Review or reply not found.", notFound: true };
+  }
+  const idx = review.replies.findIndex((rep) => rep.id === replyId);
+  if (idx === -1) {
+    return { ok: false, error: "Reply not found.", notFound: true };
+  }
+  const updated = {
+    ...review.replies[idx],
+    status,
+    reviewedAt: status === "pending" ? null : (/* @__PURE__ */ new Date()).toISOString()
+  };
+  review.replies[idx] = updated;
+  saveReviewsStore(store, options);
+  return { ok: true, reply: updated };
+}
+function deleteReviewReplyById(reviewId, replyId, options = {}) {
+  const store = loadReviewsStore(options);
+  const review = store.reviews.find((r) => r.id === reviewId);
+  if (!review || !Array.isArray(review.replies)) {
+    return { ok: false, notFound: true };
+  }
+  const idx = review.replies.findIndex((rep) => rep.id === replyId);
+  if (idx === -1) {
+    return { ok: false, notFound: true };
+  }
+  const [removed] = review.replies.splice(idx, 1);
+  if (removed.externalId) {
+    const extSet = new Set(store.deletedExternalIds || []);
+    extSet.add(removed.externalId);
+    store.deletedExternalIds = Array.from(extSet);
+  }
+  saveReviewsStore(store, options);
+  return { ok: true };
+}
+function getDiscussionBridgeStatus(originInput, options = {}) {
+  const origin = (originInput || "https://royalbritishiptv.com").replace(/\/+$/, "");
+  const siteRoot = `${origin}${SITE_BASE_PATH}`;
+  const store = loadReviewsStore(options);
+  const bridge = store.discussionBridge || {
+    lastSyncAt: null,
+    lastSyncStatus: "idle",
+    lastSyncMessage: null,
+    stats: { totalScanned: 0, totalAccepted: 0, totalQuarantined: 0, totalBlocked: 0 }
+  };
+  const allowedOrigins = (process.env.DISCUSSION_ALLOWED_ORIGINS || "").split(/[\s,;]+/).map((s) => s.trim()).filter(Boolean);
+  return {
+    productFeedJsonUrl: `${siteRoot}/product-feed.json`,
+    productFeedXmlUrl: `${siteRoot}/product-feed.xml`,
+    ingestWebhookUrl: `${siteRoot}/api/discussion/ingest`,
+    bridgeSecretConfigured: (process.env.DISCUSSION_BRIDGE_SECRET || "").trim().length >= 16,
+    externalFeedConfigured: Boolean((process.env.DISCUSSION_BOARD_FEED_URL || "").trim()),
+    allowedOriginsCount: allowedOrigins.length,
+    autoApproveClean: String(process.env.DISCUSSION_AUTO_APPROVE_CLEAN || "").toLowerCase() === "true",
+    lastSyncAt: bridge.lastSyncAt,
+    lastSyncStatus: bridge.lastSyncStatus,
+    lastSyncMessage: bridge.lastSyncMessage,
+    stats: bridge.stats
+  };
+}
+async function syncFromExternalDiscussionBoard(options = {}) {
+  const rawUrl = (options.feedUrlOverride ?? process.env.DISCUSSION_BOARD_FEED_URL ?? "").trim();
+  const allowedHosts = options.allowedHostsEnv ?? process.env.DISCUSSION_ALLOWED_HOSTS;
+  const validated = validateSafeExternalFeedUrl(rawUrl, allowedHosts);
+  const recordStatus = (status, message) => {
+    const store = loadReviewsStore(options);
+    if (!store.discussionBridge) {
+      store.discussionBridge = {
+        lastSyncAt: null,
+        lastSyncStatus: "idle",
+        lastSyncMessage: null,
+        stats: { totalScanned: 0, totalAccepted: 0, totalQuarantined: 0, totalBlocked: 0 }
+      };
+    }
+    store.discussionBridge.lastSyncAt = (/* @__PURE__ */ new Date()).toISOString();
+    store.discussionBridge.lastSyncStatus = status;
+    store.discussionBridge.lastSyncMessage = message.slice(0, 260);
+    saveReviewsStore(store, options);
+  };
+  if (!validated.ok) {
+    recordStatus("error", validated.error);
+    return { ok: false, error: validated.error };
+  }
+  const doFetch = options.fetchImpl ?? fetch;
+  try {
+    const headers = {
+      Accept: "application/json",
+      "User-Agent": "RoyalBritishIPTVDiscussionBridge/1.0 (https://royalbritishiptv.com)"
+    };
+    const bearer = (process.env.DISCUSSION_BOARD_FETCH_TOKEN || "").trim();
+    if (bearer) {
+      headers.Authorization = `Bearer ${bearer}`;
+    }
+    const res = await doFetch(validated.url.toString(), {
+      method: "GET",
+      headers,
+      redirect: "error",
+      // Prevent redirect-based SSRF to private/internal hosts
+      signal: AbortSignal.timeout(8e3)
+    });
+    if (!res.ok) {
+      const errMsg = `External discussion board returned HTTP ${res.status}.`;
+      recordStatus("error", errMsg);
+      return { ok: false, error: errMsg };
+    }
+    const rawText = await res.text();
+    if (Buffer.byteLength(rawText, "utf8") > MAX_EXTERNAL_FEED_BYTES) {
+      const errMsg = "External discussion feed exceeded the 2 MB security size cap.";
+      recordStatus("error", errMsg);
+      return { ok: false, error: errMsg };
+    }
+    const parsed = JSON.parse(rawText);
+    const ingestResult = ingestDiscussionBatch(
+      {
+        reviews: Array.isArray(parsed?.reviews) ? parsed.reviews : [],
+        replies: Array.isArray(parsed?.replies) ? parsed.replies : []
+      },
+      options
+    );
+    const summaryMsg = `Scanned ${ingestResult.scanned} item(s): accepted ${ingestResult.acceptedReviews.length} review(s) & ${ingestResult.acceptedReplies.length} reply/replies, blocked ${ingestResult.blocked.length} threat(s), skipped ${ingestResult.duplicatesSkipped} duplicate(s).`;
+    recordStatus("ok", summaryMsg);
+    return { ok: true, result: ingestResult };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "Failed to fetch from external discussion board feed.";
+    recordStatus("error", msg);
+    return { ok: false, error: msg };
+  }
+}
+function syncDiscussionBridgeTimer() {
+  if (discussionSyncTimer) {
+    clearInterval(discussionSyncTimer);
+    discussionSyncTimer = null;
+  }
+  if (!(process.env.DISCUSSION_BOARD_FEED_URL || "").trim()) return;
+  const intervalMs = 10 * 60 * 1e3;
+  discussionSyncTimer = setInterval(async () => {
+    if (isDiscussionSyncRunning) return;
+    isDiscussionSyncRunning = true;
+    try {
+      await syncFromExternalDiscussionBoard();
+    } catch (err) {
+      console.error("[DiscussionBridge] Background sync error:", err);
+    } finally {
+      isDiscussionSyncRunning = false;
+    }
+  }, intervalMs);
+}
+
+// server/productFeed.ts
+function normalizeOrigin2(originInput) {
+  const cleaned = (originInput || "https://royalbritishiptv.com").trim().replace(/\/+$/, "");
+  return /^https?:\/\/[^/\s]+$/i.test(cleaned) ? cleaned : "https://royalbritishiptv.com";
+}
+function toAbsolute(origin, rawPath) {
+  if (!rawPath) return `${origin}${SITE_BASE_PATH}/assets/aistudio/App_Icon_5c137d99.png`;
+  if (/^https?:\/\//i.test(rawPath)) return rawPath;
+  if (rawPath.startsWith("data:image/")) return `${origin}${SITE_BASE_PATH}/assets/aistudio/App_Icon_5c137d99.png`;
+  return `${origin}${withBasePath(rawPath)}`;
+}
+function escapeXml3(value) {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+}
+function buildDirectoryProductFeedJson(params) {
+  const origin = normalizeOrigin2(params.origin);
+  const siteRoot = `${origin}${SITE_BASE_PATH}`;
+  const threads = params.approvedReviews.filter((r) => r.status === "approved").map((r) => {
+    const approvedReplies = (r.replies || []).filter((rep) => rep.status === "approved").map((rep) => ({
+      id: rep.id,
+      authorName: rep.authorName,
+      authorLocation: rep.authorLocation || null,
+      body: rep.body,
+      createdAt: rep.createdAt,
+      sourcePlatform: rep.sourcePlatform || "Royal British IPTV Community"
+    }));
+    return {
+      reviewId: r.id,
+      customerName: r.customerName,
+      city: r.city,
+      rating: r.rating,
+      comment: r.comment,
+      deviceUsed: r.deviceUsed || null,
+      tvPhotoUrl: toAbsolute(origin, r.tvPhotoUrl),
+      createdAt: r.createdAt,
+      source: r.source || "direct",
+      replyCount: approvedReplies.length,
+      replies: approvedReplies
+    };
+  });
+  return {
+    schemaVersion: "1.0",
+    feedType: "product-directory-discussion-feed",
+    generatedAt: (/* @__PURE__ */ new Date()).toISOString(),
+    product: {
+      id: "royal-british-iptv-uk-directory",
+      sku: "RB-IPTV-UK-1",
+      brand: "Royal British IPTV UK",
+      name: "United Kingdom IPTV & British IPTV Subscription Plans \u2014 Royal British IPTV UK",
+      shortName: "Royal British IPTV UK",
+      category: "Television & 4K Sports Streaming Subscription",
+      directoryPath: SITE_BASE_PREFIX,
+      canonicalUrl: `${siteRoot}/`,
+      description: `United Kingdom IPTV & British IPTV Subscription Plans featuring ${CATALOG_STATS.formatted.liveChannels} live UK & international TV channels across ${CATALOG_STATS.formatted.countries} countries, 4K 60fps English Premier League sports, and ${CATALOG_STATS.formatted.moviesAndSeries} movies & series with instant WhatsApp activation.`,
+      images: [
+        `${siteRoot}/assets/aistudio/App_Icon_5c137d99.png`,
+        `${siteRoot}/assets/aistudio/Main_Logo_2_997422bf.png`,
+        `${siteRoot}/assets/images/hero_premier_league_1792306503169.jpg`
+      ],
+      whatsappSupport: CONTACT_INFO.whatsappDisplay,
+      catalogStats: {
+        liveChannels: CATALOG_STATS.liveChannels,
+        countries: CATALOG_STATS.countries,
+        moviesAndSeries: CATALOG_STATS.moviesAndSeries,
+        sportsChannels: CATALOG_STATS.categoryCounts.sports
+      },
+      plans: PLANS.map((plan) => ({
+        id: plan.id,
+        name: `${plan.name} \u2014 United Kingdom IPTV & British IPTV Subscription Plan`,
+        durationMonths: plan.durationMonths,
+        priceGbp: plan.priceGBP,
+        currency: "GBP",
+        multiDeviceDiscountPercent: 20,
+        maxDevices: 4,
+        popular: Boolean(plan.isPopular),
+        url: `${siteRoot}/pricing`
+      })),
+      ratingSummary: {
+        averageRating: params.summary.averageRating,
+        totalApprovedReviews: params.summary.totalApproved,
+        fiveStarCount: params.summary.fiveStarCount,
+        bestRating: 5,
+        worstRating: 1
+      }
+    },
+    discussionThreads: threads,
+    federation: {
+      purpose: "External discussion board product feed & heavy-security review/reply bridge",
+      endpoints: {
+        productFeedJson: `${siteRoot}/product-feed.json`,
+        productFeedXml: `${siteRoot}/product-feed.xml`,
+        publicReviewsJson: `${siteRoot}/api/reviews`,
+        communityReviewsSeoPage: `${siteRoot}/community-reviews`,
+        reviewsSchemaJson: `${siteRoot}/reviews-schema.json`,
+        ingestWebhookPost: `${siteRoot}/api/discussion/ingest`
+      },
+      security: {
+        requiredHeaders: ["X-Discussion-Signature", "X-Discussion-Timestamp"],
+        optionalHeaders: ["X-Discussion-Nonce"],
+        signatureAlgorithm: "HMAC-SHA256",
+        signatureFormat: 'sha256=<hex(HMAC_SHA256(secret, timestamp + "." + rawJsonBody))>',
+        replayWindowSeconds: 300,
+        contentPolicy: "Plain text only; HTML/scripts, external URLs, SQL/NoSQL/template injection, and spoofed media are automatically blocked."
+      },
+      supportedIngestPayload: {
+        reviews: "Array<{ externalId?, customerName, city?, rating (1-5), comment, deviceUsed?, tvPhotoDataUrl?, createdAt?, sourcePlatform? }>",
+        replies: "Array<{ externalId?, reviewId, authorName, authorLocation?, body, createdAt?, sourcePlatform? }>"
+      }
+    }
+  };
+}
+function buildDirectoryProductFeedXml(params) {
+  const feed = buildDirectoryProductFeedJson(params);
+  const { product, discussionThreads, federation } = feed;
+  const planItemsXml = product.plans.map(
+    (plan) => `    <item>
+      <g:id>${escapeXml3(plan.id)}</g:id>
+      <title>${escapeXml3(plan.name)}</title>
+      <link>${escapeXml3(plan.url)}</link>
+      <guid isPermaLink="false">${escapeXml3(`product:${product.id}:${plan.id}`)}</guid>
+      <description>${escapeXml3(product.description)}</description>
+      <g:brand>${escapeXml3(product.brand)}</g:brand>
+      <g:availability>in stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>${plan.priceGbp.toFixed(2)} GBP</g:price>
+      <g:image_link>${escapeXml3(product.images[0])}</g:image_link>
+      <g:product_type>${escapeXml3(product.category)}</g:product_type>
+    </item>`
+  ).join("\n");
+  const threadsXml = discussionThreads.map((thread) => {
+    const repliesXml = thread.replies.map(
+      (rep) => `        <reply id="${escapeXml3(rep.id)}" author="${escapeXml3(rep.authorName)}" createdAt="${escapeXml3(rep.createdAt)}" platform="${escapeXml3(rep.sourcePlatform)}">${escapeXml3(rep.body)}</reply>`
+    ).join("\n");
+    return `    <review id="${escapeXml3(thread.reviewId)}" rating="${thread.rating}" city="${escapeXml3(thread.city)}" createdAt="${escapeXml3(thread.createdAt)}">
+      <author>${escapeXml3(thread.customerName)}</author>
+      <comment>${escapeXml3(thread.comment)}</comment>
+      <photo>${escapeXml3(thread.tvPhotoUrl)}</photo>
+      <replies count="${thread.replyCount}">
+${repliesXml}
+      </replies>
+    </review>`;
+  }).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>${escapeXml3(product.name)}</title>
+    <link>${escapeXml3(product.canonicalUrl)}</link>
+    <description>${escapeXml3(product.description)}</description>
+    <language>en-GB</language>
+    <lastBuildDate>${new Date(feed.generatedAt).toUTCString()}</lastBuildDate>
+    <productId>${escapeXml3(product.id)}</productId>
+    <sku>${escapeXml3(product.sku)}</sku>
+    <averageRating>${product.ratingSummary.averageRating}</averageRating>
+    <reviewCount>${product.ratingSummary.totalApprovedReviews}</reviewCount>
+    <ingestWebhook>${escapeXml3(federation.endpoints.ingestWebhookPost)}</ingestWebhook>
+${planItemsXml}
+    <discussionThreads>
+${threadsXml}
+    </discussionThreads>
+  </channel>
+</rss>`;
+}
+
+// server/distResolver.ts
+import fs5 from "node:fs";
+import path5 from "node:path";
+function extractBuiltAssetRefs(indexHtml) {
+  const refs = /* @__PURE__ */ new Set();
+  const attrRegex = /<(?:script|link)\b[^>]*(?:src|href)=["']((?:\/iptv-uk(?:-1)?)?\/assets\/[^"']+)["'][^>]*>/gi;
+  let match;
+  while ((match = attrRegex.exec(indexHtml)) !== null) {
+    const clean = match[1].split(/[?#]/)[0];
+    if (clean) {
+      refs.add(clean);
+    }
+  }
+  return Array.from(refs);
+}
+function inspectCompiledFrontendDir(dir) {
+  const indexHtmlPath = path5.join(dir, "index.html");
+  if (!fs5.existsSync(indexHtmlPath)) {
+    return {
+      valid: false,
+      indexHtmlPath,
+      missingAssets: ["index.html"],
+      referencedAssets: []
+    };
+  }
+  const html = fs5.readFileSync(indexHtmlPath, "utf-8");
+  const referencedAssets = extractBuiltAssetRefs(html);
+  const missingAssets = [];
+  for (const assetUrl of referencedAssets) {
+    const relPath = assetUrl.replace(/^\/iptv-uk(?:-1)?(?=\/)/i, "").replace(/^\/+/, "");
+    const fullPath = path5.join(dir, relPath);
+    if (!fs5.existsSync(fullPath)) {
+      missingAssets.push(assetUrl);
+    }
+  }
+  return {
+    valid: missingAssets.length === 0,
+    indexHtmlPath,
+    missingAssets,
+    referencedAssets
+  };
+}
+function resolveHealthyFrontendDir(candidateDirs) {
+  let firstWithIndex = null;
+  for (const dir of candidateDirs) {
+    const report = inspectCompiledFrontendDir(dir);
+    if (report.valid) {
+      return { dir, healthy: true, missingAssets: [] };
+    }
+    if (!firstWithIndex && fs5.existsSync(report.indexHtmlPath)) {
+      firstWithIndex = { dir, missingAssets: report.missingAssets };
+    }
+  }
+  if (firstWithIndex) {
+    return {
+      dir: firstWithIndex.dir,
+      healthy: false,
+      missingAssets: firstWithIndex.missingAssets
+    };
+  }
+  return {
+    dir: candidateDirs[0] || "",
+    healthy: false,
+    missingAssets: ["index.html"]
+  };
+}
+
+// server.ts
+var __filename = fileURLToPath(import.meta.url);
+var __dirname = path6.dirname(__filename);
+function resolveRequestOrigin(req) {
+  const configured = (process.env.APP_URL || "").trim();
+  if (/^https?:\/\/[^/\s]+$/i.test(configured.replace(/\/+$/, ""))) {
+    return normalizeOrigin(configured);
+  }
+  const host = req.get("host");
+  if (host) {
+    const protoHeader = (req.get("x-forwarded-proto") || req.protocol || "https").split(",")[0].trim();
+    const proto = protoHeader === "http" || protoHeader === "https" ? protoHeader : "https";
+    return normalizeOrigin(`${proto}://${host}`);
+  }
+  return normalizeOrigin(void 0);
+}
+async function startServer() {
+  const app = express();
+  const isProduction = process.env.NODE_ENV === "production";
+  const PORT = Number(process.env.PORT || 3e3);
+  app.set("trust proxy", 1);
+  app.disable("x-powered-by");
+  app.use(
+    express.json({
+      limit: "6mb",
+      verify: (req, _res, buf) => {
+        req.rawBody = buf.toString("utf8");
+      }
+    })
+  );
+  app.use((req, res, next) => {
+    if (req.method !== "GET" && req.method !== "HEAD") {
+      next();
+      return;
+    }
+    const qIndex = req.originalUrl.indexOf("?");
+    const rawSearch = qIndex >= 0 ? req.originalUrl.slice(qIndex) : "";
+    const redirectTarget = resolveRootRedirectTarget(req.path, rawSearch);
+    if (redirectTarget) {
+      res.setHeader("X-Robots-Tag", "noindex, noarchive, follow");
+      res.setHeader("Cache-Control", "public, max-age=3600");
+      res.redirect(301, redirectTarget);
+      return;
+    }
+    next();
+  });
+  app.get(["/robots.txt", `${SITE_BASE_PATH}/robots.txt`], (req, res) => {
+    const origin = resolveRequestOrigin(req);
+    res.status(200).setHeader("Cache-Control", "public, max-age=3600").type("text/plain; charset=utf-8").send(generateRobotsTxt(origin));
+  });
+  app.get(`${SITE_BASE_PATH}/sitemap.xml`, (req, res) => {
+    const origin = resolveRequestOrigin(req);
+    const { posts } = getBlogDashboard();
+    const lastmod = posts[0]?.publishedAt ? new Date(posts[0].publishedAt).toISOString().slice(0, 10) : (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+    res.status(200).setHeader("Cache-Control", "public, max-age=600").type("application/xml; charset=utf-8").send(generateSitemapIndexXml(origin, lastmod));
+  });
+  app.get(`${SITE_BASE_PATH}/sitemap-pages.xml`, (req, res) => {
+    const origin = resolveRequestOrigin(req);
+    const { posts } = getBlogDashboard();
+    const { reviews } = getSeoReviewsPayload();
+    res.status(200).setHeader("Cache-Control", "public, max-age=600").type("application/xml; charset=utf-8").send(generatePagesSitemapXml(origin, posts, reviews));
+  });
+  app.get(`${SITE_BASE_PATH}/sitemap-blogs.xml`, (req, res) => {
+    const origin = resolveRequestOrigin(req);
+    const { posts } = getBlogDashboard();
+    res.status(200).setHeader("Cache-Control", "public, max-age=600").type("application/xml; charset=utf-8").send(generateBlogsSitemapXml(origin, posts));
+  });
+  app.get(`${SITE_BASE_PATH}/sitemap-channels.xml`, (req, res) => {
+    const origin = resolveRequestOrigin(req);
+    const catalog = getCatalogIndex();
+    res.status(200).setHeader("Cache-Control", "public, max-age=1800").type("application/xml; charset=utf-8").send(generateChannelsSitemapXml(origin, catalog.manifest));
+  });
+  app.get(`${SITE_BASE_PATH}/sitemap-movies.xml`, (req, res) => {
+    const origin = resolveRequestOrigin(req);
+    const catalog = getCatalogIndex();
+    res.status(200).setHeader("Cache-Control", "public, max-age=1800").type("application/xml; charset=utf-8").send(generateMoviesSitemapXml(origin, catalog.movies));
+  });
+  app.get(`${SITE_BASE_PATH}/sitemap-series.xml`, (req, res) => {
+    const origin = resolveRequestOrigin(req);
+    const catalog = getCatalogIndex();
+    res.status(200).setHeader("Cache-Control", "public, max-age=1800").type("application/xml; charset=utf-8").send(generateSeriesSitemapXml(origin, catalog.series));
+  });
+  app.get(`${SITE_BASE_PATH}/rss.xml`, (req, res) => {
+    const origin = resolveRequestOrigin(req);
+    const { posts } = getBlogDashboard();
+    res.status(200).setHeader("Cache-Control", "public, max-age=600").type("application/rss+xml; charset=utf-8").send(generateRssXml(origin, posts));
+  });
+  app.get(`${SITE_BASE_PATH}/reviews-feed.xml`, (req, res) => {
+    const origin = resolveRequestOrigin(req);
+    const { reviews } = getSeoReviewsPayload();
+    res.status(200).setHeader("Cache-Control", "public, max-age=300").type("application/rss+xml; charset=utf-8").send(generateReviewsRssXml(origin, reviews));
+  });
+  app.get(`${SITE_BASE_PATH}/reviews-schema.json`, (req, res) => {
+    const origin = resolveRequestOrigin(req);
+    const { reviews, summary } = getSeoReviewsPayload();
+    res.status(200).setHeader("Cache-Control", "public, max-age=300").type("application/ld+json; charset=utf-8").json(generatePublicReviewsSchemaPayload(origin, reviews, summary));
+  });
+  app.get(`${SITE_BASE_PATH}/product-feed.json`, (req, res) => {
+    const origin = resolveRequestOrigin(req);
+    const { reviews, summary } = getSeoReviewsPayload();
+    res.status(200).setHeader("Access-Control-Allow-Origin", "*").setHeader("Cache-Control", "public, max-age=120").type("application/json; charset=utf-8").json(
+      buildDirectoryProductFeedJson({
+        origin,
+        approvedReviews: reviews,
+        summary
+      })
+    );
+  });
+  app.get(`${SITE_BASE_PATH}/product-feed.xml`, (req, res) => {
+    const origin = resolveRequestOrigin(req);
+    const { reviews, summary } = getSeoReviewsPayload();
+    res.status(200).setHeader("Access-Control-Allow-Origin", "*").setHeader("Cache-Control", "public, max-age=120").type("application/xml; charset=utf-8").send(
+      buildDirectoryProductFeedXml({
+        origin,
+        approvedReviews: reviews,
+        summary
+      })
+    );
+  });
+  const apiRouter = express.Router();
+  apiRouter.use((_req, res, next) => {
+    res.setHeader("X-Robots-Tag", "noindex, nofollow");
+    next();
+  });
+  apiRouter.get("/health", (_req, res) => {
+    res.status(200).json({
+      status: "ok",
+      service: "royal-british-iptv",
+      basePath: SITE_BASE_PREFIX,
+      environment: isProduction ? "production" : "development",
+      uptimeSeconds: Math.floor(process.uptime())
+    });
+  });
+  apiRouter.get("/admin/status", (req, res) => {
+    const status = getAdminAuthStatus();
+    const token = extractBearerToken(req);
+    const authenticated = verifyAdminToken(token) !== null;
+    res.status(200).json({
+      configured: status.configured,
+      source: status.source,
+      authenticated
+    });
+  });
+  apiRouter.post("/admin/setup", (req, res) => {
+    const passcode = typeof req.body?.passcode === "string" ? req.body.passcode : "";
+    const result = claimInitialAdminPasscode(passcode);
+    if (!result.ok || !result.token) {
+      res.status(400).json({ error: result.error || "Unable to set up admin password." });
+      return;
+    }
+    res.status(200).json({
+      authenticated: true,
+      token: result.token,
+      dashboard: getBlogDashboard()
+    });
+  });
+  apiRouter.post("/admin/login", (req, res) => {
+    const clientIp = req.ip || "unknown";
+    const rate = checkLoginRateLimit(clientIp);
+    if (!rate.allowed) {
+      res.status(429).json({
+        error: `Too many failed login attempts. Please try again in ${rate.retryAfterSec || 60} seconds.`
+      });
+      return;
+    }
+    const status = getAdminAuthStatus();
+    if (!status.configured) {
+      res.status(400).json({
+        error: "Admin password has not been set yet. Complete the first-time setup form."
+      });
+      return;
+    }
+    const passcode = typeof req.body?.passcode === "string" ? req.body.passcode : "";
+    if (!verifyAdminPasscode(passcode)) {
+      recordFailedLogin(clientIp);
+      res.status(401).json({ error: "Incorrect admin password." });
+      return;
+    }
+    clearFailedLogins(clientIp);
+    const token = issueAdminToken();
+    res.status(200).json({
+      authenticated: true,
+      token,
+      dashboard: getBlogDashboard()
+    });
+  });
+  apiRouter.post("/admin/logout", (req, res) => {
+    const token = extractBearerToken(req);
+    revokeAdminToken(token);
+    res.status(200).json({ authenticated: false });
+  });
+  apiRouter.get("/admin/dashboard", requireAdminAuth, (_req, res) => {
+    res.status(200).json(getBlogDashboard());
+  });
+  apiRouter.get("/blogs", (_req, res) => {
+    const dashboard = getBlogDashboard();
+    res.status(200).json({ posts: dashboard.posts });
+  });
+  apiRouter.get("/blogs/:slug", (req, res) => {
+    const post = getBlogBySlug(req.params.slug);
+    if (!post) {
+      res.status(404).json({ error: "Blog article not found" });
+      return;
+    }
+    res.status(200).json({ post });
+  });
+  apiRouter.delete("/blogs/:id", requireAdminAuth, (req, res) => {
+    const deleted = deleteBlogById(req.params.id);
+    if (!deleted) {
+      res.status(404).json({ error: "Blog article not found" });
+      return;
+    }
+    res.status(200).json({ deleted: true, dashboard: getBlogDashboard() });
+  });
+  apiRouter.post("/blogs/upload-keywords", requireAdminAuth, async (req, res) => {
+    try {
+      const filename = typeof req.body?.filename === "string" ? req.body.filename : "keywords.txt";
+      const content = typeof req.body?.content === "string" ? req.body.content : "";
+      const maxTopics = Number(req.body?.maxTopics) || 8;
+      const autoPublishCount = Math.min(Math.max(0, Number(req.body?.autoPublishCount) || 0), 3);
+      if (!content.trim()) {
+        res.status(400).json({ error: "Please upload a keyword file or paste at least one keyword." });
+        return;
+      }
+      const result = await analyzeUploadedKeywords(filename, content, maxTopics);
+      let autoPublished = [];
+      let autoPublishErrors = [];
+      if (autoPublishCount > 0) {
+        const batchRes = await runAutoPublishBatch(autoPublishCount, true);
+        autoPublished = batchRes.published;
+        autoPublishErrors = batchRes.errors;
+      }
+      res.status(200).json({
+        ...result,
+        autoPublished,
+        autoPublishErrors,
+        dashboard: getBlogDashboard()
+      });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Failed to analyze uploaded keywords";
+      console.error("Upload keywords error:", err);
+      res.status(500).json({ error: message });
+    }
+  });
+  apiRouter.post("/blogs/publish-topic", requireAdminAuth, async (req, res) => {
+    try {
+      const body = req.body || {};
+      const post = await generateAndPublishArticle({
+        topicId: typeof body.topicId === "string" ? body.topicId : void 0,
+        title: typeof body.title === "string" ? body.title : void 0,
+        targetKeyword: typeof body.targetKeyword === "string" ? body.targetKeyword : void 0,
+        secondaryKeywords: Array.isArray(body.secondaryKeywords) ? body.secondaryKeywords : void 0,
+        category: typeof body.category === "string" ? body.category : void 0,
+        angle: typeof body.angle === "string" ? body.angle : void 0,
+        imageSearchQuery: typeof body.imageSearchQuery === "string" ? body.imageSearchQuery : void 0,
+        sourceType: body.sourceType === "keyword-file" ? "keyword-file" : body.sourceType === "auto-pilot" ? "auto-pilot" : void 0
+      });
+      res.status(200).json({
+        post,
+        dashboard: getBlogDashboard()
+      });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Failed to generate and publish blog post";
+      console.error("Publish topic error:", err);
+      res.status(500).json({ error: message });
+    }
+  });
+  apiRouter.post("/blogs/auto-publish", requireAdminAuth, async (req, res) => {
+    try {
+      const count = Math.min(Math.max(1, Number(req.body?.count) || 1), 3);
+      const useKeywordQueue = req.body?.useKeywordQueue !== false;
+      const result = await runAutoPublishBatch(count, useKeywordQueue);
+      if (result.published.length === 0 && result.errors.length > 0) {
+        res.status(500).json({
+          error: result.errors[0],
+          ...result,
+          dashboard: getBlogDashboard()
+        });
+        return;
+      }
+      res.status(200).json({
+        ...result,
+        dashboard: getBlogDashboard()
+      });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Auto-publish batch failed";
+      console.error("Auto-publish error:", err);
+      res.status(500).json({ error: message });
+    }
+  });
+  apiRouter.post("/blogs/scheduler", requireAdminAuth, (req, res) => {
+    const enabled = Boolean(req.body?.enabled);
+    const intervalMinutes = Number(req.body?.intervalMinutes) || 60;
+    const scheduler = updateAutoBlogScheduler(enabled, intervalMinutes);
+    res.status(200).json({
+      scheduler,
+      dashboard: getBlogDashboard()
+    });
+  });
+  apiRouter.delete("/blogs/queue/:topicId", requireAdminAuth, (req, res) => {
+    const deleted = deleteQueuedTopic(req.params.topicId);
+    res.status(200).json({
+      deleted,
+      dashboard: getBlogDashboard()
+    });
+  });
+  apiRouter.get("/reviews", (_req, res) => {
+    res.status(200).json(getPublicReviewsPayload());
+  });
+  apiRouter.get("/community-reviews", (_req, res) => {
+    res.status(200).json(getSeoReviewsPayload());
+  });
+  apiRouter.post("/reviews", (req, res) => {
+    const clientIp = req.ip || "unknown";
+    const rate = checkReviewSubmitRateLimit(clientIp);
+    if (!rate.allowed) {
+      res.status(429).json({
+        error: `Too many review submissions from your network. Please wait ${rate.retryAfterSec || 60} seconds and try again.`
+      });
+      return;
+    }
+    recordReviewSubmissionAttempt(clientIp);
+    const result = submitCustomerReview(req.body || {});
+    if (!result.ok) {
+      res.status(400).json({ error: result.error || "Unable to submit your review." });
+      return;
+    }
+    res.status(201).json({
+      review: result.review,
+      message: "Thank you! Your review and TV setup photo have been submitted and are waiting for admin approval."
+    });
+  });
+  apiRouter.get("/review-uploads/:filename", (req, res) => {
+    const resolvedPath = resolveConfinedUploadPath(req.params.filename);
+    if (!resolvedPath || !fs6.existsSync(resolvedPath)) {
+      res.status(404).type("text/plain").send("Not Found");
+      return;
+    }
+    res.setHeader("Content-Type", mimeTypeFromFilename(req.params.filename));
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Cache-Control", "public, max-age=86400");
+    res.sendFile(resolvedPath);
+  });
+  apiRouter.get("/admin/reviews", requireAdminAuth, (_req, res) => {
+    res.status(200).json(getAdminReviewsPayload());
+  });
+  apiRouter.patch("/admin/reviews/:id", requireAdminAuth, (req, res) => {
+    const result = updateReviewById(req.params.id, req.body || {});
+    if (!result.ok) {
+      const code = result.notFound ? 404 : 400;
+      res.status(code).json({ error: result.error || "Unable to update review." });
+      return;
+    }
+    res.status(200).json({
+      review: result.review,
+      reviewsData: getAdminReviewsPayload()
+    });
+  });
+  apiRouter.patch("/admin/reviews/:id/status", requireAdminAuth, (req, res) => {
+    const nextStatus = req.body?.status;
+    const result = updateReviewStatus(req.params.id, nextStatus);
+    if (!result.ok) {
+      const code = result.notFound ? 404 : 400;
+      res.status(code).json({ error: result.error || "Unable to update review status." });
+      return;
+    }
+    res.status(200).json({
+      review: result.review,
+      reviewsData: getAdminReviewsPayload()
+    });
+  });
+  apiRouter.delete("/admin/reviews/:id", requireAdminAuth, (req, res) => {
+    const deleted = deleteReviewById(req.params.id);
+    if (!deleted.ok) {
+      res.status(404).json({ error: "Review not found." });
+      return;
+    }
+    res.status(200).json({
+      deleted: true,
+      reviewsData: getAdminReviewsPayload()
+    });
+  });
+  const applyDiscussionCors = (req, res) => {
+    const reqOrigin = (req.get("origin") || "").trim();
+    if (!reqOrigin) return;
+    const allowedOrigins = (process.env.DISCUSSION_ALLOWED_ORIGINS || "").split(/[\s,;]+/).map((s) => s.trim().replace(/\/+$/, "").toLowerCase()).filter(Boolean);
+    const normalizedReqOrigin = reqOrigin.replace(/\/+$/, "").toLowerCase();
+    if (allowedOrigins.includes(normalizedReqOrigin)) {
+      res.setHeader("Access-Control-Allow-Origin", reqOrigin);
+      res.setHeader("Vary", "Origin");
+      res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+      res.setHeader(
+        "Access-Control-Allow-Headers",
+        "Content-Type, X-Discussion-Signature, X-Discussion-Timestamp, X-Discussion-Nonce"
+      );
+    }
+  };
+  apiRouter.options("/discussion/ingest", (req, res) => {
+    applyDiscussionCors(req, res);
+    res.status(204).end();
+  });
+  apiRouter.post("/discussion/ingest", (req, res) => {
+    applyDiscussionCors(req, res);
+    const bridgeSecret = (process.env.DISCUSSION_BRIDGE_SECRET || "").trim();
+    if (bridgeSecret.length < 16) {
+      res.status(503).json({
+        error: "Discussion board bridge is not activated yet. Configure DISCUSSION_BRIDGE_SECRET (min 16 chars) in server environment secrets."
+      });
+      return;
+    }
+    const clientIp = req.ip || "unknown";
+    const rate = checkReviewSubmitRateLimit(clientIp);
+    if (!rate.allowed) {
+      res.status(429).json({
+        error: `Rate limit exceeded. Retry after ${rate.retryAfterSec || 60} seconds.`
+      });
+      return;
+    }
+    const rawBody = typeof req.rawBody === "string" ? req.rawBody : JSON.stringify(req.body || {});
+    const sigCheck = verifyDiscussionWebhookSignature({
+      rawBody,
+      signatureHeader: req.get("x-discussion-signature"),
+      timestampHeader: req.get("x-discussion-timestamp"),
+      nonceHeader: req.get("x-discussion-nonce"),
+      secret: bridgeSecret
+    });
+    if (!sigCheck.ok) {
+      recordReviewSubmissionAttempt(clientIp);
+      res.status(401).json({ error: sigCheck.error || "Unauthorized discussion webhook signature." });
+      return;
+    }
+    if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+      res.status(400).json({ error: "Payload must be a JSON object containing reviews and/or replies arrays." });
+      return;
+    }
+    recordReviewSubmissionAttempt(clientIp);
+    const result = ingestDiscussionBatch({
+      reviews: Array.isArray(req.body.reviews) ? req.body.reviews : [],
+      replies: Array.isArray(req.body.replies) ? req.body.replies : []
+    });
+    const totalAccepted = result.acceptedReviews.length + result.acceptedReplies.length;
+    const statusCode = result.scanned > 0 && totalAccepted === 0 && result.duplicatesSkipped === 0 && result.blocked.length > 0 ? 422 : 200;
+    res.status(statusCode).json({
+      ok: statusCode === 200,
+      scanned: result.scanned,
+      acceptedReviewsCount: result.acceptedReviews.length,
+      acceptedRepliesCount: result.acceptedReplies.length,
+      duplicatesSkipped: result.duplicatesSkipped,
+      blocked: result.blocked
+    });
+  });
+  apiRouter.get("/admin/discussion/status", requireAdminAuth, (req, res) => {
+    const origin = resolveRequestOrigin(req);
+    res.status(200).json(getDiscussionBridgeStatus(origin));
+  });
+  apiRouter.post("/admin/discussion/sync", requireAdminAuth, async (req, res) => {
+    const origin = resolveRequestOrigin(req);
+    const syncOutcome = await syncFromExternalDiscussionBoard();
+    res.status(syncOutcome.ok ? 200 : 400).json({
+      ok: syncOutcome.ok,
+      error: syncOutcome.error,
+      result: syncOutcome.result,
+      status: getDiscussionBridgeStatus(origin),
+      reviewsData: getAdminReviewsPayload()
+    });
+  });
+  apiRouter.patch(
+    "/admin/reviews/:id/replies/:replyId/status",
+    requireAdminAuth,
+    (req, res) => {
+      const result = updateReviewReplyStatus(req.params.id, req.params.replyId, req.body?.status);
+      if (!result.ok) {
+        res.status(result.notFound ? 404 : 400).json({ error: result.error });
+        return;
+      }
+      res.status(200).json({
+        reply: result.reply,
+        reviewsData: getAdminReviewsPayload()
+      });
+    }
+  );
+  apiRouter.delete(
+    "/admin/reviews/:id/replies/:replyId",
+    requireAdminAuth,
+    (req, res) => {
+      const result = deleteReviewReplyById(req.params.id, req.params.replyId);
+      if (!result.ok) {
+        res.status(404).json({ error: "Reply not found." });
+        return;
+      }
+      res.status(200).json({
+        deleted: true,
+        reviewsData: getAdminReviewsPayload()
+      });
+    }
+  );
+  apiRouter.all("*", (_req, res) => {
+    res.status(404).json({ error: "API endpoint not found" });
+  });
+  app.use([`${SITE_BASE_PATH}/api`, "/api"], apiRouter);
+  const STATIC_EXT_PATTERN = /\.(js|mjs|ts|tsx|jsx|css|map|png|jpg|jpeg|webp|svg|ico|woff2?|ttf|json|xml|txt|webmanifest)$/i;
+  const renderSsrPage = (req, res, templateHtml) => {
+    const reqPath = req.path || SITE_BASE_PREFIX;
+    const origin = resolveRequestOrigin(req);
+    const { posts } = getBlogDashboard();
+    const isCommunityArchive = stripBasePath(reqPath) === "/community-reviews";
+    const { reviews, summary } = isCommunityArchive ? getSeoReviewsPayload() : getPublicReviewsPayload();
+    const catalogContext = resolveServerCatalogContext(reqPath);
+    const hasSearchQuery = Object.keys(req.query || {}).length > 0;
+    const seo = resolveSeoMetadata({
+      origin,
+      pathname: reqPath,
+      posts,
+      reviews,
+      reviewsSummary: summary,
+      catalogContext,
+      hasSearchQuery
+    });
+    if (seo.pageKey === "admin") {
+      res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive");
+    } else if (hasSearchQuery) {
+      res.setHeader("X-Robots-Tag", "noindex, follow");
+    }
+    const activePost = seo.pageKey === "blog-post" ? posts.find((p) => reqPath.endsWith(`/${p.slug}`) || reqPath.endsWith(`/${encodeURIComponent(p.slug)}`)) || null : null;
+    const ssrBodyHtml = seo.pageKey === "admin" ? void 0 : buildSsrSemanticHtml({
+      pathname: reqPath,
+      title: seo.title,
+      description: seo.description,
+      posts,
+      activePost,
+      reviews,
+      catalog: catalogContext
+    });
+    return injectSeoIntoHtml(templateHtml, seo, ssrBodyHtml);
+  };
+  if (!isProduction) {
+    const { createServer: createViteServer } = await import("vite");
+    const vite = await createViteServer({
+      server: { middlewareMode: true },
+      appType: "spa"
+    });
+    app.get([SITE_BASE_PATH, `${SITE_BASE_PATH}/*`], async (req, res, next) => {
+      const reqPath = req.path || SITE_BASE_PREFIX;
+      if (STATIC_EXT_PATTERN.test(reqPath) || reqPath.includes("/@") || reqPath.includes("/src/") || reqPath.includes("/node_modules/") || reqPath.startsWith(`${SITE_BASE_PATH}/assets/`) || reqPath.startsWith(`${SITE_BASE_PATH}/data/`)) {
+        next();
+        return;
+      }
+      const accept = String(req.headers.accept || "");
+      if (accept && !accept.includes("text/html") && !accept.includes("*/*")) {
+        next();
+        return;
+      }
+      try {
+        const rawTemplate = fs6.readFileSync(path6.resolve(__dirname, "index.html"), "utf-8");
+        const transformed = await vite.transformIndexHtml(req.originalUrl, rawTemplate);
+        const hydrated = renderSsrPage(req, res, transformed);
+        res.status(200).type("text/html; charset=utf-8").send(hydrated);
+      } catch (err) {
+        next(err);
+      }
+    });
+    app.use(vite.middlewares);
+  } else {
+    const entryDir = process.argv[1] ? path6.dirname(path6.resolve(process.argv[1])) : null;
+    const candidateDistDirs = Array.from(
+      /* @__PURE__ */ new Set([
+        path6.resolve(__dirname, "dist"),
+        ...entryDir ? [path6.resolve(entryDir, "dist")] : [],
+        path6.resolve(process.cwd(), "dist"),
+        path6.resolve(__dirname, "frontend-dist"),
+        ...entryDir ? [path6.resolve(entryDir, "frontend-dist")] : [],
+        path6.resolve(process.cwd(), "frontend-dist")
+      ])
+    );
+    const resolvedFrontend = resolveHealthyFrontendDir(candidateDistDirs);
+    const distDir = resolvedFrontend.dir || candidateDistDirs[0];
+    const indexHtmlPath = path6.join(distDir, "index.html");
+    if (resolvedFrontend.healthy) {
+      console.log(`Serving verified compiled frontend from ${distDir}`);
+    } else if (fs6.existsSync(indexHtmlPath)) {
+      console.error(
+        `Compiled frontend at ${distDir} is missing referenced assets (${resolvedFrontend.missingAssets.join(", ")}). Run "npm run build".`
+      );
+    } else {
+      console.error(
+        `Compiled frontend (dist/index.html) not found. Checked: ${candidateDistDirs.join(", ")}. Run "npm run build".`
+      );
+    }
+    app.use(`${SITE_BASE_PATH}/assets`, (req, res, next) => {
+      const hasVersionParam = typeof req.query.v === "string" && /^[a-f0-9]{6,16}$/i.test(req.query.v);
+      const isHashedChunk = /-[A-Za-z0-9_-]{8}\.(js|css)$/i.test(req.path);
+      if (hasVersionParam || isHashedChunk) {
+        res.setHeader("Cache-Control", "public, max-age=2592000, immutable");
+      } else {
+        res.setHeader("Cache-Control", "public, max-age=3600, must-revalidate");
+      }
+      next();
+    });
+    app.use(
+      `${SITE_BASE_PATH}/assets`,
+      express.static(path6.join(distDir, "assets"), {
+        etag: true,
+        lastModified: true,
+        setHeaders: () => {
+        }
+      })
+    );
+    app.use(
+      SITE_BASE_PATH,
+      express.static(distDir, {
+        index: false,
+        maxAge: "1h"
+      })
+    );
+    let cachedIndexTemplate = null;
+    const readIndexTemplate = () => {
+      if (!fs6.existsSync(indexHtmlPath)) return null;
+      const stat = fs6.statSync(indexHtmlPath);
+      if (!cachedIndexTemplate || cachedIndexTemplate.mtimeMs !== stat.mtimeMs) {
+        cachedIndexTemplate = {
+          mtimeMs: stat.mtimeMs,
+          html: fs6.readFileSync(indexHtmlPath, "utf-8")
+        };
+      }
+      return cachedIndexTemplate.html;
+    };
+    app.get([SITE_BASE_PATH, `${SITE_BASE_PATH}/*`], (req, res) => {
+      const reqPath = req.path || SITE_BASE_PREFIX;
+      if (STATIC_EXT_PATTERN.test(reqPath)) {
+        res.status(404).type("text/plain").send("Not Found");
+        return;
+      }
+      const templateHtml = readIndexTemplate();
+      if (!templateHtml) {
+        res.status(500).type("text/plain").send("Compiled frontend (dist/index.html) not found. Run npm run build.");
+        return;
+      }
+      const hydratedHtml = renderSsrPage(req, res, templateHtml);
+      res.status(200).type("text/html; charset=utf-8").send(hydratedHtml);
+    });
+    app.get("*", (req, res) => {
+      const reqPath = req.path || "/";
+      if (STATIC_EXT_PATTERN.test(reqPath)) {
+        res.status(404).type("text/plain").send("Not Found");
+        return;
+      }
+      const qIndex = req.originalUrl.indexOf("?");
+      const rawSearch = qIndex >= 0 ? req.originalUrl.slice(qIndex) : "";
+      res.setHeader("X-Robots-Tag", "noindex, noarchive, follow");
+      res.redirect(301, `${SITE_BASE_PREFIX}${rawSearch}`);
+    });
+  }
+  const httpServer = http.createServer(app);
+  httpServer.listen(PORT, "0.0.0.0", () => {
+    syncSchedulerTimer();
+    syncDiscussionBridgeTimer();
+    console.log(
+      `Royal British IPTV server listening on http://0.0.0.0:${PORT} (${isProduction ? "production" : "development"})`
+    );
+  });
+}
+startServer().catch((error) => {
+  console.error("Server initialization failed:", error);
+  process.exit(1);
+});

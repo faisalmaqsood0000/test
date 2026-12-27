@@ -1,0 +1,196 @@
+{
+  "entities": {
+    "Review": {
+      "title": "Customer Review",
+      "description": "A verified customer review and TV setup photo metadata persisted permanently in Firestore (deleted only manually by an admin).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique document ID matching the path segment.",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Customer display name.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "city": {
+          "type": "string",
+          "description": "UK city or location of the customer.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Star rating from 1 to 5."
+        },
+        "comment": {
+          "type": "string",
+          "description": "Customer review text.",
+          "minLength": 10,
+          "maxLength": 900
+        },
+        "deviceUsed": {
+          "type": "string",
+          "description": "Streaming device used by the customer.",
+          "maxLength": 80
+        },
+        "tvPhotoUrl": {
+          "type": "string",
+          "description": "Relative asset URL or db-image://{reviewId} pointer to the reviewImages document.",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "hasDbImage": {
+          "type": "boolean",
+          "description": "True when the review photo payload is stored in /reviewImages/{reviewId}."
+        },
+        "status": {
+          "type": "string",
+          "description": "Moderation status of the review.",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp."
+        },
+        "displayDate": {
+          "type": "string",
+          "description": "ISO date string for preserving original submission timestamps on seeded/migrated reviews.",
+          "maxLength": 64
+        },
+        "reviewedAt": {
+          "type": "string",
+          "description": "ISO timestamp string when an admin moderated the review, or empty string if pending.",
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last update."
+        }
+      },
+      "required": [
+        "id",
+        "customerName",
+        "city",
+        "rating",
+        "comment",
+        "deviceUsed",
+        "tvPhotoUrl",
+        "hasDbImage",
+        "status",
+        "createdAt",
+        "displayDate",
+        "reviewedAt",
+        "updatedAt"
+      ]
+    },
+    "ReviewImage": {
+      "title": "Customer Review TV Photo",
+      "description": "Compressed WebP/JPEG TV setup photo stored separately from /reviews/{reviewId} to keep review listings fast and under Firestore 1 MiB limits.",
+      "type": "object",
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "description": "Parent review document ID.",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dataUrl": {
+          "type": "string",
+          "description": "Compressed image data URL (<= 550 KB).",
+          "minLength": 32,
+          "maxLength": 560000
+        },
+        "mimeType": {
+          "type": "string",
+          "description": "Image MIME type.",
+          "enum": ["image/jpeg", "image/png", "image/webp"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the image upload or replacement."
+        }
+      },
+      "required": ["reviewId", "dataUrl", "mimeType", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "Admin User",
+      "description": "Explicit RBAC registry of authorized admin UIDs.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 256
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "SiteMeta": {
+      "title": "Site Metadata Sentinel",
+      "description": "One-time seed sentinel ensuring initial reviews are never re-created after manual admin deletion.",
+      "type": "object",
+      "properties": {
+        "seededReviews": {
+          "type": "boolean"
+        },
+        "version": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["seededReviews", "version", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/reviews/{reviewId}": {
+      "schema": {
+        "$ref": "#/entities/Review"
+      },
+      "description": "Persistent customer reviews. Publicly readable only when status == 'approved'; created as 'pending' by customers or directly managed by admins; deleted ONLY manually by verified admins."
+    },
+    "/reviewImages/{reviewId}": {
+      "schema": {
+        "$ref": "#/entities/ReviewImage"
+      },
+      "description": "Compressed TV setup photos paired 1-to-1 with /reviews/{reviewId}. Publicly readable only when the parent review is approved."
+    },
+    "/admins/{uid}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "RBAC admin allowlist; readable only by self or admin, writable only by bootstrapped/existing admins."
+    },
+    "/siteMeta/{docId}": {
+      "schema": {
+        "$ref": "#/entities/SiteMeta"
+      },
+      "description": "One-time migration and seed state flags; readable by public/admin, writable only by verified admins."
+    }
+  }
+}
